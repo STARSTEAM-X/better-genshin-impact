@@ -1,5 +1,9 @@
 using System;
+using System.Collections.Concurrent;
 using System.IO;
+using System.Linq;
+using BetterGenshinImpact.Service.I18n;
+using Serilog.Parsing;
 using System.Text;
 using System.Threading;
 using System.Threading.Channels;
@@ -66,7 +70,7 @@ public sealed class BoundedRichTextBoxSink : ILogEventSink, IDisposable
                     try
                     {
                         using var writer = new StringWriter();
-                        _formatter.Format(item, writer);
+                        _formatter.Format(Localize(item), writer);
                         text.Append(writer);
                     }
                     catch (Exception exception) { SelfLog.WriteLine("Overlay log formatting failed: {0}", exception); }
@@ -89,6 +93,24 @@ public sealed class BoundedRichTextBoxSink : ILogEventSink, IDisposable
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         catch (Exception exception) { SelfLog.WriteLine("Overlay log pump failed: {0}", exception); }
     }
+
+    /// <summary>
+    /// 只翻译悬浮日志显示：以消息模板原文为 i18n Key，译文模板沿用同名占位符，属性值不变。
+    /// 文件日志保留中文原文，便于反馈问题。
+    /// </summary>
+    internal static LogEvent Localize(LogEvent logEvent)
+    {
+        var text = logEvent.MessageTemplate.Text;
+        var translated = I18nService.Instance.Translate(text);
+        if (string.Equals(translated, text, StringComparison.Ordinal)) return logEvent;
+        var template = TranslatedTemplates.GetOrAdd(translated, static t => TemplateParser.Parse(t));
+        return new LogEvent(logEvent.Timestamp, logEvent.Level, logEvent.Exception, template,
+            logEvent.Properties.Select(p => new LogEventProperty(p.Key, p.Value)));
+    }
+
+    /// <summary>解析后的译文模板；Key 数量受语言文件条目数限制。</summary>
+    private static readonly ConcurrentDictionary<string, MessageTemplate> TranslatedTemplates = new(StringComparer.Ordinal);
+    private static readonly MessageTemplateParser TemplateParser = new();
 
     /// <summary>释放不等待Dispatcher，已排队的迟到渲染会自行拒绝。</summary>
     public void Dispose()

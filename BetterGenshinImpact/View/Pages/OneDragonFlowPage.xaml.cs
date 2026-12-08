@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using BetterGenshinImpact.Core.Script.Group;
 using System;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.View.Pages;
 
@@ -62,7 +63,7 @@ public partial class OneDragonFlowPage
             // 检查是否有ScriptGroups
             if (ViewModel.ScriptGroups == null || !ViewModel.ScriptGroups.Any())
             {
-                Toast.Warning("没有找到配置组");
+                Toast.Warning(I18nService.Instance.Translate("没有找到配置组"));
                 return;
             }
             

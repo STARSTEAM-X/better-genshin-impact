@@ -49,6 +49,7 @@ using System.Windows.Media.Imaging;
 using Windows.System;
 using Wpf.Ui.Controls;
 using Wpf.Ui.Violeta.Controls;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Pages;
 
@@ -881,7 +882,7 @@ public partial class HomePageViewModel : ViewModel, IDisposable
                 bitmap.CreateOptions = BitmapCreateOptions.IgnoreImageCache; 
                 bitmap.EndInit();
                 BannerImageSource = bitmap;
-                Toast.Success("背景图片更换成功！");
+                Toast.Success(I18nService.Instance.Translate("背景图片更换成功！"));
             }
         }
         catch (Exception ex)
@@ -968,12 +969,12 @@ public partial class HomePageViewModel : ViewModel, IDisposable
             }
             _bannerImageService.ResetNetworkImage();
             IsCustomNetworkBanner = false;
-            Toast.Success("已恢复为默认背景图片！");
+            Toast.Success(I18nService.Instance.Translate("已恢复为默认背景图片！"));
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "恢复默认背景图片失败");
-            Toast.Warning("已恢复为默认背景图片！但清除自定义图片失败，请手动删除文件。");
+            Toast.Warning(I18nService.Instance.Translate("已恢复为默认背景图片！但清除自定义图片失败，请手动删除文件。"));
         }
     }
 

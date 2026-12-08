@@ -15,6 +15,7 @@ using System.Diagnostics;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Wpf.Ui.Violeta.Controls;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Core.Recorder;
 
@@ -61,7 +62,7 @@ public class GlobalKeyMouseRecord : Singleton<GlobalKeyMouseRecord>
     {
         if (Status != KeyMouseRecorderStatus.Stop)
         {
-            Toast.Warning("已经在录制状态，请不要重复启动录制功能");
+            Toast.Warning(I18nService.Instance.Translate("已经在录制状态，请不要重复启动录制功能"));
             return false;
         }
 

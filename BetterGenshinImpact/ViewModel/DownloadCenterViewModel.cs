@@ -12,6 +12,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
 using Wpf.Ui.Violeta.Controls;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel;
 
@@ -171,7 +172,7 @@ public partial class DownloadCenterViewModel : ObservableObject
     {
         if (item?.Source.ResultPath is not { } path || !File.Exists(path))
         {
-            Toast.Warning("文件已被移动或删除");
+            Toast.Warning(I18nService.Instance.Translate("文件已被移动或删除"));
             return;
         }
 

@@ -44,6 +44,7 @@ using MessageBoxResult = Wpf.Ui.Controls.MessageBoxResult;
 using StackPanel = Wpf.Ui.Controls.StackPanel;
 using TextBlock = Wpf.Ui.Controls.TextBlock;
 using TextBox = Wpf.Ui.Controls.TextBox;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Pages;
 
@@ -395,7 +396,7 @@ public partial class ScriptControlViewModel : ViewModel
             }
 
             LogParse.HtmlGenerationStatusChanged += OnHtmlGenerationStatusChanged;
-            Toast.Information("正在准备数据...");
+            Toast.Information(I18nService.Instance.Translate("正在准备数据..."));
             List<(string FileName, string Date)> fs = LogParse.GetLogFiles(LogPath);
             if (dayRangeValue != "All")
             {
@@ -412,7 +413,7 @@ public partial class ScriptControlViewModel : ViewModel
 
             if ((hoeingStatsSwitch.IsChecked ?? false) && string.IsNullOrEmpty(cookieValue))
             {
-                Toast.Warning("未填写cookie，此次将不启用锄地统计！");
+                Toast.Warning(I18nService.Instance.Translate("未填写cookie，此次将不启用锄地统计！"));
             }
 
             //真正存储的gameinfo
@@ -422,7 +423,7 @@ public partial class ScriptControlViewModel : ViewModel
             {
                 try
                 {
-                    Toast.Information("正在从米游社获取旅行札记数据，请耐心等待！");
+                    Toast.Information(I18nService.Instance.Translate("正在从米游社获取旅行札记数据，请耐心等待！"));
                     gameInfo = await TravelsDiaryDetailManager.UpdateTravelsDiaryDetailManager(cookieValue);
                     Toast.Success($"米游社数据获取成功，开始进行解析，请耐心等待！");
                 }
@@ -462,7 +463,7 @@ public partial class ScriptControlViewModel : ViewModel
 
             if (configGroupEntities.Count == 0)
             {
-                Toast.Warning("未解析出日志记录！");
+                Toast.Warning(I18nService.Instance.Translate("未解析出日志记录！"));
                 LogParse.HtmlGenerationStatusChanged -= OnHtmlGenerationStatusChanged;
             }
             else
@@ -1646,7 +1647,7 @@ public partial class ScriptControlViewModel : ViewModel
             var ui = item.Project.LoadSettingUi(item.JsScriptSettingsObject);
             if (ui == null)
             {
-                Toast.Warning("此脚本未提供自定义配置");
+                Toast.Warning(I18nService.Instance.Translate("此脚本未提供自定义配置"));
                 return;
             }
 
@@ -1669,7 +1670,7 @@ public partial class ScriptControlViewModel : ViewModel
         }
         else
         {
-            Toast.Warning("只有JS脚本才有自定义配置");
+            Toast.Warning(I18nService.Instance.Translate("只有JS脚本才有自定义配置"));
         }
     }
 

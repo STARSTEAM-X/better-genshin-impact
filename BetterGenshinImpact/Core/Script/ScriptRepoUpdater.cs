@@ -32,6 +32,7 @@ using BetterGenshinImpact.Core.Script.Repositories;
 using LibGit2Sharp.Handlers;
 using Vanara.PInvoke;
 using Wpf.Ui.Violeta.Controls;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Core.Script;
 
@@ -288,7 +289,7 @@ public partial class ScriptRepoUpdater : Singleton<ScriptRepoUpdater>
             if (subscribedPaths.Count == 0)
             {
                 _logger.LogInformation("没有已订阅的脚本");
-                UIDispatcherHelper.Invoke(() => Toast.Information("没有已订阅的脚本，请先在仓库中订阅脚本"));
+                UIDispatcherHelper.Invoke(() => Toast.Information(I18nService.Instance.Translate("没有已订阅的脚本，请先在仓库中订阅脚本")));
                 return;
             }
 
@@ -332,7 +333,7 @@ public partial class ScriptRepoUpdater : Singleton<ScriptRepoUpdater>
         if (!Directory.Exists(CenterRepoPath))
         {
             _logger.LogWarning("仓库文件夹不存在，请先更新仓库");
-            UIDispatcherHelper.Invoke(() => Toast.Warning("仓库文件夹不存在，请先更新仓库"));
+            UIDispatcherHelper.Invoke(() => Toast.Warning(I18nService.Instance.Translate("仓库文件夹不存在，请先更新仓库")));
             return (0, 0);
         }
 
@@ -352,7 +353,7 @@ public partial class ScriptRepoUpdater : Singleton<ScriptRepoUpdater>
         catch (Exception ex)
         {
             _logger.LogWarning(ex, "查找中央仓库路径失败");
-            UIDispatcherHelper.Invoke(() => Toast.Warning("查找仓库路径失败，请先更新仓库"));
+            UIDispatcherHelper.Invoke(() => Toast.Warning(I18nService.Instance.Translate("查找仓库路径失败，请先更新仓库")));
             return (0, 0);
         }
 
@@ -904,7 +905,7 @@ public partial class ScriptRepoUpdater : Singleton<ScriptRepoUpdater>
                     if (!Repository.IsValid(repoPath))
                     {
                         Toast.Error($"不是有效的Git仓库，将重新克隆");
-                        UIDispatcherHelper.Invoke(() => Toast.Error("不是有效的Git仓库，将重新克隆"));
+                        UIDispatcherHelper.Invoke(() => Toast.Error(I18nService.Instance.Translate("不是有效的Git仓库，将重新克隆")));
                         CloneRepository(repoUrl, repoPath, "release", onCheckoutProgress);
                         updated = true;
                         return;
@@ -2258,7 +2259,7 @@ public partial class ScriptRepoUpdater : Singleton<ScriptRepoUpdater>
         var paths = Newtonsoft.Json.JsonConvert.DeserializeObject<List<string>>(pathJson);
         if (paths is null || paths.Count == 0)
         {
-            Toast.Warning("订阅脚本路径为空");
+            Toast.Warning(I18nService.Instance.Translate("订阅脚本路径为空"));
             return;
         }
 
@@ -2278,7 +2279,7 @@ public partial class ScriptRepoUpdater : Singleton<ScriptRepoUpdater>
         // 保存订阅信息（按当前仓库存储到文件）
         AddSubscribedPathsForCurrentRepo(paths);
 
-        Toast.Information("获取最新仓库信息中...");
+        Toast.Information(I18nService.Instance.Translate("获取最新仓库信息中..."));
 
         string repoPath;
         try
@@ -2393,7 +2394,7 @@ public partial class ScriptRepoUpdater : Singleton<ScriptRepoUpdater>
                 }
 
                 UpdateSubscribedScriptPaths();
-                Toast.Success("脚本订阅链接导入完成");
+                Toast.Success(I18nService.Instance.Translate("脚本订阅链接导入完成"));
             }
             else
             {

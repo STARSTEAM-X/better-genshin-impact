@@ -16,6 +16,7 @@ using BetterGenshinImpact.Infrastructure.Network;
 using BetterGenshinImpact.Service.Interface;
 using Newtonsoft.Json;
 using Wpf.Ui.Violeta.Controls;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Windows;
 
@@ -52,7 +53,7 @@ public partial class FeedWindowViewModel : ViewModel
 
             if (codeList.Count == 0)
             {
-                Toast.Warning("暂无前瞻兑换码信息");
+                Toast.Warning(I18nService.Instance.Translate("暂无前瞻兑换码信息"));
                 return;
             }
 
@@ -83,7 +84,7 @@ public partial class FeedWindowViewModel : ViewModel
             }
 
 
-            Toast.Success("已实时获取前瞻兑换码");
+            Toast.Success(I18nService.Instance.Translate("已实时获取前瞻兑换码"));
         }
         catch (Exception ex)
         {
@@ -125,7 +126,7 @@ public partial class FeedWindowViewModel : ViewModel
                 var codes = string.Join("\n", item.Codes);
                 UIDispatcherHelper.Invoke(() => Clipboard.SetDataObject(codes));
                 RedeemCodeManager.AddNotDetectClipboardText(codes);
-                Toast.Information("兑换码已复制到剪贴板");
+                Toast.Information(I18nService.Instance.Translate("兑换码已复制到剪贴板"));
             }
         }
         catch (Exception ex)

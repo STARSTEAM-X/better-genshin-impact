@@ -35,6 +35,7 @@ using System.Windows.Documents;
 using System.Windows.Media;
 using Wpf.Ui.Violeta.Controls;
 using Wpf.Ui.Violeta.Win32;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Pages;
 
@@ -140,7 +141,7 @@ public partial class MapPathingViewModel : ViewModel
 
         if (item.IsDirectory)
         {
-            Toast.Warning("执行多个地图追踪任务的时候，请使用调度器功能");
+            Toast.Warning(I18nService.Instance.Translate("执行多个地图追踪任务的时候，请使用调度器功能"));
             return;
         }
 
@@ -214,7 +215,7 @@ public partial class MapPathingViewModel : ViewModel
 
         if (string.IsNullOrEmpty(item.FilePath))
         {
-            Toast.Warning("无法删除：路径无效");
+            Toast.Warning(I18nService.Instance.Translate("无法删除：路径无效"));
             return;
         }
 
@@ -250,7 +251,7 @@ public partial class MapPathingViewModel : ViewModel
                     }
                     else
                     {
-                        Toast.Warning("文件夹不存在");
+                        Toast.Warning(I18nService.Instance.Translate("文件夹不存在"));
                     }
                 }
                 else
@@ -264,7 +265,7 @@ public partial class MapPathingViewModel : ViewModel
                     }
                     else
                     {
-                        Toast.Warning("文件不存在");
+                        Toast.Warning(I18nService.Instance.Translate("文件不存在"));
                     }
                 }
 

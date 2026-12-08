@@ -6,6 +6,7 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using Wpf.Ui.Violeta.Controls;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Windows;
 
@@ -47,7 +48,7 @@ public partial class WebImageInputViewModel : ViewModel
         var url = Url.Trim();
         if (string.IsNullOrEmpty(url))
         {
-            Toast.Warning("请输入网络图片地址。");
+            Toast.Warning(I18nService.Instance.Translate("请输入网络图片地址。"));
             return;
         }
 

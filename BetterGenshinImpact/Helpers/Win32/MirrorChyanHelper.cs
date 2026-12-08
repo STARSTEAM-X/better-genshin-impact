@@ -4,6 +4,7 @@ using BetterGenshinImpact.Core.Config;
 using BetterGenshinImpact.View.Windows;
 using Meziantou.Framework.Win32;
 using Wpf.Ui.Violeta.Controls;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Helpers.Win32;
 
@@ -38,7 +39,7 @@ public static class MirrorChyanHelper
             );
             if (string.IsNullOrEmpty(cdk))
             {
-                Toast.Warning("输入CDK为空，无法继续操作");
+                Toast.Warning(I18nService.Instance.Translate("输入CDK为空，无法继续操作"));
                 return null;
             }
 

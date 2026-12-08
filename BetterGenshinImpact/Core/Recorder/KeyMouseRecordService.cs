@@ -10,6 +10,7 @@ using BetterGenshinImpact.ViewModel.Message;
 using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.Logging;
 using Wpf.Ui.Violeta.Controls;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Core.Recorder;
 
@@ -48,7 +49,7 @@ public sealed class KeyMouseRecordService
         {
             if (_runtimeService.Current is not { IsStopping: false } runtime)
             {
-                UIDispatcherHelper.Invoke(() => Toast.Warning("请先在启动页，启动截图器再使用本功能"));
+                UIDispatcherHelper.Invoke(() => Toast.Warning(I18nService.Instance.Translate("请先在启动页，启动截图器再使用本功能")));
                 return false;
             }
             var root = Path.GetFullPath(Global.Absolute(@"User\KeyMouseScript"));

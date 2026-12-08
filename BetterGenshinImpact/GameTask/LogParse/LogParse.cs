@@ -10,6 +10,7 @@ using BetterGenshinImpact.Core.Config;
 using Wpf.Ui.Violeta.Controls;
 using static BetterGenshinImpact.GameTask.LogParse.LogParse.ConfigGroupEntity;
 using JsonSerializer = System.Text.Json.JsonSerializer;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.GameTask.LogParse
 {
@@ -872,7 +873,7 @@ namespace BetterGenshinImpact.GameTask.LogParse
                 }
                 catch (NullReferenceException)
                 {
-                    Toast.Warning("读取日志分析配置文件失败！");
+                    Toast.Warning(I18nService.Instance.Translate("读取日志分析配置文件失败！"));
                     config = new LogParseConfig();
                 }
             }

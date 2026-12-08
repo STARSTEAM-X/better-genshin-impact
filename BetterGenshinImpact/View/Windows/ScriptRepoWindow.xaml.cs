@@ -23,6 +23,7 @@ using System.Windows.Data;
 using System.Globalization;
 using System.Windows.Navigation;
 using Wpf.Ui.Violeta.Controls;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.View.Windows;
 
@@ -185,7 +186,7 @@ public partial class ScriptRepoWindow
             IsUpdating = true;
             IsProgressIndeterminate = true;
             UpdateProgressText = "后台正在自动更新订阅脚本...";
-            Toast.Information("后台正在自动更新订阅脚本，请等待完成");
+            Toast.Information(I18nService.Instance.Translate("后台正在自动更新订阅脚本，请等待完成"));
         }
         else
         {
@@ -272,7 +273,7 @@ public partial class ScriptRepoWindow
     {
         if (SelectedRepoChannel is null)
         {
-            Toast.Warning("请选择一个脚本仓库更新渠道。");
+            Toast.Warning(I18nService.Instance.Translate("请选择一个脚本仓库更新渠道。"));
             return;
         }
 
@@ -282,26 +283,26 @@ public partial class ScriptRepoWindow
         // 验证URL
         if (string.IsNullOrWhiteSpace(repoUrl))
         {
-            Toast.Warning("请输入自定义仓库URL。");
+            Toast.Warning(I18nService.Instance.Translate("请输入自定义仓库URL。"));
             return;
         }
 
         if (repoUrl == "https://example.com/custom-repo")
         {
-            Toast.Warning("请修改默认的自定义URL为有效的仓库地址。");
+            Toast.Warning(I18nService.Instance.Translate("请修改默认的自定义URL为有效的仓库地址。"));
             return;
         }
 
         if (!Uri.TryCreate(repoUrl, UriKind.Absolute, out _))
         {
-            Toast.Warning("请输入有效的URL地址。");
+            Toast.Warning(I18nService.Instance.Translate("请输入有效的URL地址。"));
             return;
         }
 
         try
         {
             // 显示更新中提示
-            Toast.Information("正在更新脚本仓库，请耐心等待...");
+            Toast.Information(I18nService.Instance.Translate("正在更新脚本仓库，请耐心等待..."));
 
             // 设置进度显示
             IsUpdating = true;
@@ -324,11 +325,11 @@ public partial class ScriptRepoWindow
             // 更新结果提示
             if (updated)
             {
-                Toast.Success("脚本仓库更新成功，有新内容");
+                Toast.Success(I18nService.Instance.Translate("脚本仓库更新成功，有新内容"));
             }
             else
             {
-                Toast.Success("脚本仓库已是最新");
+                Toast.Success(I18nService.Instance.Translate("脚本仓库已是最新"));
             }
         }
         catch (Exception ex)
@@ -422,7 +423,7 @@ public partial class ScriptRepoWindow
     {
         if (IsUpdating)
         {
-            Toast.Warning("请等待当前更新完成后再进行重置操作。");
+            Toast.Warning(I18nService.Instance.Translate("请等待当前更新完成后再进行重置操作。"));
             return;
         }
 
@@ -438,7 +439,7 @@ public partial class ScriptRepoWindow
             try
             {
                 await ScriptRepoUpdater.Instance.ResetCurrentRepoAsync();
-                Toast.Success("脚本仓库已重置，请重新更新脚本仓库。");
+                Toast.Success(I18nService.Instance.Translate("脚本仓库已重置，请重新更新脚本仓库。"));
             }
             catch (Exception ex)
             {
@@ -453,13 +454,13 @@ public partial class ScriptRepoWindow
     {
         if (string.IsNullOrWhiteSpace(OnlineDownloadUrl))
         {
-            Toast.Warning("请输入有效的下载地址。");
+            Toast.Warning(I18nService.Instance.Translate("请输入有效的下载地址。"));
             return;
         }
 
         if (IsUpdating)
         {
-            Toast.Warning("请等待当前操作完成后再进行下载。");
+            Toast.Warning(I18nService.Instance.Translate("请等待当前操作完成后再进行下载。"));
             return;
         }
 
@@ -494,7 +495,7 @@ public partial class ScriptRepoWindow
                 File.Delete(tempZipPath);
             }
 
-            Toast.Success("在线脚本仓库下载并导入成功！");
+            Toast.Success(I18nService.Instance.Translate("在线脚本仓库下载并导入成功！"));
         }
         catch (Exception ex)
         {
@@ -511,7 +512,7 @@ public partial class ScriptRepoWindow
     {
         if (IsUpdating)
         {
-            Toast.Warning("请等待当前操作完成后再进行导入。");
+            Toast.Warning(I18nService.Instance.Translate("请等待当前操作完成后再进行导入。"));
             return;
         }
 
@@ -540,7 +541,7 @@ public partial class ScriptRepoWindow
                     });
                 });
 
-                Toast.Success("脚本仓库导入成功！");
+                Toast.Success(I18nService.Instance.Translate("脚本仓库导入成功！"));
             }
         }
         catch (Exception ex)
@@ -558,7 +559,7 @@ public partial class ScriptRepoWindow
     {
         if (IsUpdating)
         {
-            Toast.Warning("请等待当前操作完成后再进行更新。");
+            Toast.Warning(I18nService.Instance.Translate("请等待当前操作完成后再进行更新。"));
             return;
         }
 

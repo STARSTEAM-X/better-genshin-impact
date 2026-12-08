@@ -9,6 +9,7 @@ using System.ComponentModel;
 using System.Threading.Tasks;
 using Windows.System;
 using Wpf.Ui.Violeta.Controls;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Pages.View;
 
@@ -135,7 +136,7 @@ public partial class ScriptGroupConfigViewModel : ObservableObject, IViewModel
         var index = _pathingConfig.TaskCycleConfig.GetExecutionOrder();
         if (index == -1)
         {
-            Toast.Error("计算失败，请检查参数！");
+            Toast.Error(I18nService.Instance.Translate("计算失败，请检查参数！"));
         }
         else
         {

@@ -9,6 +9,7 @@ using BetterGenshinImpact.Helpers.Extensions;
 using BetterGenshinImpact.Service;
 using Wpf.Ui.Violeta.Controls;
 using Size = OpenCvSharp.Size;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.View;
 
@@ -42,7 +43,7 @@ public partial class CaptureTestWindow
     {
         if (hWnd == IntPtr.Zero)
         {
-            Toast.Warning("请选择窗口");
+            Toast.Warning(I18nService.Instance.Translate("请选择窗口"));
             return;
         }
 

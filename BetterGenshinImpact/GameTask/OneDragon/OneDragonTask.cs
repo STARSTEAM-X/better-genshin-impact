@@ -18,6 +18,7 @@ using BetterGenshinImpact.Service.Notification.Model.Enum;
 using BetterGenshinImpact.ViewModel.Pages;
 using Microsoft.Extensions.Logging;
 using Wpf.Ui.Violeta.Controls;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.GameTask.OneDragon;
 
@@ -214,7 +215,7 @@ public class OneDragonTask : ISoloTask<OneDragonParam, NoData>
         catch (Exception e)
         {
             _logger.LogDebug(e, "执行配置组任务时失败");
-            Toast.Error("执行配置组任务时失败");
+            Toast.Error(I18nService.Instance.Translate("执行配置组任务时失败"));
         }
     }
 

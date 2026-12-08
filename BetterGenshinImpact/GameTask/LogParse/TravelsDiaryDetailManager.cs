@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using BetterGenshinImpact.Core.Config;
 using BetterGenshinImpact.Helpers;
 using Wpf.Ui.Violeta.Controls;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.GameTask.LogParse;
 
@@ -81,7 +82,7 @@ public class TravelsDiaryDetailManager
         }
         catch (NoLoginException)
         {
-            Toast.Warning("cookie 未登录或已失效，请重新获取后重试");
+            Toast.Warning(I18nService.Instance.Translate("cookie 未登录或已失效，请重新获取后重试"));
 
             throw;
         }
@@ -151,7 +152,7 @@ public class TravelsDiaryDetailManager
         }
         catch (NoLoginException e)
         {
-            Toast.Warning("token未登录，请重新登录获取，此次将不新最新数据！");
+            Toast.Warning(I18nService.Instance.Translate("token未登录，请重新登录获取，此次将不新最新数据！"));
 
 
         }

@@ -21,6 +21,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using BetterGenshinImpact.Service.Model.MirrorChyan;
 using Wpf.Ui.Violeta.Controls;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service;
 
@@ -248,23 +249,23 @@ public class UpdateService : IUpdateService
     {
         if (response.Code == 7001)
         {
-            Toast.Warning("Mirror酱 CDK 已过期，请重新获取CDK");
+            Toast.Warning(I18nService.Instance.Translate("Mirror酱 CDK 已过期，请重新获取CDK"));
         }
         else if (response.Code == 7002)
         {
-            Toast.Warning("Mirror酱 CDK 错误!");
+            Toast.Warning(I18nService.Instance.Translate("Mirror酱 CDK 错误!"));
         }
         else if (response.Code == 7003)
         {
-            Toast.Warning("Mirror酱 CDK 今日下载次数已达上限");
+            Toast.Warning(I18nService.Instance.Translate("Mirror酱 CDK 今日下载次数已达上限"));
         }
         else if (response.Code == 7004)
         {
-            Toast.Warning("Mirror酱 CDK 类型和待下载的资源不匹配");
+            Toast.Warning(I18nService.Instance.Translate("Mirror酱 CDK 类型和待下载的资源不匹配"));
         }
         else if (response.Code == 7005)
         {
-            Toast.Warning("Mirror酱 CDK 已被封禁");
+            Toast.Warning(I18nService.Instance.Translate("Mirror酱 CDK 已被封禁"));
         }
         else
         {

@@ -1,5 +1,6 @@
 <UserControl x:Class="BetterGenshinImpact.View.Controls.PuloniaRouteCooldownOverviewView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:i18n="clr-namespace:BetterGenshinImpact.Service.I18n"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:b="http://schemas.microsoft.com/xaml/behaviors"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
@@ -78,10 +79,10 @@
                     <ColumnDefinition Width="130" />
                     <ColumnDefinition Width="190" />
                 </Grid.ColumnDefinitions>
-                <TextBlock FontWeight="SemiBold" Text="路线" />
-                <TextBlock Grid.Column="1" Margin="8,0" FontWeight="SemiBold" Text="规则（上次成功时）" />
-                <TextBlock Grid.Column="2" FontWeight="SemiBold" Text="上次成功" />
-                <TextBlock Grid.Column="3" FontWeight="SemiBold" Text="下次可执行" />
+                <TextBlock FontWeight="SemiBold" Text="{i18n:T 路线}" />
+                <TextBlock Grid.Column="1" Margin="8,0" FontWeight="SemiBold" Text="{i18n:T 规则（上次成功时）}" />
+                <TextBlock Grid.Column="2" FontWeight="SemiBold" Text="{i18n:T 上次成功}" />
+                <TextBlock Grid.Column="3" FontWeight="SemiBold" Text="{i18n:T 下次可执行}" />
             </Grid>
         </Border>
         <Grid Grid.Row="3" Margin="0,4,0,0">
@@ -92,7 +93,7 @@
                      VirtualizingPanel.IsVirtualizing="True"
                      VirtualizingPanel.IsVirtualizingWhenGrouping="True"
                      VirtualizingPanel.VirtualizationMode="Recycling"
-                     AutomationProperties.Name="路线 CD 记录列表">
+                     AutomationProperties.Name="{i18n:T 路线 CD 记录列表}">
                 <ListBox.GroupStyle>
                     <GroupStyle>
                         <GroupStyle.HeaderTemplate>
@@ -157,13 +158,13 @@
             <ui:Button Margin="0,0,8,0"
                        Command="{Binding ClearSelectedCommand, Mode=OneWay}"
                        CommandParameter="{Binding SelectedItems, ElementName=CooldownList}"
-                       Content="清除选中记录"
-                       ToolTip="清除后这些路线下次运行会照常执行；运行历史中的成功记录不受影响" />
+                       Content="{i18n:T 清除选中记录}"
+                       ToolTip="{i18n:T 清除后这些路线下次运行会照常执行；运行历史中的成功记录不受影响}" />
             <ui:Button Margin="0,0,8,0"
                        Command="{Binding ClearFilteredCommand, Mode=OneWay}"
-                       Content="清除当前列表全部记录"
-                       ToolTip="先按计划筛选或搜索材料，可一次清除某个计划或某种材料的记录" />
-            <ui:Button Command="{Binding RefreshCommand, Mode=OneWay}" Content="刷新" />
+                       Content="{i18n:T 清除当前列表全部记录}"
+                       ToolTip="{i18n:T 先按计划筛选或搜索材料，可一次清除某个计划或某种材料的记录}" />
+            <ui:Button Command="{Binding RefreshCommand, Mode=OneWay}" Content="{i18n:T 刷新}" />
         </WrapPanel>
     </Grid>
 </UserControl>

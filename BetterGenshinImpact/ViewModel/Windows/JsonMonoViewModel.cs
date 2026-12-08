@@ -9,6 +9,7 @@ using System.Linq;
 using System.Text.Json;
 using System.Windows;
 using Wpf.Ui.Violeta.Controls;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Windows;
 
@@ -52,7 +53,7 @@ public partial class JsonMonoViewModel : ObservableObject
         try
         {
             Global.WriteAllText(JsonPath, JsonText);
-            Toast.Success("保存成功");
+            Toast.Success(I18nService.Instance.Translate("保存成功"));
         }
         catch (Exception e)
         {

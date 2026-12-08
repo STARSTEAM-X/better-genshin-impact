@@ -30,6 +30,7 @@ using Button = Wpf.Ui.Controls.Button;
 using StackPanel = Wpf.Ui.Controls.StackPanel;
 using TextBlock = Wpf.Ui.Controls.TextBlock;
 using TextBox = Wpf.Ui.Controls.TextBox;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Pages;
 
@@ -124,7 +125,7 @@ public partial class JsListViewModel : ViewModel
 
         if (!string.IsNullOrEmpty(item.Manifest.SettingsUi) || !string.IsNullOrEmpty(item.Manifest.SettingsHtml))
         {
-            Toast.Information("此脚本存在配置，不配置可能无法正常运行，建议请添加至【调度器】，并右键修改配置后使用！");
+            Toast.Information(I18nService.Instance.Translate("此脚本存在配置，不配置可能无法正常运行，建议请添加至【调度器】，并右键修改配置后使用！"));
             _logger.LogWarning("此脚本存在配置，可能无法直接从脚本界面运行，建议请添加至【调度器】，并右键修改配置后使用！");
         }
 
@@ -175,7 +176,7 @@ public partial class JsListViewModel : ViewModel
                 }
                 else
                 {
-                    Toast.Warning("脚本目录不存在");
+                    Toast.Warning(I18nService.Instance.Translate("脚本目录不存在"));
                 }
             }
             catch (Exception ex)

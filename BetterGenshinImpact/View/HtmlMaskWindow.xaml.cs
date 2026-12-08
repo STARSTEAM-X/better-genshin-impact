@@ -20,6 +20,7 @@ using BetterGenshinImpact.Infrastructure.WebView;
 using Microsoft.Extensions.Logging;
 using Microsoft.Web.WebView2.Core;
 using Wpf.Ui.Violeta.Controls;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.View;
 
@@ -122,7 +123,7 @@ public partial class HtmlMaskWindow : Window
         {
             TaskControl.Logger.LogWarning("未安装 Microsoft Edge WebView2 运行时，无法打开 HTML 遮罩");
             Application.Current.Dispatcher.Invoke(() =>
-                Toast.Warning("脚本遮罩需要 Microsoft Edge WebView2 运行时，请安装后重试"));
+                Toast.Warning(I18nService.Instance.Translate("脚本遮罩需要 Microsoft Edge WebView2 运行时，请安装后重试")));
             throw new InvalidOperationException("未安装 Microsoft Edge WebView2 运行时，无法打开 HTML 遮罩");
         }
 

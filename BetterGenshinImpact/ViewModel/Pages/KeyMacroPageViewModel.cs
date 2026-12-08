@@ -17,6 +17,7 @@ using System.IO;
 using System.Linq;
 using System.Windows;
 using Wpf.Ui.Violeta.Controls;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Pages;
 
@@ -193,7 +194,7 @@ public partial class KeyMacroPageViewModel : ViewModel
         var imported = _store.Import(dialog.FileNames);
         if (imported.Count == 0)
         {
-            Toast.Warning("没有导入任何宏，请查看日志");
+            Toast.Warning(I18nService.Instance.Translate("没有导入任何宏，请查看日志"));
             return;
         }
 
