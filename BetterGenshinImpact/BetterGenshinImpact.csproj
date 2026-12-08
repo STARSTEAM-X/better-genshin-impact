@@ -130,6 +130,14 @@
 		<PackageReference Include="YoloSharp" Version="6.0.3" />
 	</ItemGroup>
 
+	<!-- 部分 SDK（如 10.0.404 / Roslyn 5.9）不会按 Roslyn 版本筛选分析器，
+	     导致 CommunityToolkit.Mvvm 的 roslyn4.0 与 roslyn4.3 源生成器同时加载并重复生成代码，这里移除 roslyn4.0 副本 -->
+	<Target Name="RemoveDuplicateMvvmToolkitAnalyzers" AfterTargets="ResolvePackageDependenciesForBuild;ResolveNuGetPackageAssets;ResolveLockFileAnalyzers" BeforeTargets="CoreCompile">
+		<ItemGroup>
+			<Analyzer Remove="@(Analyzer)" Condition="'%(Analyzer.NuGetPackageId)' == 'CommunityToolkit.Mvvm' And $([System.String]::Concat('', '%(Analyzer.FullPath)').Contains('roslyn4.0'))" />
+		</ItemGroup>
+	</Target>
+
 	<ItemGroup>
 		<FrameworkReference Include="Microsoft.AspNetCore.App" />
 	</ItemGroup>
