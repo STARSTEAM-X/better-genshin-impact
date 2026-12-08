@@ -1,4 +1,5 @@
 using System;
+using BetterGenshinImpact.Service.I18n;
 using System.Collections.Generic;
 using BetterGenshinImpact.Core.Config;
 using BetterGenshinImpact.GameTask.AutoPick;
@@ -40,8 +41,8 @@ public partial class TriggerSettingsPageViewModel : ViewModel
     [ObservableProperty] private Dictionary<string, string> _pictureInPictureSourceTypeDict =
         new()
         {
-            { nameof(PictureSourceType.CaptureLoop), "60帧模式" },
-            { nameof(PictureSourceType.TriggerDispatcher), "截图器供图" }
+            { nameof(PictureSourceType.CaptureLoop), I18nService.Instance.Translate("60帧模式") },
+            { nameof(PictureSourceType.TriggerDispatcher), I18nService.Instance.Translate("截图器供图") }
         };
     
     [ObservableProperty] private string[] _synopsisPerformanceModels = ["低", "中", "高"];
@@ -49,8 +50,8 @@ public partial class TriggerSettingsPageViewModel : ViewModel
     [ObservableProperty] private Dictionary<string, string> _synopsisStyleDict =
         new()
         {
-            { nameof(SynopsisStyleType.Serious), "正经风格" },
-            { nameof(SynopsisStyleType.Funny), "搞笑风格" }
+            { nameof(SynopsisStyleType.Serious), I18nService.Instance.Translate("正经风格") },
+            { nameof(SynopsisStyleType.Funny), I18nService.Instance.Translate("搞笑风格") }
         };
 
     public AllConfig Config { get; set; }

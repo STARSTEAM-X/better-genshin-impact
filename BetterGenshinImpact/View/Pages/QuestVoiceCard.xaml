@@ -7,6 +7,7 @@
              xmlns:vm="clr-namespace:BetterGenshinImpact.ViewModel.Pages"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
              xmlns:i18n="clr-namespace:BetterGenshinImpact.Service.I18n"
+             xmlns:converters="clr-namespace:BetterGenshinImpact.View.Converters"
              d:DataContext="{d:DesignInstance Type=vm:QuestVoiceCardViewModel}"
              Foreground="{DynamicResource TextFillColorPrimaryBrush}"
              mc:Ignorable="d"
@@ -15,6 +16,7 @@
     <!-- 卡片作为子视图嵌入实时触发页：构造时尚未加入父页面资源树，样式在本视图内定义。 -->
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="QuestVoiceCardBoolVisibility" />
+        <converters:I18nTextConverter x:Key="I18nTextConverter" />
         <Style x:Key="OverallStatusDotStyle" TargetType="Ellipse">
             <Setter Property="Width" Value="10" />
             <Setter Property="Height" Value="10" />
@@ -144,10 +146,10 @@
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Style="{StaticResource OverallStatusDotStyle}" Tag="{Binding Status.OverallStatusState, Mode=OneWay}" />
                         <ui:TextBlock Style="{StaticResource OverallStatusTextStyle}" Tag="{Binding Status.OverallStatusState, Mode=OneWay}"
-                                      Text="{Binding Status.OverallStatus, Mode=OneWay}" />
+                                      Text="{Binding Status.OverallStatus, Mode=OneWay, Converter={StaticResource I18nTextConverter}}" />
                     </StackPanel>
                     <ui:TextBlock Margin="0,4,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap">
-                        <Run Text="{Binding Status.Session, Mode=OneWay}" />
+                        <Run Text="{Binding Status.Session, Mode=OneWay, Converter={StaticResource I18nTextConverter}}" />
                         <Run Text=" · " />
                         <Run Text="{Binding Status.Game, Mode=OneWay}" />
                     </ui:TextBlock>
@@ -158,7 +160,7 @@
                                   Text="{Binding CommandError, Mode=OneWay}"
                                   Visibility="{Binding HasCommandError, Mode=OneWay, Converter={StaticResource QuestVoiceCardBoolVisibility}}" />
                     <ui:TextBlock Margin="0,4,0,0" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap"
-                                  Text="{Binding Status.Validation, Mode=OneWay}" />
+                                  Text="{Binding Status.Validation, Mode=OneWay, Converter={StaticResource I18nTextConverter}}" />
                 </StackPanel>
                 <ui:Button Grid.Column="2" Margin="12,0,8,0" VerticalAlignment="Top" Content="{i18n:T 确认后端已重启}"
                            Command="{Binding ConfirmBackendRestartedCommand, Mode=OneWay}"
@@ -198,7 +200,7 @@
                 <ui:TextBlock Grid.Row="1" Grid.Column="5" Style="{StaticResource StageLabelStyle}" Tag="{Binding Status.PlaybackStage, Mode=OneWay}" Text="{i18n:T 播放}" />
             </Grid>
             <ui:TextBlock Margin="16,0,16,12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"
-                          Text="{Binding Status.StageSummary, Mode=OneWay}" />
+                          Text="{Binding Status.StageSummary, Mode=OneWay, Converter={StaticResource I18nTextConverter}}" />
             <Separator Margin="-18,0" BorderThickness="0,1,0,0" />
             <!-- 当前处理内容 -->
             <Grid Margin="16">
@@ -213,13 +215,13 @@
                         <Run Text=" · " />
                         <Run Text="{Binding Status.Voice, Mode=OneWay}" />
                     </ui:TextBlock>
-                    <ui:TextBlock Margin="0,4,0,0" Text="{Binding Status.Dialogue, Mode=OneWay}" TextWrapping="Wrap" />
+                    <ui:TextBlock Margin="0,4,0,0" Text="{Binding Status.Dialogue, Mode=OneWay, Converter={StaticResource I18nTextConverter}}" TextWrapping="Wrap" />
                     <ui:TextBlock Margin="0,4,0,0" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap">
-                        <Run Text="{Binding Status.DialogueState, Mode=OneWay}" />
+                        <Run Text="{Binding Status.DialogueState, Mode=OneWay, Converter={StaticResource I18nTextConverter}}" />
                         <Run Text="{i18n:T ' · 合成：'}" />
-                        <Run Text="{Binding Status.Tts, Mode=OneWay}" />
+                        <Run Text="{Binding Status.Tts, Mode=OneWay, Converter={StaticResource I18nTextConverter}}" />
                         <Run Text="{i18n:T ' · 播放：'}" />
-                        <Run Text="{Binding Status.Playback, Mode=OneWay}" />
+                        <Run Text="{Binding Status.Playback, Mode=OneWay, Converter={StaticResource I18nTextConverter}}" />
                     </ui:TextBlock>
                 </StackPanel>
             </Grid>

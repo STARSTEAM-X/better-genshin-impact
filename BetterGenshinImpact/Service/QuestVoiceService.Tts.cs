@@ -1,4 +1,5 @@
 using System;
+using BetterGenshinImpact.Service.I18n;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -47,7 +48,7 @@ public sealed partial class QuestVoiceService
                     [new(voice.ReferenceAudioPath, voice.PromptText)], settings.Provider));
                 // 测试入口完整接收后播放；正式流式能力仍由原会话及其 Ready 机制验收。
                 var result = await provider.SynthesizeAsync(settings, request, null, _testCancellation.Token).ConfigureAwait(false);
-                Update(s => s with { Tts = $"合成完成：{result.AudioSeconds:F2}s · {result.SampleRate} Hz · {result.SourceEncoding}", Playback = "正在播放测试语音" });
+                Update(s => s with { Tts = I18nService.Instance.Translate("合成完成：") + $"{result.AudioSeconds:F2}s · {result.SampleRate} Hz · {result.SourceEncoding}", Playback = "正在播放测试语音" });
                 await player.PlayAsync(result.Wav, _testCancellation.Token).ConfigureAwait(false);
                 Update(s => s with { Playback = "测试语音播放完成" });
             }

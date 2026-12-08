@@ -4,6 +4,7 @@ using System.Security.Cryptography;
 using System.Text;
 using BetterGenshinImpact.Core.Config;
 using BetterGenshinImpact.Infrastructure.Storage;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Core.Recognition.ONNX;
 
@@ -19,7 +20,8 @@ public sealed record ResolvedInferenceRuntime(
     int CpuThreads, bool EnableModelCache, string RuntimeDirectory)
 {
     public PaddleOcrCpuOptions PaddleOcrCpu { get; init; } = new();
-    public static InferenceDeviceInfo CpuDevice { get; } = new("CPU", "处理器", 0, "CPU");
+    // 每次按当前界面语言生成名称；记录按值比较，下拉框选中项不受影响
+    public static InferenceDeviceInfo CpuDevice => new("CPU", I18nService.Instance.Translate("处理器"), 0, "CPU");
     /// <summary>
     /// TensorRT、OpenVINO 编译缓存的根目录，与通用文件缓存分开存放
     /// </summary>

@@ -1,4 +1,5 @@
 using System;
+using BetterGenshinImpact.Service.I18n;
 using System.Collections.Generic;
 using BetterGenshinImpact.GameTask.QuestVoice;
 using BetterGenshinImpact.GameTask.QuestVoice.Core.Continuous;
@@ -342,7 +343,7 @@ public sealed partial class QuestVoiceService
                     Voice = voiceDisplay,
                     SpeakerStage = QuestVoiceStageState.Completed,
                     RoutingStage = QuestVoiceStageState.Completed,
-                    StageSummary = $"当前阶段：声线路由完成（{voiceDisplay}）"
+                    StageSummary = string.Format(I18nService.Instance.Translate("当前阶段：声线路由完成（{0}）"), voiceDisplay)
                 });
                 RecordEvent($"声线路由命中：{voiceShortName}");
                 break;
@@ -367,7 +368,7 @@ public sealed partial class QuestVoiceService
                     Playback = playingAudio ? s.Playback : "等待播放音频",
                     StageSummary = streamingMode
                         ? "当前阶段：正在等待流式音频首段返回"
-                        : $"当前阶段：正在请求 {_activeProviderName} 合成语音"
+                        : string.Format(I18nService.Instance.Translate("当前阶段：正在请求 {0} 合成语音"), _activeProviderName)
                 });
                 RecordEvent($"开始 {_activeProviderName} 合成");
                 break;

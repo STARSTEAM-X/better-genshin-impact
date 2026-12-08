@@ -11,6 +11,7 @@
       xmlns:system="clr-namespace:System;assembly=System.Runtime"
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
       xmlns:i18n="clr-namespace:BetterGenshinImpact.Service.I18n"
+      xmlns:converters="clr-namespace:BetterGenshinImpact.View.Converters"
       Title="HomePage"
       d:DataContext="{d:DesignInstance Type=pages:TriggerSettingsPageViewModel}"
       d:DesignHeight="950"
@@ -22,6 +23,7 @@
        mc:Ignorable="d">
 
     <Page.Resources>
+        <converters:I18nTextConverter x:Key="I18nTextConverter" />
         <Style x:Key="AutoPickModeCardStyle" TargetType="{x:Type RadioButton}">
             <Setter Property="MinHeight" Value="112" />
             <Setter Property="Padding" Value="16" />
@@ -816,7 +818,13 @@
                               Grid.Column="1"
                               Margin="0,0,8,0"
                               ItemsSource="{Binding ClickChatOptionNames}"
-                              SelectedItem="{Binding Config.AutoSkipConfig.ClickChatOption, Mode=TwoWay}" />
+                              SelectedItem="{Binding Config.AutoSkipConfig.ClickChatOption, Mode=TwoWay}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Mode=OneWay, Converter={StaticResource I18nTextConverter}}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
                 </Grid>
                 <Grid Margin="16">
                     <Grid.RowDefinitions>

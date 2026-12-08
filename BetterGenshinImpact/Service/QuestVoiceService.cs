@@ -1,4 +1,5 @@
 using System;
+using BetterGenshinImpact.Service.I18n;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Threading;
@@ -395,7 +396,8 @@ public sealed partial class QuestVoiceService : IDisposable
 
     /// <summary>绑定状态来自宿主，不猜测游戏进程。</summary>
     private void RefreshGame() => Update(s => s with { Game = _runtime.Current is { } runtime && !runtime.IsStopping
-        ? $"已绑定 · PID {runtime.Window.ProcessId}" : "未绑定游戏；请先在启动页启用截图" });
+        ? string.Format(I18nService.Instance.Translate("已绑定 · PID {0}"), runtime.Window.ProcessId)
+        : I18nService.Instance.Translate("未绑定游戏；请先在启动页启用截图") });
 
     /// <summary>截图器启动后按开关自动开始。</summary>
     private void OnRuntimeStarted(object? sender, EventArgs e)
