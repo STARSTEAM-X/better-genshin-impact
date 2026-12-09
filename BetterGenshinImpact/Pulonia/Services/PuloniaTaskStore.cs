@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using BetterGenshinImpact.Core.Config;
 using BetterGenshinImpact.Helpers;
 using BetterGenshinImpact.Pulonia.Models;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Pulonia.Services;
 
@@ -142,7 +143,7 @@ public sealed partial class PuloniaTaskStore : IDisposable
                     var other = await ReadPlanAsync(otherPath, otherId, ct).ConfigureAwait(false);
                     if (other is not null && ReferencesPlan(other.RootTask, id))
                         throw new PuloniaTaskValidationException(id,
-                            $"计划“{other.Name}”仍引用此计划，请先移除引用后再删除。");
+                            string.Format(I18nService.Instance.Translate("计划“{0}”仍引用此计划，请先移除引用后再删除。"), other.Name));
                 }
 
             ct.ThrowIfCancellationRequested();
@@ -214,7 +215,7 @@ public sealed partial class PuloniaTaskStore : IDisposable
                 }
                 if (users.Count > 0)
                     throw new PuloniaTaskValidationException(id,
-                        $"计划 {string.Join("、", users)} 仍在使用此方案，请先改掉这些引用后再删除。");
+                        string.Format(I18nService.Instance.Translate("计划 {0} 仍在使用此方案，请先改掉这些引用后再删除。"), string.Join("、", users)));
             }
 
             ct.ThrowIfCancellationRequested();
@@ -392,7 +393,7 @@ public sealed partial class PuloniaTaskStore : IDisposable
                 var backupJson = await ReadIfExistsAsync(path + ".bak", ct).ConfigureAwait(false);
                 if (backupJson is null)
                     throw new PuloniaTaskValidationException(path,
-                        "正式运行状态已损坏且没有可用备份，已停止自动运行。", primaryError);
+                        I18nService.Instance.Translate("正式运行状态已损坏且没有可用备份，已停止自动运行。"), primaryError);
                 try
                 {
                     var recovered = new PuloniaTaskStateLoadResult(PuloniaTaskJson.ReadState(backupJson), true);
@@ -641,7 +642,7 @@ public sealed partial class PuloniaTaskStore : IDisposable
             var delay = WriterLockRetryDelaysMilliseconds[Math.Min(attempt, WriterLockRetryDelaysMilliseconds.Length - 1)];
             if (Environment.TickCount64 - startedAt + delay > WriterLockTimeout.TotalMilliseconds)
                 throw new IOException(
-                    $"Pulonia 存储写锁被其他实例或程序占用超过 {WriterLockTimeout.TotalSeconds:0} 秒，本次写入未执行，请稍后重试。", busy);
+                    string.Format(I18nService.Instance.Translate("Pulonia 存储写锁被其他实例或程序占用超过 {0:0} 秒，本次写入未执行，请稍后重试。"), WriterLockTimeout.TotalSeconds), busy);
             await Task.Delay(delay, ct).ConfigureAwait(false);
         }
     }

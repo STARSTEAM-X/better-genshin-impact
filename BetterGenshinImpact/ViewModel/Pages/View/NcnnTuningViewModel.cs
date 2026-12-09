@@ -3,6 +3,7 @@ using System.ComponentModel;
 using BetterGenshinImpact.Core.Config;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Pages.View;
 
@@ -32,14 +33,14 @@ public partial class NcnnTuningViewModel : ObservableObject
 
     public bool HasChanges => !Settings.Equals(_baseline);
 
-    public string ChangeSummary => HasChanges ? "已修改" : "与已保存一致";
+    public string ChangeSummary => HasChanges ? I18nService.Instance.Translate("已修改") : I18nService.Instance.Translate("与已保存一致");
 
     /// <summary>INT8 只有对应量化模型才真正生效，UI 用该提示避免误导。</summary>
-    public string Int8Hint => "需 int8 量化模型；未量化模型不会因为开启而变快。";
+    public string Int8Hint => I18nService.Instance.Translate("需 int8 量化模型；未量化模型不会因为开启而变快。");
 
-    public string PackingHint => "packing layout 仅在 ARM 等支持打包的平台上带来收益，x86 显卡通常无变化。";
+    public string PackingHint => I18nService.Instance.Translate("packing layout 仅在 ARM 等支持打包的平台上带来收益，x86 显卡通常无变化。");
 
-    public string PixelInputHint => "像素直输省掉一次 CHW 浮点写入，但要求模型输入为 0–255（自带归一化），默认关闭。";
+    public string PixelInputHint => I18nService.Instance.Translate("像素直输省掉一次 CHW 浮点写入，但要求模型输入为 0–255（自带归一化），默认关闭。");
 
     /// <summary>恢复本套参数为 ncnn 默认值（不影响其他两套）。</summary>
     [RelayCommand]

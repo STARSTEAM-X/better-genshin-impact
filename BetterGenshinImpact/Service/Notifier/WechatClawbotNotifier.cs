@@ -16,6 +16,7 @@ using BetterGenshinImpact.Service.Notifier.Interface;
 using Microsoft.Extensions.Logging;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.Notifier;
 
@@ -35,7 +36,7 @@ public sealed class WechatClawbotNotifier : INotifier, IDisposable
     /// </summary>
     public static event Action<string>? SessionExpired;
 
-    public string Name { get; } = "微信 Clawbot";
+    public string Name { get; } = I18nService.Instance.Translate("微信 Clawbot");
 
     private const int MaxRetry = 3;
 

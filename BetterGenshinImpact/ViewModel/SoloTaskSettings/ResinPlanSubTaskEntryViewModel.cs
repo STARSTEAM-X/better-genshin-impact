@@ -3,6 +3,7 @@ using BetterGenshinImpact.GameTask.Common.Resin;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Newtonsoft.Json.Linq;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.SoloTaskSettings;
 
@@ -54,7 +55,7 @@ public sealed partial class ResinPlanSubTaskEntryViewModel : ObservableObject
             // 树脂使用由子任务自己决定时（首领），摘要同时显示次数，卡片上即可看到讨伐几次
             if (Spec.ReadResinUsage(Param) is { } resin && Spec.ResinCapability is { } capability)
             {
-                parts.Add("树脂：" + ResinUsageText.Summary(resin, capability));
+                parts.Add(I18nService.Instance.Translate("树脂：") + ResinUsageText.Summary(resin, capability));
             }
 
             return parts.Count == 0 ? "使用默认设置" : string.Join(" · ", parts);

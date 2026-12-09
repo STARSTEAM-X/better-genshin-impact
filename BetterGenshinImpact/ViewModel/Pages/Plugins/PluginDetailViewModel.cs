@@ -16,6 +16,7 @@ using BetterGenshinImpact.View.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using static BetterGenshinImpact.ViewModel.Pages.Plugins.PluginText;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Pages.Plugins;
 
@@ -143,7 +144,7 @@ public sealed partial class PluginDetailViewModel : ObservableObject
             }
             else
             {
-                parts.Add(T("不在当前商店源中"));
+                parts.Add(T(I18nService.Instance.Translate("不在当前商店源中")));
             }
 
             return string.Join(" · ", parts);
@@ -153,7 +154,7 @@ public sealed partial class PluginDetailViewModel : ObservableObject
     /// <summary>
     /// 右上角的安装状态，如“已安装 1.0.0”“未安装”。
     /// </summary>
-    public string InstalledText => Installed is { } installed ? F("已安装 {0}", installed.Entry.Manifest.Version) : T("未安装");
+    public string InstalledText => Installed is { } installed ? F(I18nService.Instance.Translate("已安装 {0}"), installed.Entry.Manifest.Version) : T(I18nService.Instance.Translate("未安装"));
 
     /// <summary>
     /// 说明：没有说明文档时显示的一段文字。
@@ -202,34 +203,34 @@ public sealed partial class PluginDetailViewModel : ObservableObject
     {
         get
         {
-            var rows = new List<PluginDetailInfo> { new(T("标识"), Id) };
+            var rows = new List<PluginDetailInfo> { new(T(I18nService.Instance.Translate("标识")), Id) };
             if (StoreItem is { } item)
             {
                 var latest = item.InstallableVersion ?? item.Plugin.Versions.FirstOrDefault();
                 if (latest is not null)
                 {
-                    rows.Add(new(T("最新版本"), string.IsNullOrWhiteSpace(latest.ReleasedAt)
+                    rows.Add(new(T(I18nService.Instance.Translate("最新版本")), string.IsNullOrWhiteSpace(latest.ReleasedAt)
                         ? latest.Version
                         : F("{0}（{1}）", latest.Version, latest.ReleasedAt)));
                     if (latest.Packages.FirstOrDefault() is { Size: > 0 } package)
                     {
-                        rows.Add(new(T("大小"), F("{0:F1} MB", package.Size / 1024d / 1024d)));
+                        rows.Add(new(T(I18nService.Instance.Translate("大小")), F("{0:F1} MB", package.Size / 1024d / 1024d)));
                     }
 
-                    rows.Add(new(T("兼容"), item.IncompatibleReason ?? (string.IsNullOrEmpty(latest.MaxHostVersion)
-                        ? F("BetterGI {0} 及以上", latest.SdkVersion)
+                    rows.Add(new(T(I18nService.Instance.Translate("兼容")), item.IncompatibleReason ?? (string.IsNullOrEmpty(latest.MaxHostVersion)
+                        ? F(I18nService.Instance.Translate("BetterGI {0} 及以上"), latest.SdkVersion)
                         : F("BetterGI {0} ～ {1}", latest.SdkVersion, latest.MaxHostVersion))));
-                    rows.Add(new(T("安装包"), string.Join(" → ", latest.Packages.Select(DescribePackage))));
+                    rows.Add(new(T(I18nService.Instance.Translate("安装包")), string.Join(" → ", latest.Packages.Select(DescribePackage))));
                 }
             }
 
             if (Installed is { } installed)
             {
-                rows.Add(new(T("已安装版本"), installed.Entry.Manifest.Version));
-                rows.Add(new(T("提供的功能"), installed.ImplementationsText));
+                rows.Add(new(T(I18nService.Instance.Translate("已安装版本")), installed.Entry.Manifest.Version));
+                rows.Add(new(T(I18nService.Instance.Translate("提供的功能")), installed.ImplementationsText));
             }
 
-            rows.Add(new(T("来源"), StoreItem?.Source.Name ?? T("本地安装")));
+            rows.Add(new(T(I18nService.Instance.Translate("来源")), StoreItem?.Source.Name ?? T(I18nService.Instance.Translate("本地安装"))));
             return rows;
         }
     }
@@ -264,10 +265,10 @@ public sealed partial class PluginDetailViewModel : ObservableObject
     /// </summary>
     public string NoPluggablesText => Installed switch
     {
-        { IsLanguageOnly: true } => T("这个插件提供界面语言或游戏语言，请在 设置 › 通用设置 中选择。"),
-        { IsProblem: true } => T("插件无法加载，修复后可以在这里选择它提供的功能。"),
-        { Entry.State: PluginState.Enabled } => T("这个插件没有提供可选择的功能。"),
-        _ => T("启用插件后，可以在这里选择它提供的功能。"),
+        { IsLanguageOnly: true } => T(I18nService.Instance.Translate("这个插件提供界面语言或游戏语言，请在 设置 › 通用设置 中选择。")),
+        { IsProblem: true } => T(I18nService.Instance.Translate("插件无法加载，修复后可以在这里选择它提供的功能。")),
+        { Entry.State: PluginState.Enabled } => T(I18nService.Instance.Translate("这个插件没有提供可选择的功能。")),
+        _ => T(I18nService.Instance.Translate("启用插件后，可以在这里选择它提供的功能。")),
     };
 
     /// <summary>

@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using BetterGenshinImpact.Core.Script.Repositories;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Windows.Pulonia;
 
@@ -75,7 +76,7 @@ public partial class PuloniaRemoteRepositoryDialogViewModel : ViewModel
         ErrorMessage = string.Empty;
         ScriptRepositoryRegistration? added = null;
         try { added = await _repositories.AddRemoteRepositoryAsync(RepositoryName, RemoteUrl, Branch); }
-        catch (Exception ex) { ErrorMessage = "添加远程仓库失败：" + ex.Message; }
+        catch (Exception ex) { ErrorMessage = I18nService.Instance.Translate("添加远程仓库失败：") + ex.Message; }
         finally { IsBusy = false; }
         // 先解除忙碌状态，再通知窗口接受结果，关闭时不会中断注册。
         AddedRepository = added;

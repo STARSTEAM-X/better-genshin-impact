@@ -7,6 +7,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using BetterGenshinImpact.Service.Notification.Model;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.Notifier;
 
@@ -190,9 +191,9 @@ public class NotifierManager
         }
 
         if (notifier == null)
-            return "通知类型未启用";
+            return I18nService.Instance.Translate("通知类型未启用");
         if (lease == null)
-            return "通知器正在被移除，请稍后重试";
+            return I18nService.Instance.Translate("通知器正在被移除，请稍后重试");
 
         try
         {

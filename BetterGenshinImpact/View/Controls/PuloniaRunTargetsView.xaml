@@ -97,7 +97,7 @@
                                               ItemsSource="{Binding AccountChoices, Mode=OneWay}"
                                               SelectedValue="{Binding SelectedAccountId, Mode=TwoWay}"
                                               SelectedValuePath="Key"
-                                              ToolTip="该实例的当前账户：修改立即保存，正在运行的任务不受影响，下一次运行开始时生效"
+                                              ToolTip="{i18n:T 该实例的当前账户：修改立即保存，正在运行的任务不受影响，下一次运行开始时生效}"
                                               Visibility="{Binding CanChangeAccount, Mode=OneWay, Converter={StaticResource RunTargetsVisibility}}"
                                               AutomationProperties.Name="{Binding InstanceName, Mode=OneWay, StringFormat={}{0} 的当前账户}" />
                                     <TextBlock VerticalAlignment="Center"

@@ -7,6 +7,7 @@ using BetterGenshinImpact.Service.Notifier.Interface;
 using MailKit.Security;
 using MimeKit;
 using SixLabors.ImageSharp;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.Notifier
 {
@@ -97,7 +98,7 @@ namespace BetterGenshinImpact.Service.Notifier
             }
             catch (System.Exception ex)
             {
-                var errorMessage = $"发送邮件失败: {ex.Message}";
+                var errorMessage = string.Format(I18nService.Instance.Translate("发送邮件失败: {0}"), ex.Message);
                 throw new NotifierException(errorMessage);
             }
         }
@@ -153,7 +154,7 @@ namespace BetterGenshinImpact.Service.Notifier
         private string FormatEmailSubject(BaseNotificationData content)
         {
             // 可以根据实际需求自定义邮件主题格式
-            return $"通知 - {content.GetType().Name}";
+            return string.Format(I18nService.Instance.Translate("通知 - {0}"), content.GetType().Name);
         }
 
         private string FormatEmailBody(BaseNotificationData content)
@@ -162,7 +163,7 @@ namespace BetterGenshinImpact.Service.Notifier
             builder.AppendLine("<html><body style='font-family: Arial, sans-serif;'>");
 
             // 添加通知标题
-            builder.AppendLine("<h2 style='color: #333;'>通知详情</h2>");
+            builder.AppendLine(I18nService.Instance.Translate("<h2 style='color: #333;'>通知详情</h2>"));
 
             // 添加通知内容
             foreach (var prop in content.GetType().GetProperties())
@@ -181,7 +182,7 @@ namespace BetterGenshinImpact.Service.Notifier
             // 添加提示信息
             if (content.Screenshot != null)
             {
-                builder.AppendLine("<p><em>截图已作为附件添加到邮件中。</em></p>");
+                builder.AppendLine(I18nService.Instance.Translate("<p><em>截图已作为附件添加到邮件中。</em></p>"));
             }
             
             builder.AppendLine("</body></html>");

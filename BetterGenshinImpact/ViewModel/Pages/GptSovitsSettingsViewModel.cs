@@ -9,6 +9,7 @@ using BetterGenshinImpact.Service;
 using BetterGenshinImpact.ViewModel.Pages.QuestVoiceSettings;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Pages;
 
@@ -64,7 +65,7 @@ public partial class GptSovitsSettingsViewModel : ObservableObject
         {
             Interlocked.Increment(ref _connectionGeneration);
             if (ServiceUrl != ActiveServiceUrl && e.PropertyName == nameof(QuestVoiceConfig.UseRemoteService)) ServiceUrl = ActiveServiceUrl;
-            ConnectionStatus = "连接设置已更改，请主动测试";
+            ConnectionStatus = I18nService.Instance.Translate("连接设置已更改，请主动测试");
         }
     }
 
@@ -73,7 +74,7 @@ public partial class GptSovitsSettingsViewModel : ObservableObject
     {
         Interlocked.Increment(ref _connectionGeneration);
         if (!EngineSettingsViewModel.IsValidUrl(value))
-        { UrlValidationMessage = "请输入有效的 HTTP/HTTPS 地址（不含账号、查询参数或片段）"; return; }
+        { UrlValidationMessage = I18nService.Instance.Translate("请输入有效的 HTTP/HTTPS 地址（不含账号、查询参数或片段）"); return; }
         ActiveServiceUrl = value.Trim();
         UrlValidationMessage = "";
     }

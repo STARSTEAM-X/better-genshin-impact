@@ -7,6 +7,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.Instance;
 
@@ -162,11 +163,11 @@ public sealed class WebViewInstanceStore
 
         if (normalized.Length == 0)
         {
-            error = "实例名不能为空";
+            error = I18nService.Instance.Translate("实例名不能为空");
         }
         else if (normalized.Length > MaxNameLength)
         {
-            error = $"实例名不能超过 {MaxNameLength} 个字符";
+            error = string.Format(I18nService.Instance.Translate("实例名不能超过 {0} 个字符"), MaxNameLength);
         }
         else if (normalized.IndexOfAny(InvalidNameChars) >= 0 || normalized.Any(char.IsControl))
         {
@@ -174,11 +175,11 @@ public sealed class WebViewInstanceStore
         }
         else if (normalized.EndsWith('.'))
         {
-            error = "实例名不能以 . 结尾";
+            error = I18nService.Instance.Translate("实例名不能以 . 结尾");
         }
         else if (ReservedNames.Contains(normalized.Split('.')[0]))
         {
-            error = $"「{normalized}」是 Windows 保留名，不能作为实例名";
+            error = string.Format(I18nService.Instance.Translate("「{0}」是 Windows 保留名，不能作为实例名"), normalized);
         }
 
         return error.Length == 0;

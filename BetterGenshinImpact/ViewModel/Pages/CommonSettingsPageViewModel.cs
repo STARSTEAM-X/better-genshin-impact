@@ -108,7 +108,7 @@ public partial class CommonSettingsPageViewModel : ViewModel
     /// 设置页“存储空间”卡片的说明文字。
     /// </summary>
     [ObservableProperty]
-    private string _storageSummaryText = "正在计算占用…";
+    private string _storageSummaryText = I18nService.Instance.Translate("正在计算占用…");
 
     private readonly TpConfig _tpConfig;
 
@@ -120,9 +120,9 @@ public partial class CommonSettingsPageViewModel : ViewModel
     
     [ObservableProperty] private List<Tuple<TimeSpan, string>> _serverTimeZones =
     [
-        Tuple.Create(TimeSpan.FromHours(8), "其他 UTC+08"),
-        Tuple.Create(TimeSpan.FromHours(1), "欧服 UTC+01"),
-        Tuple.Create(TimeSpan.FromHours(-5), "美服 UTC-05")
+        Tuple.Create(TimeSpan.FromHours(8), I18nService.Instance.Translate("其他 UTC+08")),
+        Tuple.Create(TimeSpan.FromHours(1), I18nService.Instance.Translate("欧服 UTC+01")),
+        Tuple.Create(TimeSpan.FromHours(-5), I18nService.Instance.Translate("美服 UTC-05"))
     ];
 
     public IReadOnlyDictionary<ItemIconRecognitionMode, string> ItemIconRecognitionModes { get; } =
@@ -210,7 +210,7 @@ public partial class CommonSettingsPageViewModel : ViewModel
             var token = Config.ExternalAccessConfig.AccessToken;
             if (string.IsNullOrEmpty(token))
             {
-                return "尚未生成";
+                return I18nService.Instance.Translate("尚未生成");
             }
 
             return token.Length <= 8
@@ -283,7 +283,7 @@ public partial class CommonSettingsPageViewModel : ViewModel
         //            Owner = this,
         WebpageWindow cookieWin = new()
         {
-            Title = "日志分析",
+            Title = I18nService.Instance.Translate("日志分析"),
             Width = 800,
             Height = 600,
 
@@ -392,7 +392,7 @@ public partial class CommonSettingsPageViewModel : ViewModel
     public void OnRefreshMaskSettings()
     {
         WeakReferenceMessenger.Default.Send(
-            new PropertyChangedMessage<object>(this, "RefreshSettings", new object(), "重新计算控件位置"));
+            new PropertyChangedMessage<object>(this, "RefreshSettings", new object(), I18nService.Instance.Translate("重新计算控件位置")));
     }
 
     private void OnOverlayStyleChanged()
@@ -576,12 +576,12 @@ public partial class CommonSettingsPageViewModel : ViewModel
         {
             var areas = _storageService.GetAreas().Where(area => StorageSummaryGroups.Contains(area.Group)).ToList();
             var sizes = await Task.WhenAll(areas.Select(area => _storageService.MeasureAsync(area, CancellationToken.None)));
-            StorageSummaryText = $"缓存、下载、网页数据和临时文件共占用 {ByteSizeFormatter.Format(sizes.Sum())}";
+            StorageSummaryText = string.Format(I18nService.Instance.Translate("缓存、下载、网页数据和临时文件共占用 {0}"), ByteSizeFormatter.Format(sizes.Sum()));
             _storageSummaryUpdatedAt = DateTime.UtcNow;
         }
         catch (Exception)
         {
-            StorageSummaryText = "查看和清理缓存、下载、网页数据与临时文件";
+            StorageSummaryText = I18nService.Instance.Translate("查看和清理缓存、下载、网页数据与临时文件");
         }
         finally
         {
@@ -608,7 +608,7 @@ public partial class CommonSettingsPageViewModel : ViewModel
 
         var dialog = new OpenFileDialog
         {
-            Title = "选择脚本仓库压缩包",
+            Title = I18nService.Instance.Translate("选择脚本仓库压缩包"),
             Filter = "Zip Files (*.zip)|*.zip",
             Multiselect = false
         };
@@ -622,7 +622,7 @@ public partial class CommonSettingsPageViewModel : ViewModel
             }
             catch (Exception ex)
             {
-                ThemedMessageBox.Error($"脚本仓库离线包导入失败：{ex.Message}");
+                ThemedMessageBox.Error(string.Format(I18nService.Instance.Translate("脚本仓库离线包导入失败：{0}"), ex.Message));
             }
         }
     }
@@ -798,8 +798,8 @@ public partial class CommonSettingsPageViewModel : ViewModel
     {
         var dialog = new OpenFileDialog
         {
-            Filter = "图片文件|*.png;*.jpg;*.jpeg;*.bmp;*.gif",
-            Title = "选择准星图片"
+            Filter = I18nService.Instance.Translate("图片文件|*.png;*.jpg;*.jpeg;*.bmp;*.gif"),
+            Title = I18nService.Instance.Translate("选择准星图片")
         };
         if (dialog.ShowDialog() == true)
         {
@@ -813,8 +813,8 @@ public partial class CommonSettingsPageViewModel : ViewModel
         var dialog = new OpenFileDialog
         {
             // 注意：不声明 *.webp —— WPF BitmapImage 原生不支持 WebP 解码，声明了会导致用户选中后加载失败
-            Filter = "图片文件|*.png;*.jpg;*.jpeg;*.bmp;*.gif",
-            Title = "选择主窗口背景图片"
+            Filter = I18nService.Instance.Translate("图片文件|*.png;*.jpg;*.jpeg;*.bmp;*.gif"),
+            Title = I18nService.Instance.Translate("选择主窗口背景图片")
         };
         if (dialog.ShowDialog() == true)
         {
@@ -943,8 +943,8 @@ public sealed class OverlayStyleSettingGroup : ObservableObject
     {
         return
         [
-            new OverlayStyleSettingGroup("全局遮罩配置", "控制整个遮罩窗口的通用显示效果。", OverlayStyleSettingGroupKind.Global, CreateGlobalItems(config, onChanged)),
-            new OverlayStyleSettingGroup("日志遮罩", "显示运行日志，方便查看当前任务执行到哪一步。", OverlayStyleSettingGroupKind.Log, [
+            new OverlayStyleSettingGroup(I18nService.Instance.Translate("全局遮罩配置"), I18nService.Instance.Translate("控制整个遮罩窗口的通用显示效果。"), OverlayStyleSettingGroupKind.Global, CreateGlobalItems(config, onChanged)),
+            new OverlayStyleSettingGroup(I18nService.Instance.Translate("日志遮罩"), I18nService.Instance.Translate("显示运行日志，方便查看当前任务执行到哪一步。"), OverlayStyleSettingGroupKind.Log, [
                 OverlayStyleSettingItem.Color(config, nameof(MaskWindowConfig.LogPanelBackgroundColor), "日志区域背景色", "日志窗口底色。", onChanged),
                 OverlayStyleSettingItem.Color(config, nameof(MaskWindowConfig.LogPanelBorderColor), "日志区域边框颜色", "日志窗口边框颜色。边框粗细为 0 时不会显示边框。", onChanged),
                 OverlayStyleSettingItem.Number(config, nameof(MaskWindowConfig.LogPanelBorderThickness), "日志区域边框粗细", "日志窗口边框线宽。填 0 表示不显示边框。", onChanged),
@@ -955,7 +955,7 @@ public sealed class OverlayStyleSettingGroup : ObservableObject
                 OverlayStyleSettingItem.Number(config, nameof(MaskWindowConfig.LogShadowOpacity), "日志阴影透明度", "日志阴影强度，0 表示没有阴影，1 表示最明显。", onChanged),
                 OverlayStyleSettingItem.Number(config, nameof(MaskWindowConfig.LogShadowBlurRadius), "日志阴影模糊半径", "日志阴影的扩散范围，数值越大阴影越柔和。", onChanged),
             ], config, nameof(MaskWindowConfig.ShowLogBox), onChanged),
-            new OverlayStyleSettingGroup("状态遮罩", "显示实时任务的启用状态，用来快速确认当前有哪些功能正在工作。", OverlayStyleSettingGroupKind.Status, [
+            new OverlayStyleSettingGroup(I18nService.Instance.Translate("状态遮罩"), I18nService.Instance.Translate("显示实时任务的启用状态，用来快速确认当前有哪些功能正在工作。"), OverlayStyleSettingGroupKind.Status, [
                 OverlayStyleSettingItem.Color(config, nameof(MaskWindowConfig.StatusPanelBackgroundColor), "任务状态栏背景色", "状态栏底色。", onChanged),
                 OverlayStyleSettingItem.Color(config, nameof(MaskWindowConfig.StatusPanelBorderColor), "任务状态栏边框颜色", "状态栏边框颜色。边框粗细为 0 时不会显示边框。", onChanged),
                 OverlayStyleSettingItem.Number(config, nameof(MaskWindowConfig.StatusPanelBorderThickness), "任务状态栏边框粗细", "状态栏边框线宽。填 0 表示不显示边框。", onChanged),
@@ -967,7 +967,7 @@ public sealed class OverlayStyleSettingGroup : ObservableObject
                 OverlayStyleSettingItem.Number(config, nameof(MaskWindowConfig.StatusShadowOpacity), "状态栏阴影透明度", "状态栏阴影强度，0 表示没有阴影，1 表示最明显。", onChanged),
                 OverlayStyleSettingItem.Number(config, nameof(MaskWindowConfig.StatusShadowBlurRadius), "状态栏阴影模糊半径", "状态栏阴影的扩散范围，数值越大阴影越柔和。", onChanged),
             ], config, nameof(MaskWindowConfig.ShowStatus), onChanged),
-            new OverlayStyleSettingGroup("性能指标遮罩", "显示帧率、处理耗时和硬件占用等运行指标。", OverlayStyleSettingGroupKind.Metrics, [
+            new OverlayStyleSettingGroup(I18nService.Instance.Translate("性能指标遮罩"), I18nService.Instance.Translate("显示帧率、处理耗时和硬件占用等运行指标。"), OverlayStyleSettingGroupKind.Metrics, [
                 OverlayStyleSettingItem.Color(config, nameof(MaskWindowConfig.MetricsPanelBackgroundColor), "指标栏背景色", "指标栏底色。", onChanged),
                 OverlayStyleSettingItem.Color(config, nameof(MaskWindowConfig.MetricsPanelBorderColor), "指标栏边框颜色", "指标栏边框颜色。边框粗细为 0 时不会显示边框。", onChanged),
                 OverlayStyleSettingItem.Number(config, nameof(MaskWindowConfig.MetricsPanelBorderThickness), "指标栏边框粗细", "指标栏边框线宽。填 0 表示不显示边框。", onChanged),
@@ -982,7 +982,7 @@ public sealed class OverlayStyleSettingGroup : ObservableObject
                 OverlayStyleSettingItem.Number(config, nameof(MaskWindowConfig.MetricsShadowOpacity), "指标栏阴影透明度", "指标栏阴影强度，0 表示没有阴影，1 表示最明显。", onChanged),
                 OverlayStyleSettingItem.Number(config, nameof(MaskWindowConfig.MetricsShadowBlurRadius), "指标栏阴影模糊半径", "指标栏阴影的扩散范围，数值越大阴影越柔和。", onChanged),
             ], config, nameof(MaskWindowConfig.ShowOverlayMetrics), onChanged),
-            new OverlayStyleSettingGroup("方位遮罩", "在小地图周围显示东、南、西、北文字，辅助判断朝向。", OverlayStyleSettingGroupKind.Direction, [
+            new OverlayStyleSettingGroup(I18nService.Instance.Translate("方位遮罩"), I18nService.Instance.Translate("在小地图周围显示东、南、西、北文字，辅助判断朝向。"), OverlayStyleSettingGroupKind.Direction, [
                 OverlayStyleSettingItem.Color(config, nameof(MaskWindowConfig.DirectionTextColor), "方位文字颜色", "小地图周围方位文字的颜色。", onChanged),
                 OverlayStyleSettingItem.Number(config, nameof(MaskWindowConfig.DirectionFontSize), "方位文字大小", "小地图方位文字字号。", onChanged),
                 OverlayStyleSettingItem.Bool(config, nameof(MaskWindowConfig.DirectionShadowEnabled), "显示方位文字阴影", "开启后方位文字在复杂背景上更容易看清。", onChanged),
@@ -990,7 +990,7 @@ public sealed class OverlayStyleSettingGroup : ObservableObject
                 OverlayStyleSettingItem.Number(config, nameof(MaskWindowConfig.DirectionShadowOpacity), "方位文字阴影透明度", "方位文字阴影强度，0 表示没有阴影，1 表示最明显。", onChanged),
                 OverlayStyleSettingItem.Number(config, nameof(MaskWindowConfig.DirectionShadowBlurRadius), "方位文字阴影模糊半径", "方位文字阴影的扩散范围，数值越大阴影越柔和。", onChanged),
             ], config, nameof(MaskWindowConfig.DirectionsEnabled), onChanged),
-            new OverlayStyleSettingGroup("识别结果遮罩", "显示图像识别的框线和文字。", OverlayStyleSettingGroupKind.Recognition, [
+            new OverlayStyleSettingGroup(I18nService.Instance.Translate("识别结果遮罩"), I18nService.Instance.Translate("显示图像识别的框线和文字。"), OverlayStyleSettingGroupKind.Recognition, [
                 OverlayStyleSettingItem.Bool(config, nameof(MaskWindowConfig.RecognitionUseDrawableStyle), "统一识别框线颜色", "关闭时保留任务自己指定的颜色；开启后使用下面设置的统一颜色。", onChanged),
                 OverlayStyleSettingItem.Color(config, nameof(MaskWindowConfig.RecognitionRectStrokeColor), "识别矩形边框颜色", "开启统一颜色后，识别矩形框使用的颜色。", onChanged),
                 OverlayStyleSettingItem.Number(config, nameof(MaskWindowConfig.RecognitionRectStrokeThickness), "识别矩形线宽", "开启统一颜色后，识别矩形框的线宽。", onChanged),
@@ -999,14 +999,14 @@ public sealed class OverlayStyleSettingGroup : ObservableObject
                 OverlayStyleSettingItem.Color(config, nameof(MaskWindowConfig.RecognitionTextColor), "识别文字颜色", "普通识别结果文字的颜色。", onChanged),
                 OverlayStyleSettingItem.Number(config, nameof(MaskWindowConfig.RecognitionTextFontSize), "识别文字大小", "普通识别结果文字的基础字号。", onChanged),
             ], config, nameof(MaskWindowConfig.DisplayRecognitionResultsOnMask), onChanged),
-            new OverlayStyleSettingGroup("剧情简介遮罩", "触发对话后在游戏画面上展示本轮对话的剧情简介。开关与「触发器设置 - 自动剧情」中的显示剧情简介相同。", OverlayStyleSettingGroupKind.Synopsis, [
+            new OverlayStyleSettingGroup(I18nService.Instance.Translate("剧情简介遮罩"), I18nService.Instance.Translate("触发对话后在游戏画面上展示本轮对话的剧情简介。开关与「触发器设置 - 自动剧情」中的显示剧情简介相同。"), OverlayStyleSettingGroupKind.Synopsis, [
                 OverlayStyleSettingItem.Color(config, nameof(MaskWindowConfig.SynopsisTextColor), "简介文字颜色", "简介正文的颜色。", onChanged),
                 OverlayStyleSettingItem.Color(config, nameof(MaskWindowConfig.SynopsisBackgroundColor), "简介底板颜色", "简介面板的底色，可调整不透明度。底板越不透明，文字越容易和游戏画面区分。", onChanged),
                 OverlayStyleSettingItem.Color(config, nameof(MaskWindowConfig.SynopsisAccentColor), "简介强调色", "标题、边框以及简介中关键词的颜色。", onChanged),
                 OverlayStyleSettingItem.Number(config, nameof(MaskWindowConfig.SynopsisFontSize), "简介文字大小", "简介正文的基础字号，范围 10-72。", onChanged),
                 OverlayStyleSettingItem.Slider(config, nameof(MaskWindowConfig.SynopsisFontScale), "简介缩放率", "启用遮罩字体缩放后，在简介字号的基础上叠加缩放，范围为 0.5-3.0 倍。", MaskWindowConfig.MinLogFontScale, MaskWindowConfig.MaxLogFontScale, 0.1, onChanged),
             ], autoSkipConfig, nameof(AutoSkipConfig.SynopsisEnabled), onChanged),
-            new OverlayStyleSettingGroup("自定义 HTML 遮罩", "用 HTML 制作遮罩。", OverlayStyleSettingGroupKind.CustomHtml, [
+            new OverlayStyleSettingGroup(I18nService.Instance.Translate("自定义 HTML 遮罩"), I18nService.Instance.Translate("用 HTML 制作遮罩。"), OverlayStyleSettingGroupKind.CustomHtml, [
                 OverlayStyleSettingItem.Bool(config, nameof(MaskWindowConfig.CustomHtmlMaskClickThrough), "HTML 遮罩鼠标穿透", "开启后鼠标可穿透遮罩；关闭后 HTML 内容可以接收点击和输入。", onChanged),
                 OverlayStyleSettingItem.Bool(config, nameof(MaskWindowConfig.CustomHtmlMaskAutoReloadOnSave), "保存后自动刷新 HTML", "开启后保存 HTML 会立即刷新已经打开的自定义遮罩。", onChanged),
             ], config, nameof(MaskWindowConfig.CustomHtmlMaskEnabled), onChanged),

@@ -44,14 +44,14 @@
                       DisplayMemberPath="Label"
                       ItemsSource="{Binding AccountOptions, Mode=OneWay}"
                       SelectedItem="{Binding SelectedAccount, Mode=TwoWay}"
-                      ToolTip="账户"
+                      ToolTip="{i18n:T 账户}"
                       Visibility="{Binding IsAccountFilterVisible, Mode=OneWay, Converter={StaticResource OverviewBoolVisibility}}" />
             <ComboBox Width="190"
                       Margin="0,0,8,6"
                       DisplayMemberPath="Label"
                       ItemsSource="{Binding PlanOptions, Mode=OneWay}"
                       SelectedItem="{Binding SelectedPlan, Mode=TwoWay}"
-                      ToolTip="只看所选计划用到的路线（含目录引用与计划引用）" />
+                      ToolTip="{i18n:T 只看所选计划用到的路线（含目录引用与计划引用）}" />
             <ComboBox Width="150"
                       Margin="0,0,8,6"
                       DisplayMemberPath="Label"
@@ -59,7 +59,7 @@
                       SelectedItem="{Binding SelectedState, Mode=TwoWay}" />
             <ui:TextBox Width="220"
                         Margin="0,0,8,6"
-                        PlaceholderText="搜索路线、目录或材料"
+                        PlaceholderText="{i18n:T 搜索路线、目录或材料}"
                         Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
         </WrapPanel>
         <TextBlock Grid.Row="1"

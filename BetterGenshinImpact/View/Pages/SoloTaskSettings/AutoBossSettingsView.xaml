@@ -35,7 +35,7 @@
                     <TextBlock Style="{StaticResource SoloDescription}" Text="{i18n:T 填写游戏内队伍名称；留空使用当前队伍。}"/>
                 </StackPanel>
             </ui:CardControl.Header>
-            <ui:TextBox Width="210" Text="{Binding TeamName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="留空则不切换队伍"/>
+            <ui:TextBox Width="210" Text="{Binding TeamName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="{i18n:T 留空则不切换队伍}"/>
         </ui:CardControl>
 
         <ui:CardControl Style="{StaticResource SoloCard}">

@@ -64,7 +64,7 @@ public partial class FeedWindowViewModel : ViewModel
 
             var item = new FeedItem
             {
-                Title = "【实时获取】前瞻直播兑换码",
+                Title = I18nService.Instance.Translate("【实时获取】前瞻直播兑换码"),
                 Content = displayItems.Count > 0 ? string.Join("\n", displayItems) : string.Empty,
                 Time = DateTime.Now.ToString("yyyy-MM-dd HH:mm"),
                 Codes = codeList.Select(c => c.Code).ToList()
@@ -88,7 +88,7 @@ public partial class FeedWindowViewModel : ViewModel
         }
         catch (Exception ex)
         {
-            Toast.Error($"获取前瞻兑换码失败: {ex.Message}");
+            Toast.Error(string.Format(I18nService.Instance.Translate("获取前瞻兑换码失败: {0}"), ex.Message));
         }
         finally
         {
@@ -131,7 +131,7 @@ public partial class FeedWindowViewModel : ViewModel
         }
         catch (Exception ex)
         {
-            Toast.Error($"复制兑换码失败: {ex.Message}");
+            Toast.Error(string.Format(I18nService.Instance.Translate("复制兑换码失败: {0}"), ex.Message));
         }
     }
 
@@ -172,7 +172,7 @@ public partial class FeedWindowViewModel : ViewModel
         }
         catch (Exception ex)
         {
-            Toast.Error($"获取兑换码失败: {ex.Message}");
+            Toast.Error(string.Format(I18nService.Instance.Translate("获取兑换码失败: {0}"), ex.Message));
         }
         finally
         {

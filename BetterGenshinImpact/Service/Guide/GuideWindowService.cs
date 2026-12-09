@@ -336,7 +336,7 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
         Recompute();
         ApplyPosition();
         _view?.BringToTopmost();
-        State.ShowOsd("已恢复小窗：鼠标穿透已关闭，不透明度 100%", 2500);
+        State.ShowOsd(I18nService.Instance.Translate("已恢复小窗：鼠标穿透已关闭，不透明度 100%"), 2500);
     });
 
     /// <summary>
@@ -367,7 +367,7 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
             catch (Exception e)
             {
                 _logger.LogError(e, "打开悬浮小窗失败");
-                Toast.Error($"打开悬浮小窗失败：{e.Message}");
+                Toast.Error(string.Format(I18nService.Instance.Translate("打开悬浮小窗失败：{0}"), e.Message));
                 return;
             }
         }
@@ -399,7 +399,7 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
         if (created && !Config.AltHintShown)
         {
             Config.AltHintShown = true;
-            State.ShowOsd("提示：在游戏中按住 Alt 把鼠标移到小窗上即可操作", 4500);
+            State.ShowOsd(I18nService.Instance.Translate("提示：在游戏中按住 Alt 把鼠标移到小窗上即可操作"), 4500);
         }
     }
 
@@ -532,7 +532,7 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
         }
 
         State.IsPlaying = !wasPlaying;
-        State.ShowOsd(wasPlaying ? "已暂停" : "播放");
+        State.ShowOsd(wasPlaying ? I18nService.Instance.Translate("已暂停") : I18nService.Instance.Translate("播放"));
     });
 
     /// <inheritdoc />
@@ -553,7 +553,7 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
 
         var target = State.CurrentTime + seconds * Math.Sign(direction);
         State.CurrentTime = State.Duration > 0 ? Math.Clamp(target, 0, State.Duration) : Math.Max(0, target);
-        State.ShowOsd($"{(direction > 0 ? "快进" : "快退")} {seconds} 秒 · {State.TimeText}");
+        State.ShowOsd(string.Format(I18nService.Instance.Translate("{0} {1} 秒 · {2}"), (direction > 0 ? I18nService.Instance.Translate("快进") : I18nService.Instance.Translate("快退")), seconds, State.TimeText));
     });
 
     /// <inheritdoc />
@@ -598,7 +598,7 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
         }
 
         State.PlaybackRate = rate;
-        State.ShowOsd($"倍速 {rate:0.##}x");
+        State.ShowOsd(string.Format(I18nService.Instance.Translate("倍速 {0:0.##}x"), rate));
     }
 
     /// <inheritdoc />
@@ -624,7 +624,7 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
         }
 
         State.PlaybackRate = boost;
-        State.ShowOsd($"临时加速 {boost:0.##}x", 800);
+        State.ShowOsd(string.Format(I18nService.Instance.Translate("临时加速 {0:0.##}x"), boost), 800);
     });
 
     /// <inheritdoc />
@@ -641,7 +641,7 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
         if (result.Ok)
         {
             State.PlaybackRate = previous;
-            State.ShowOsd($"倍速 {previous:0.##}x", 800);
+            State.ShowOsd(string.Format(I18nService.Instance.Translate("倍速 {0:0.##}x"), previous), 800);
         }
     });
 
@@ -669,7 +669,7 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
         }
 
         State.Volume = volume;
-        State.ShowOsd($"音量 {Math.Round(volume * 100)}%");
+        State.ShowOsd(string.Format(I18nService.Instance.Translate("音量 {0}%"), Math.Round(volume * 100)));
     });
 
     /// <inheritdoc />
@@ -682,7 +682,7 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
 
         _player!.IsMuted = !_player.IsMuted;
         State.IsMuted = _player.IsMuted;
-        State.ShowOsd(State.IsMuted ? "已静音" : "取消静音");
+        State.ShowOsd(State.IsMuted ? I18nService.Instance.Translate("已静音") : I18nService.Instance.Translate("取消静音"));
     });
 
     /// <inheritdoc />
@@ -701,7 +701,7 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
         }
 
         EndBoost();
-        State.ShowOsd(offset > 0 ? "下一集" : "上一集");
+        State.ShowOsd(offset > 0 ? I18nService.Instance.Translate("下一集") : I18nService.Instance.Translate("上一集"));
     });
 
     /// <inheritdoc />
@@ -734,7 +734,7 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
 
         if (showOsd)
         {
-            State.ShowOsd(immersive ? "沉浸模式：开" : "沉浸模式：关");
+            State.ShowOsd(immersive ? I18nService.Instance.Translate("沉浸模式：开") : I18nService.Instance.Translate("沉浸模式：关"));
         }
     }
 
@@ -773,7 +773,7 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
 
         if (State.Danmaku is not { } danmaku)
         {
-            State.ShowOsd("当前页面不支持弹幕开关");
+            State.ShowOsd(I18nService.Instance.Translate("当前页面不支持弹幕开关"));
             return;
         }
 
@@ -785,7 +785,7 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
         }
 
         State.Danmaku = !danmaku;
-        State.ShowOsd(danmaku ? "弹幕：关" : "弹幕：开");
+        State.ShowOsd(danmaku ? I18nService.Instance.Translate("弹幕：关") : I18nService.Instance.Translate("弹幕：开"));
     });
 
     #endregion
@@ -804,8 +804,8 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
 
         var hotkey = HotkeyText(_allConfig.HotKeyConfig.GuideClickThroughHotkey);
         State.ShowOsd(enable
-            ? $"鼠标穿透：开{(hotkey.Length > 0 ? $"（{hotkey} 关闭）" : "（可在托盘菜单恢复）")}"
-            : "鼠标穿透：关", enable ? 2500 : 1200);
+            ? string.Format(I18nService.Instance.Translate("鼠标穿透：开{0}"), (hotkey.Length > 0 ? string.Format(I18nService.Instance.Translate("（{0} 关闭）"), hotkey) : I18nService.Instance.Translate("（可在托盘菜单恢复）")))
+            : I18nService.Instance.Translate("鼠标穿透：关"), enable ? 2500 : 1200);
     });
 
     /// <inheritdoc />
@@ -819,7 +819,7 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
 
         if (BeginInteractionCore())
         {
-            State.ShowOsd("交互模式：可以输入文字，鼠标移开后自动回到游戏", 2000);
+            State.ShowOsd(I18nService.Instance.Translate("交互模式：可以输入文字，鼠标移开后自动回到游戏"), 2000);
         }
     });
 
@@ -904,8 +904,8 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
     {
         Config.SubtitleWindowEnabled = !Config.SubtitleWindowEnabled;
         State.ShowOsd(Config.SubtitleWindowEnabled
-            ? State.HasSubtitle ? "字幕浮窗：开" : "字幕浮窗：开（当前视频没有字幕）"
-            : "字幕浮窗：关");
+            ? State.HasSubtitle ? I18nService.Instance.Translate("字幕浮窗：开") : I18nService.Instance.Translate("字幕浮窗：开（当前视频没有字幕）")
+            : I18nService.Instance.Translate("字幕浮窗：关"));
     });
 
     /// <inheritdoc />
@@ -915,8 +915,8 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
             GuideWindowPresentation.MinOpacity, 1);
         Config.Opacity = opacity;
         State.ShowOsd(_pointerOver && !_interaction
-            ? $"不透明度 {Math.Round(opacity * 100)}%（鼠标移开后生效）"
-            : $"不透明度 {Math.Round(opacity * 100)}%");
+            ? string.Format(I18nService.Instance.Translate("不透明度 {0}%（鼠标移开后生效）"), Math.Round(opacity * 100))
+            : string.Format(I18nService.Instance.Translate("不透明度 {0}%"), Math.Round(opacity * 100)));
     });
 
     /// <inheritdoc />
@@ -1036,7 +1036,7 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
 
         ApplyPosition();
         CommitBoundsCore();
-        State.ShowOsd($"已停靠到{AnchorName(anchor)}");
+        State.ShowOsd(string.Format(I18nService.Instance.Translate("已停靠到{0}"), AnchorName(anchor)));
     });
 
     /// <inheritdoc />
@@ -1058,7 +1058,7 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
         Config.WindowWidth = width;
         Config.WindowHeight = height;
         ApplyPosition();
-        State.ShowOsd($"已移到显示器 {monitorIndex + 1}");
+        State.ShowOsd(string.Format(I18nService.Instance.Translate("已移到显示器 {0}"), monitorIndex + 1));
     });
 
     /// <summary>
@@ -1206,10 +1206,10 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
     /// </summary>
     private static string AnchorName(GuideAnchor anchor) => anchor switch
     {
-        GuideAnchor.TopLeft => "左上角",
-        GuideAnchor.TopRight => "右上角",
-        GuideAnchor.BottomLeft => "左下角",
-        _ => "右下角",
+        GuideAnchor.TopLeft => I18nService.Instance.Translate("左上角"),
+        GuideAnchor.TopRight => I18nService.Instance.Translate("右上角"),
+        GuideAnchor.BottomLeft => I18nService.Instance.Translate("左下角"),
+        _ => I18nService.Instance.Translate("右下角"),
     };
 
     #endregion
@@ -1226,14 +1226,14 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
 
         if (string.IsNullOrEmpty(_currentVideoKey))
         {
-            State.ShowOsd("当前页面不是视频，无法收藏");
+            State.ShowOsd(I18nService.Instance.Translate("当前页面不是视频，无法收藏"));
             return;
         }
 
         var url = GuideLinkResolver.Normalize(State.Url);
         var favorite = _library.ToggleFavorite(_currentVideoKey, State.Title, url);
         State.IsFavorite = favorite;
-        State.ShowOsd(favorite ? "已收藏" : "已取消收藏");
+        State.ShowOsd(favorite ? I18nService.Instance.Translate("已收藏") : I18nService.Instance.Translate("已取消收藏"));
     });
 
     /// <inheritdoc />
@@ -1257,7 +1257,7 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
         {
             if (State.IsShown)
             {
-                State.ShowOsd("剪贴板中没有可打开的链接");
+                State.ShowOsd(I18nService.Instance.Translate("剪贴板中没有可打开的链接"));
             }
             else
             {
@@ -1842,7 +1842,7 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
             _ = ExecuteAsync(GuidePlayerCommand.SetRate, Math.Clamp(record.PlaybackRate, MinRate, MaxRate));
         }
 
-        State.ShowOsd($"已从 {GuideWindowState.FormatTime(record.Position)} 继续", 2500);
+        State.ShowOsd(string.Format(I18nService.Instance.Translate("已从 {0} 继续"), GuideWindowState.FormatTime(record.Position)), 2500);
     }
 
     /// <summary>
@@ -1882,7 +1882,7 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
 
                 break;
             case GuidePlayerEventKind.PlayRejected:
-                State.ShowOsd("网页拒绝播放，请点击一次视频", 2000);
+                State.ShowOsd(I18nService.Instance.Translate("网页拒绝播放，请点击一次视频"), 2000);
                 break;
             case GuidePlayerEventKind.EditFocus:
                 BeginInteractionCore();
@@ -1897,15 +1897,15 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
                 break;
             case GuidePlayerEventKind.Crashed:
                 State.CanReloadNotice = true;
-                State.NoticeText = "网页进程异常退出";
+                State.NoticeText = I18nService.Instance.Translate("网页进程异常退出");
                 break;
             case GuidePlayerEventKind.BrowserExited:
                 State.CanReloadNotice = false;
-                State.NoticeText = "网页进程已退出，请关闭小窗后重新打开";
+                State.NoticeText = I18nService.Instance.Translate("网页进程已退出，请关闭小窗后重新打开");
                 break;
             case GuidePlayerEventKind.InitializeFailed:
                 State.CanReloadNotice = false;
-                State.NoticeText = $"网页初始化失败：{e.Message}";
+                State.NoticeText = string.Format(I18nService.Instance.Translate("网页初始化失败：{0}"), e.Message);
                 break;
         }
     }
@@ -1964,12 +1964,12 @@ public sealed class GuideWindowService : IGuideWindowService, IHostedService, ID
     {
         State.ShowOsd(result.Reason switch
         {
-            "noVideo" => "当前页面没有视频",
-            "noNext" => "没有下一集",
-            "noPrev" => "没有上一集",
-            "unsupported" => "当前页面不支持该操作",
-            "notReady" => "网页还在加载",
-            _ => "操作失败",
+            "noVideo" => I18nService.Instance.Translate("当前页面没有视频"),
+            "noNext" => I18nService.Instance.Translate("没有下一集"),
+            "noPrev" => I18nService.Instance.Translate("没有上一集"),
+            "unsupported" => I18nService.Instance.Translate("当前页面不支持该操作"),
+            "notReady" => I18nService.Instance.Translate("网页还在加载"),
+            _ => I18nService.Instance.Translate("操作失败"),
         });
     }
 

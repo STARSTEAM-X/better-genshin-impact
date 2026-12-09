@@ -185,7 +185,7 @@ public partial class ScriptRepoWindow
         {
             IsUpdating = true;
             IsProgressIndeterminate = true;
-            UpdateProgressText = "后台正在自动更新订阅脚本...";
+            UpdateProgressText = I18nService.Instance.Translate("后台正在自动更新订阅脚本...");
             Toast.Information(I18nService.Instance.Translate("后台正在自动更新订阅脚本，请等待完成"));
         }
         else
@@ -308,7 +308,7 @@ public partial class ScriptRepoWindow
             IsUpdating = true;
             IsProgressIndeterminate = true;
             UpdateProgressValue = 0;
-            UpdateProgressText = "准备更新，请耐心等待...";
+            UpdateProgressText = I18nService.Instance.Translate("准备更新，请耐心等待...");
 
             // 执行更新（Task.Run 避免 SynchronizationContext 将后续 IO 调度回 UI 线程）
             var (_, updated) = await Task.Run(() => ScriptRepoUpdater.Instance.UpdateCenterRepoByGit(repoUrl,
@@ -334,7 +334,7 @@ public partial class ScriptRepoWindow
         }
         catch (Exception ex)
         {
-            await ThemedMessageBox.ErrorAsync($"更新失败，可尝试重置仓库后重新更新。失败原因：{ex.Message}");
+            await ThemedMessageBox.ErrorAsync(string.Format(I18nService.Instance.Translate("更新失败，可尝试重置仓库后重新更新。失败原因：{0}"), ex.Message));
         }
         finally
         {
@@ -443,7 +443,7 @@ public partial class ScriptRepoWindow
             }
             catch (Exception ex)
             {
-                Toast.Error($"重置失败: {ex.Message}");
+                Toast.Error(string.Format(I18nService.Instance.Translate("重置失败: {0}"), ex.Message));
             }
         }
     }
@@ -520,8 +520,8 @@ public partial class ScriptRepoWindow
         {
             var openFileDialog = new OpenFileDialog
             {
-                Title = "选择脚本仓库压缩包",
-                Filter = "压缩包文件 (*.zip)|*.zip",
+                Title = I18nService.Instance.Translate("选择脚本仓库压缩包"),
+                Filter = I18nService.Instance.Translate("压缩包文件 (*.zip)|*.zip"),
                 Multiselect = false
             };
 
@@ -530,7 +530,7 @@ public partial class ScriptRepoWindow
                 IsUpdating = true;
                 IsProgressIndeterminate = false; // 导入有实际百分比进度
                 UpdateProgressValue = 0;
-                UpdateProgressText = "正在导入脚本仓库，请耐心等待...";
+                UpdateProgressText = I18nService.Instance.Translate("正在导入脚本仓库，请耐心等待...");
 
                 await ScriptRepoUpdater.Instance.ImportLocalRepoZip(openFileDialog.FileName, (progress, text) =>
                 {
@@ -546,7 +546,7 @@ public partial class ScriptRepoWindow
         }
         catch (Exception ex)
         {
-            Toast.Error($"导入失败: {ex.Message}");
+            Toast.Error(string.Format(I18nService.Instance.Translate("导入失败: {0}"), ex.Message));
         }
         finally
         {
@@ -568,14 +568,14 @@ public partial class ScriptRepoWindow
             IsUpdating = true;
             IsProgressIndeterminate = true;
             UpdateProgressValue = 0;
-            UpdateProgressText = "正在更新订阅脚本...";
+            UpdateProgressText = I18nService.Instance.Translate("正在更新订阅脚本...");
 
             // Task.Run 避免 SynchronizationContext 将 checkout/IO 调度回 UI 线程
             await Task.Run(() => ScriptRepoUpdater.Instance.ManualUpdateSubscribedScripts());
         }
         catch (Exception ex)
         {
-            Toast.Error($"更新订阅脚本失败: {ex.Message}");
+            Toast.Error(string.Format(I18nService.Instance.Translate("更新订阅脚本失败: {0}"), ex.Message));
         }
         finally
         {
@@ -601,7 +601,7 @@ public partial class ScriptRepoWindow
         }
         catch (Exception ex)
         {
-            ThemedMessageBox.Warning($"无法打开链接: {ex.Message}", "错误");
+            ThemedMessageBox.Warning(string.Format(I18nService.Instance.Translate("无法打开链接: {0}"), ex.Message), "错误");
         }
         e.Handled = true;
     }

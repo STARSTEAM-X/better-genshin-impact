@@ -44,7 +44,7 @@
                         <TextBlock Style="{StaticResource SoloDescription}" Text="{i18n:T 填写游戏内的队伍名称；留空则不切换。}"/>
                     </StackPanel>
                     <ContentControl Grid.Column="1" VerticalAlignment="Center" HorizontalContentAlignment="Right">
-                        <ui:TextBox Width="210" Text="{Binding PartyName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="留空则不切换队伍"/>
+                        <ui:TextBox Width="210" Text="{Binding PartyName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="{i18n:T 留空则不切换队伍}"/>
                     </ContentControl>
                 </Grid>
                 <Separator Margin="20,0"/>
@@ -137,9 +137,9 @@
                                         <TextBlock Style="{StaticResource SoloDescription}" Text="{i18n:T 适量刷取依靠合成天赋收益补足材料；充分刷取直到满足养成计划需求。}"/>
                                     </StackPanel>
                                     <ComboBox Grid.Column="1" Width="210" VerticalAlignment="Center" SelectedIndex="{Binding TrainingGuideRunPreference, Mode=TwoWay}"
-                                              AutomationProperties.Name="刷取偏好">
-                                        <ComboBoxItem Content="适量刷取"/>
-                                        <ComboBoxItem Content="充分刷取"/>
+                                              AutomationProperties.Name="{i18n:T 刷取偏好}">
+                                        <ComboBoxItem Content="{i18n:T 适量刷取}"/>
+                                        <ComboBoxItem Content="{i18n:T 充分刷取}"/>
                                     </ComboBox>
                                 </Grid>
                                 <Separator Margin="16,0"/>
@@ -249,8 +249,8 @@
                             <ui:TextBlock FontTypography="Body" Text="{i18n:T 自定义培养目标}" TextWrapping="Wrap"/>
                             <TextBlock Style="{StaticResource SoloDescription}"
                                        Text="{i18n:T '填写后按这里的目标库存刷取，不读取游戏内养成计划；留空则跟随养成计划。格式：[{&quot;material&quot;:&quot;材料完整名称&quot;,&quot;target&quot;:28}]'}"/>
-                            <ui:TextBox Margin="0,8,0,0" MinHeight="60" AcceptsReturn="True" TextWrapping="Wrap" PlaceholderText="留空则跟随养成计划"
-                                        Text="{Binding TrainingTargetsJson, Mode=TwoWay}" AutomationProperties.Name="自定义培养目标"/>
+                            <ui:TextBox Margin="0,8,0,0" MinHeight="60" AcceptsReturn="True" TextWrapping="Wrap" PlaceholderText="{i18n:T 留空则跟随养成计划}"
+                                        Text="{Binding TrainingTargetsJson, Mode=TwoWay}" AutomationProperties.Name="{i18n:T 自定义培养目标}"/>
                         </StackPanel>
                     </StackPanel>
                 </Border>

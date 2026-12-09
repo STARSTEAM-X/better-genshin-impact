@@ -1,6 +1,7 @@
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 using Newtonsoft.Json.Serialization;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Pulonia.Models;
 
@@ -52,16 +53,16 @@ public sealed class PuloniaRouteRefreshRule
     [JsonIgnore]
     public string Description => (Mode switch
     {
-        PuloniaRouteRefreshMode.Rolling => $"成功后 {Hours:g} 小时",
-        PuloniaRouteRefreshMode.Daily => $"服务器每日 {ResetHour:00}:00 重置",
-        PuloniaRouteRefreshMode.CalendarDays => $"成功日期后第 {Days} 天 00:00（午夜保守估算）",
-        PuloniaRouteRefreshMode.Weekly => $"服务器每周{WeekdayNames[ResetWeekday - 1]} {ResetHour:00}:00 重置",
-        PuloniaRouteRefreshMode.Once => "一次性：成功后不再自动执行",
+        PuloniaRouteRefreshMode.Rolling => string.Format(I18nService.Instance.Translate("成功后 {0:g} 小时"), Hours),
+        PuloniaRouteRefreshMode.Daily => string.Format(I18nService.Instance.Translate("服务器每日 {0:00}:00 重置"), ResetHour),
+        PuloniaRouteRefreshMode.CalendarDays => string.Format(I18nService.Instance.Translate("成功日期后第 {0} 天 00:00（午夜保守估算）"), Days),
+        PuloniaRouteRefreshMode.Weekly => string.Format(I18nService.Instance.Translate("服务器每周{0} {1:00}:00 重置"), WeekdayNames[ResetWeekday - 1], ResetHour),
+        PuloniaRouteRefreshMode.Once => I18nService.Instance.Translate("一次性：成功后不再自动执行"),
         _ => Source switch
         {
-            PuloniaRouteRefreshRuleSource.Unmatched => "未识别刷新规则：不检查 CD，成功后仍记录时间，可手动设置",
-            PuloniaRouteRefreshRuleSource.Mixed => "混合类别：不检查 CD",
-            _ => "不检查 CD"
+            PuloniaRouteRefreshRuleSource.Unmatched => I18nService.Instance.Translate("未识别刷新规则：不检查 CD，成功后仍记录时间，可手动设置"),
+            PuloniaRouteRefreshRuleSource.Mixed => I18nService.Instance.Translate("混合类别：不检查 CD"),
+            _ => I18nService.Instance.Translate("不检查 CD")
         }
-    }) + (IsReference ? "（参考规则）" : string.Empty);
+    }) + (IsReference ? I18nService.Instance.Translate("（参考规则）") : string.Empty);
 }

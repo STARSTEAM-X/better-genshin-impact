@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using BetterGenshinImpact.Service.Notification.Model;
 using BetterGenshinImpact.Service.Notifier.Exception;
 using BetterGenshinImpact.Service.Notifier.Interface;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.Notifier;
 
@@ -50,7 +51,7 @@ public class ServerChanNotifier : INotifier
             string apiUrl = GetServerChanApiUrl(sendKey);
 
             // 生成通知标题和内容
-            string title = $"BetterGI·更好的原神";
+            string title = I18nService.Instance.Translate("BetterGI·更好的原神");
             string desp = GenerateDescription(content);
 
             // 准备表单数据
@@ -128,13 +129,13 @@ public class ServerChanNotifier : INotifier
         var sb = new StringBuilder();
 
         // 添加事件时间
-        sb.AppendLine($"**时间**: {data.Timestamp.ToString("yyyy-MM-dd HH:mm:ss")}");
+        sb.AppendLine(string.Format(I18nService.Instance.Translate("**时间**: {0}"), data.Timestamp.ToString("yyyy-MM-dd HH:mm:ss")));
 
         // 添加事件消息
         if (!string.IsNullOrEmpty(data.Message))
         {
             sb.AppendLine();
-            sb.AppendLine($"**消息**: {data.Message}");
+            sb.AppendLine(string.Format(I18nService.Instance.Translate("**消息**: {0}"), data.Message));
         }
 
         return sb.ToString();

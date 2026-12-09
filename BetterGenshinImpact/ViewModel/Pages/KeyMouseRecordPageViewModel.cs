@@ -21,6 +21,7 @@ using System.Threading.Tasks;
 using Wpf.Ui;
 using Wpf.Ui.Controls;
 using Wpf.Ui.Violeta.Controls;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Pages;
 
@@ -146,7 +147,7 @@ public partial class KeyMouseRecordPageViewModel : ViewModel
         }
         try
         {
-            var str = PromptDialog.Prompt("请输入要修改为的名称（实际就是文件名）", "修改名称");
+            var str = PromptDialog.Prompt(I18nService.Instance.Translate("请输入要修改为的名称（实际就是文件名）"), I18nService.Instance.Translate("修改名称"));
             if (!string.IsNullOrEmpty(str))
             {
                 // 检查原始文件是否存在

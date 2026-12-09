@@ -4,6 +4,7 @@ using System.Linq;
 using BetterGenshinImpact.Core.Script.Repositories;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Wpf.Ui.Controls;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Windows.Pulonia;
 
@@ -32,7 +33,7 @@ public partial class PuloniaRepositoryChoiceViewModel : ObservableObject
     private string _sourceDescription;
 
     /// <summary>完整位置通过悬停查看，不参与下拉选项宽度计算。</summary>
-    public string Tooltip => $"{DisplayName} · {TypeLabel}\n{SourceDescription}\n本地目录：{Repository.Directory}";
+    public string Tooltip => string.Format(I18nService.Instance.Translate("{0} · {1}\n{2}\n本地目录：{3}"), DisplayName, TypeLabel, SourceDescription, Repository.Directory);
 
     /// <summary>建立一项纯配置展示，不访问 Git、目录或任何资源正文。</summary>
     private PuloniaRepositoryChoiceViewModel(ScriptRepositoryRegistration repository, string sourceDescription)
@@ -89,7 +90,7 @@ public partial class PuloniaRepositoryChoiceViewModel : ObservableObject
     {
         var remote = repository.Remotes.FirstOrDefault(r => r.Id == repository.ActiveRemoteId)
                      ?? repository.Remotes.FirstOrDefault();
-        var address = "尚未配置地址";
+        var address = I18nService.Instance.Translate("尚未配置地址");
         if (remote is not null && Uri.TryCreate(remote.Url, UriKind.Absolute, out var uri) && !string.IsNullOrEmpty(uri.Host))
         {
             var host = uri.Host + (uri.IsDefaultPort || uri.Port < 0 ? string.Empty : ":" + uri.Port);

@@ -5,6 +5,7 @@ using System.Linq;
 using BetterGenshinImpact.Pulonia.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Pages.Pulonia;
 
@@ -92,7 +93,7 @@ public partial class PuloniaScheduleEditorViewModel : ObservableObject
     public IReadOnlyDictionary<int, string> Minutes { get; } = Enumerable.Range(0, 60).ToDictionary(value => value, value => value.ToString("D2"));
 
     /// <summary>每月日期选项。</summary>
-    public IReadOnlyDictionary<int, string> MonthDays { get; } = Enumerable.Range(1, 31).ToDictionary(value => value, value => $"{value} 日");
+    public IReadOnlyDictionary<int, string> MonthDays { get; } = Enumerable.Range(1, 31).ToDictionary(value => value, value => string.Format(I18nService.Instance.Translate("{0} 日"), value));
 
     /// <summary>间隔小时选项，只提供能整除 24 的值。</summary>
     public IReadOnlyDictionary<int, string> IntervalHourOptions { get; }
@@ -154,7 +155,7 @@ public partial class PuloniaScheduleEditorViewModel : ObservableObject
         else
             ReplaceNotice = string.IsNullOrEmpty(current)
                 ? ""
-                : $"原 Cron「{current}」无法用简单设置表示，已改为下面的设置。点“取消”可放弃修改。";
+                : string.Format(I18nService.Instance.Translate("原 Cron「{0}」无法用简单设置表示，已改为下面的设置。点“取消”可放弃修改。"), current);
         IsAdvanced = false;
         ApplySimple();
     }
@@ -236,7 +237,7 @@ public partial class PuloniaScheduleEditorViewModel : ObservableObject
         try
         {
             _ = new PuloniaCronExpression(Expression.Trim());
-            CronMeaning = "含义：" + PuloniaCronDescriber.Describe(Expression);
+            CronMeaning = I18nService.Instance.Translate("含义：") + PuloniaCronDescriber.Describe(Expression);
             IsCronInvalid = false;
         }
         catch (FormatException ex)

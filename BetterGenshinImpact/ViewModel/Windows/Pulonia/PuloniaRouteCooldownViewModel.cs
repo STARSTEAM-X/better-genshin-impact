@@ -9,6 +9,7 @@ using BetterGenshinImpact.Pulonia.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Newtonsoft.Json.Linq;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Windows.Pulonia;
 
@@ -61,7 +62,7 @@ public partial class PuloniaRouteCooldownViewModel : ObservableObject
 
     /// <summary>星期选项，周一为 1，周日为 7。</summary>
     public IReadOnlyDictionary<int, string> Weekdays { get; } = new Dictionary<int, string>
-        { [1] = "周一", [2] = "周二", [3] = "周三", [4] = "周四", [5] = "周五", [6] = "周六", [7] = "周日" };
+        { [1] = I18nService.Instance.Translate("周一"), [2] = I18nService.Instance.Translate("周二"), [3] = I18nService.Instance.Translate("周三"), [4] = I18nService.Instance.Translate("周四"), [5] = I18nService.Instance.Translate("周五"), [6] = I18nService.Instance.Translate("周六"), [7] = I18nService.Instance.Translate("周日") };
 
     /// <summary>当前选择：自动识别、不检查或自定义周期。</summary>
     [ObservableProperty]
@@ -97,7 +98,7 @@ public partial class PuloniaRouteCooldownViewModel : ObservableObject
 
     /// <summary>整个配置对象的继承或覆盖来源。</summary>
     [ObservableProperty]
-    private string _configurationSource = "能力默认值";
+    private string _configurationSource = I18nService.Instance.Translate("能力默认值");
 
     /// <summary>计划所选账户下这条路线的 CD 状态；只有叶子节点提供。</summary>
     [ObservableProperty]
@@ -159,19 +160,19 @@ public partial class PuloniaRouteCooldownViewModel : ObservableObject
                 var policy = PuloniaRouteCooldown.Resolve(_path, _resource,
                     new JObject { [PuloniaRouteCooldown.ParameterName] = BuildValue() });
                 var recognition = !_hasResource
-                    ? "识别：设置方案不对应具体路线，挂到节点后按各路线的目录识别"
+                    ? I18nService.Instance.Translate("识别：设置方案不对应具体路线，挂到节点后按各路线的目录识别")
                     : policy.MaterialName is { } material
-                        ? $"识别：目录「{material}」"
-                        : "识别：路径中没有已知的材料或类别目录，自动识别时成功后不会跳过，可选择“自定义周期”";
-                return $"{recognition}\n规则：{policy.Description}\n依据：{PuloniaRouteCooldown.CompletionBasis}";
+                        ? string.Format(I18nService.Instance.Translate("识别：目录「{0}」"), material)
+                        : I18nService.Instance.Translate("识别：路径中没有已知的材料或类别目录，自动识别时成功后不会跳过，可选择“自定义周期”");
+                return string.Format(I18nService.Instance.Translate("{0}\n规则：{1}\n依据：{2}"), recognition, policy.Description, PuloniaRouteCooldown.CompletionBasis);
             }
             catch (Exception ex) when (ex is FormatException or ArgumentException or OverflowException or PuloniaTaskValidationException)
-            { return "配置无效：" + ex.Message; }
+            { return I18nService.Instance.Translate("配置无效：") + ex.Message; }
         }
     }
 
     /// <summary>加载独立配置草稿，不持有任务的可变参数对象。</summary>
-    public void Load(JToken? value, string source = "能力默认值")
+    public void Load(JToken? value, string? source = null)
     {
         var settings = value as JObject ?? PuloniaRouteCooldown.CreateDefaults();
         PuloniaRouteCooldown.TryParseMode(settings.Value<string>("mode"), out var mode);
@@ -186,7 +187,7 @@ public partial class PuloniaRouteCooldownViewModel : ObservableObject
         Days = (settings.Value<int?>("days") ?? 1).ToString(CultureInfo.InvariantCulture);
         ResetHour = settings.Value<int?>("reset_hour") ?? PuloniaServerTime.DayResetHour;
         ResetWeekday = settings.Value<int?>("reset_weekday") ?? 1;
-        ConfigurationSource = source;
+        ConfigurationSource = source ?? I18nService.Instance.Translate("能力默认值");
         OnPropertyChanged(nameof(Preview));
     }
 
@@ -248,7 +249,7 @@ public partial class PuloniaRouteCooldownViewModel : ObservableObject
         }
         if (ShowResetHour) value["reset_hour"] = ResetHour;
         if (ShowWeekday) value["reset_weekday"] = ResetWeekday;
-        PuloniaRouteCooldown.ValidateSettings(value, "路线 CD");
+        PuloniaRouteCooldown.ValidateSettings(value, I18nService.Instance.Translate("路线 CD"));
         return value;
     }
 }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using BetterGenshinImpact.Pulonia.Models;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Pages.Pulonia;
 
@@ -20,11 +21,11 @@ public static class PuloniaTaskMenuBuilder
     /// </summary>
     private static readonly (string TaskType, string Header)[] KnownTaskTypes =
     [
-        ("pathing", "地图追踪任务…"),
-        ("javascript", "JS 脚本任务…"),
-        ("keymouse", "录制回放任务…"),
-        ("shell", "Shell 任务…"),
-        ("csharp", "进程内 C# 任务…")
+        ("pathing", I18nService.Instance.Translate("地图追踪任务…")),
+        ("javascript", I18nService.Instance.Translate("JS 脚本任务…")),
+        ("keymouse", I18nService.Instance.Translate("录制回放任务…")),
+        ("shell", I18nService.Instance.Translate("Shell 任务…")),
+        ("csharp", I18nService.Instance.Translate("进程内 C# 任务…"))
     ];
 
     /// <summary>

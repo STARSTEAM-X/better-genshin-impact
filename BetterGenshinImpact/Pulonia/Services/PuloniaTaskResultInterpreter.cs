@@ -8,6 +8,7 @@ using BetterGenshinImpact.GameTask.SoloTask;
 using BetterGenshinImpact.Pulonia.Executors;
 using BetterGenshinImpact.Pulonia.Models;
 using Newtonsoft.Json.Linq;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Pulonia.Services;
 
@@ -32,8 +33,8 @@ public static class PuloniaTaskResultInterpreter
     /// </summary>
     private static readonly (string Key, string Label)[] ShellKeyFields =
     [
-        ("exit_code", "进程退出码"), ("standard_output", "标准输出"), ("standard_error", "标准错误"),
-        ("standard_output_truncated", "标准输出已截断"), ("standard_error_truncated", "标准错误已截断")
+        ("exit_code", I18nService.Instance.Translate("进程退出码")), ("standard_output", I18nService.Instance.Translate("标准输出")), ("standard_error", I18nService.Instance.Translate("标准错误")),
+        ("standard_output_truncated", I18nService.Instance.Translate("标准输出已截断")), ("standard_error_truncated", I18nService.Instance.Translate("标准错误已截断"))
     ];
 
     /// <summary>
@@ -59,14 +60,14 @@ public static class PuloniaTaskResultInterpreter
     /// </summary>
     public static string GetVerificationNote(string taskType) => taskType switch
     {
-        "pathing" => "路线 CD 按整份文件执行成功估算采集完成，不记录部分成功；不代表逐点采集数量或实际收益。",
-        "javascript" => "旧 JS 脚本正常返回不等于游戏副作用已核验；仅展示执行器实际返回的数据与证据。",
-        "keymouse" => "宏回放结束不等于游戏目标完成；录制文件本身没有结构化收益证据。",
-        "shell" => "退出码表示进程结果；标准输出/错误每路最多保留 65536 字符，截断会明确标记。",
-        "csharp" => "返回值来自注册的 C# 能力；局部确认不等于整个节点成功。",
+        "pathing" => I18nService.Instance.Translate("路线 CD 按整份文件执行成功估算采集完成，不记录部分成功；不代表逐点采集数量或实际收益。"),
+        "javascript" => I18nService.Instance.Translate("旧 JS 脚本正常返回不等于游戏副作用已核验；仅展示执行器实际返回的数据与证据。"),
+        "keymouse" => I18nService.Instance.Translate("宏回放结束不等于游戏目标完成；录制文件本身没有结构化收益证据。"),
+        "shell" => I18nService.Instance.Translate("退出码表示进程结果；标准输出/错误每路最多保留 65536 字符，截断会明确标记。"),
+        "csharp" => I18nService.Instance.Translate("返回值来自注册的 C# 能力；局部确认不等于整个节点成功。"),
         _ when PuloniaSoloTaskExecutor.IsSoloTaskType(taskType) =>
             "独立任务的结果种类与原因码由任务本身给出；“已执行，未核验”表示任务没有确认手段，需要核对游戏状态。奖励只列出任务识别到的物品，未识别时不推算收益。",
-        _ => "没有返回领取/合成数量时不推算收益；“已执行，未核验”需要核对游戏状态。"
+        _ => I18nService.Instance.Translate("没有返回领取/合成数量时不推算收益；“已执行，未核验”需要核对游戏状态。")
     };
 
     /// <summary>
@@ -92,7 +93,7 @@ public static class PuloniaTaskResultInterpreter
         if (TryReadRewards(result, out var rewards))
         {
             handled.Add("rewards");
-            entries.Add(new PuloniaTaskResultEntry("奖励", PuloniaTaskResultEntryKind.Rewards, rewards));
+            entries.Add(new PuloniaTaskResultEntry(I18nService.Instance.Translate("奖励"), PuloniaTaskResultEntryKind.Rewards, rewards));
         }
         if (data["resin"] is JObject resin)
         {
@@ -101,7 +102,7 @@ public static class PuloniaTaskResultInterpreter
                 var report = SoloTaskJson.Deserialize<ResinUsageReport>(resin.ToString());
                 report.Claims ??= new();
                 report.Consumed ??= new();
-                entries.Add(new PuloniaTaskResultEntry("树脂使用", PuloniaTaskResultEntryKind.Value,
+                entries.Add(new PuloniaTaskResultEntry(I18nService.Instance.Translate("树脂使用"), PuloniaTaskResultEntryKind.Value,
                     new JValue(ResinUsageText.Report(report))));
                 handled.Add("resin");
             }
@@ -123,8 +124,8 @@ public static class PuloniaTaskResultInterpreter
             case "csharp":
                 if (data.ContainsKey("sum"))
                 {
-                    AddKeyField(entries, handled, data, "sum", "计算合计");
-                    AddKeyField(entries, handled, data, "value_count", "参与计算的数值数量");
+                    AddKeyField(entries, handled, data, "sum", I18nService.Instance.Translate("计算合计"));
+                    AddKeyField(entries, handled, data, "value_count", I18nService.Instance.Translate("参与计算的数值数量"));
                 }
                 break;
         }
@@ -145,7 +146,7 @@ public static class PuloniaTaskResultInterpreter
         if (data["budget"] is JObject budget)
         {
             handled.Add("budget");
-            entries.Add(new PuloniaTaskResultEntry("体力预算", PuloniaTaskResultEntryKind.Value,
+            entries.Add(new PuloniaTaskResultEntry(I18nService.Instance.Translate("体力预算"), PuloniaTaskResultEntryKind.Value,
                 new JValue(FormatResinPlanBudget(budget))));
         }
 
@@ -154,7 +155,7 @@ public static class PuloniaTaskResultInterpreter
         {
             handled.Add("events");
             if (data["events"] is JObject events)
-                entries.Add(new PuloniaTaskResultEntry("活动识别", PuloniaTaskResultEntryKind.Value,
+                entries.Add(new PuloniaTaskResultEntry(I18nService.Instance.Translate("活动识别"), PuloniaTaskResultEntryKind.Value,
                     new JValue(FormatResinPlanEvents(events))));
         }
 
@@ -165,7 +166,7 @@ public static class PuloniaTaskResultInterpreter
         foreach (var step in steps.OfType<JObject>())
         {
             index++;
-            entries.Add(new PuloniaTaskResultEntry($"第 {index} 步 · {step.Value<string>("name")}",
+            entries.Add(new PuloniaTaskResultEntry(string.Format(I18nService.Instance.Translate("第 {0} 步 · {1}"), index, step.Value<string>("name")),
                 PuloniaTaskResultEntryKind.Value, new JValue(FormatResinPlanStep(step))));
         }
     }
@@ -175,11 +176,11 @@ public static class PuloniaTaskResultInterpreter
     {
         var max = budget.Value<int?>("max_resin") ?? 0;
         var condensed = budget["start_condensed"] is { Type: JTokenType.Integer } value ? value.ToString() : "数量未识别";
-        var text = (max > 0 ? $"最多 {max} 点" : "全部可用树脂")
-                   + $"；开始时原粹 {budget.Value<int?>("start_original") ?? 0}、浓缩 {condensed}"
-                   + $"；领奖共消耗 {budget.Value<int?>("spent_points") ?? 0} 点";
+        var text = (max > 0 ? string.Format(I18nService.Instance.Translate("最多 {0} 点"), max) : I18nService.Instance.Translate("全部可用树脂"))
+                   + string.Format(I18nService.Instance.Translate("；开始时原粹 {0}、浓缩 {1}"), budget.Value<int?>("start_original") ?? 0, condensed)
+                   + string.Format(I18nService.Instance.Translate("；领奖共消耗 {0} 点"), budget.Value<int?>("spent_points") ?? 0);
         var crafted = budget.Value<int?>("crafted_condensed") ?? 0;
-        return crafted > 0 ? text + $"；合成浓缩 {crafted} 个" : text;
+        return crafted > 0 ? text + string.Format(I18nService.Instance.Translate("；合成浓缩 {0} 个"), crafted) : text;
     }
 
     /// <summary>格式化体力计划的活动识别：移涌活动与紊乱爆发期状态。</summary>
@@ -188,7 +189,7 @@ public static class PuloniaTaskResultInterpreter
         if (events.Value<bool?>("recognized") != true)
         {
             var message = events.Value<string>("message");
-            return string.IsNullOrWhiteSpace(message) ? "未能识别活动页，按没有活动处理" : $"未能识别活动页（{message}），按没有活动处理";
+            return string.IsNullOrWhiteSpace(message) ? I18nService.Instance.Translate("未能识别活动页，按没有活动处理") : string.Format(I18nService.Instance.Translate("未能识别活动页（{0}），按没有活动处理"), message);
         }
 
         // 每个移涌活动显示为“名称（今日剩余双倍 3/3）”；未知的活动值（例如后续版本新增）按原文展示
@@ -202,14 +203,14 @@ public static class PuloniaTaskResultInterpreter
                     RemainingClaims = item.Value<int?>("remaining_claims"),
                     DailyClaims = item.Value<int?>("daily_claims")
                 });
-                return $"{name}（今日剩余双倍 {remaining}）";
+                return string.Format(I18nService.Instance.Translate("{0}（今日剩余双倍 {1}）"), name, remaining);
             })
             .ToArray() ?? [];
         var burst = Enum.TryParse<StygianBurstState>(events.Value<string>("stygian_burst"), out var state)
             ? ResinPlanEventDetector.DisplayName(state)
             : "未识别";
-        return (overflows.Length > 0 ? "移涌活动：" + string.Join("、", overflows) : "没有移涌活动")
-               + "；幽境危战紊乱爆发期：" + burst;
+        return (overflows.Length > 0 ? I18nService.Instance.Translate("移涌活动：") + string.Join("、", overflows) : I18nService.Instance.Translate("没有移涌活动"))
+               + I18nService.Instance.Translate("；幽境危战紊乱爆发期：") + burst;
     }
 
     /// <summary>格式化体力计划的一个阶段：结果、对象、说明与本步奖励。</summary>
@@ -221,7 +222,7 @@ public static class PuloniaTaskResultInterpreter
             nameof(SoloTaskResultKind.Unverified) => "已执行，未核验",
             nameof(SoloTaskResultKind.Partial) => "部分完成",
             nameof(SoloTaskResultKind.Failed) => "失败",
-            _ => "跳过"
+            _ => I18nService.Instance.Translate("跳过")
         };
         var target = step.Value<string>("target");
         var text = string.IsNullOrWhiteSpace(target) ? kind : $"{kind}（{target}）";
@@ -235,9 +236,9 @@ public static class PuloniaTaskResultInterpreter
         var rewards = (step.SelectToken("rewards.items") as JArray)?.OfType<JObject>()
             .Select(item => $"{item.Value<string>("name")} ×{item.Value<int?>("count") ?? 0}").ToArray() ?? [];
         if (rewards.Length > 0)
-            text += "；奖励：" + string.Join("、", rewards);
+            text += I18nService.Instance.Translate("；奖励：") + string.Join("、", rewards);
         else if (step.Value<bool?>("rewards_recognized") != true && (step.SelectToken("resin.claim_count")?.Value<int?>() ?? 0) > 0)
-            text += "；此任务暂不识别奖励";
+            text += I18nService.Instance.Translate("；此任务暂不识别奖励");
         return text;
     }
 
@@ -254,25 +255,25 @@ public static class PuloniaTaskResultInterpreter
     {
         if (data.ContainsKey("is_success"))
         {
-            AddKeyField(entries, handled, data, "is_success", "路线完整执行");
-            AddKeyField(entries, handled, data, "success_fight_count", "成功战斗次数");
+            AddKeyField(entries, handled, data, "is_success", I18nService.Instance.Translate("路线完整执行"));
+            AddKeyField(entries, handled, data, "success_fight_count", I18nService.Instance.Translate("成功战斗次数"));
             handled.Add("error_message");
             entries.Add(data["error_message"] is { Type: not JTokenType.Null } error
-                ? new PuloniaTaskResultEntry("失败原因", PuloniaTaskResultEntryKind.Value, error)
-                : new PuloniaTaskResultEntry("失败原因", data.Value<bool>("is_success")
+                ? new PuloniaTaskResultEntry(I18nService.Instance.Translate("失败原因"), PuloniaTaskResultEntryKind.Value, error)
+                : new PuloniaTaskResultEntry(I18nService.Instance.Translate("失败原因"), data.Value<bool>("is_success")
                     ? PuloniaTaskResultEntryKind.NoFailure : PuloniaTaskResultEntryKind.FailureNotProvided));
             handled.Add("revive_count");
             handled.Add("collected_items");
             entries.Add(data["revive_count"] is { Type: not JTokenType.Null } revive
-                ? new PuloniaTaskResultEntry("复活次数", PuloniaTaskResultEntryKind.Value, revive)
-                : new PuloniaTaskResultEntry("复活次数", PuloniaTaskResultEntryKind.NotCounted));
+                ? new PuloniaTaskResultEntry(I18nService.Instance.Translate("复活次数"), PuloniaTaskResultEntryKind.Value, revive)
+                : new PuloniaTaskResultEntry(I18nService.Instance.Translate("复活次数"), PuloniaTaskResultEntryKind.NotCounted));
             entries.Add(data["collected_items"] is JObject items
-                ? new PuloniaTaskResultEntry("拾取物品", PuloniaTaskResultEntryKind.CollectedItems, items)
-                : new PuloniaTaskResultEntry("拾取物品", PuloniaTaskResultEntryKind.NotCounted));
+                ? new PuloniaTaskResultEntry(I18nService.Instance.Translate("拾取物品"), PuloniaTaskResultEntryKind.CollectedItems, items)
+                : new PuloniaTaskResultEntry(I18nService.Instance.Translate("拾取物品"), PuloniaTaskResultEntryKind.NotCounted));
         }
         else if (!isCooldownSkip)
             // 执行器异常时没有执行结果，明确标记未返回，不推断成功或失败；因 CD 跳过的节点本来就没有执行，不再标注。
-            AddKeyField(entries, handled, data, "is_success", "路线完整执行");
+            AddKeyField(entries, handled, data, "is_success", I18nService.Instance.Translate("路线完整执行"));
         else
             handled.Add("is_success");
         handled.Add(RouteBasisKey);
@@ -288,7 +289,7 @@ public static class PuloniaTaskResultInterpreter
             var text = data.Value<string>(key);
             entries.Add(new PuloniaTaskResultEntry(PuloniaTaskFieldNames.GetDisplayName(key), PuloniaTaskResultEntryKind.Value,
                 new JValue(DateTimeOffset.TryParse(text, CultureInfo.InvariantCulture, DateTimeStyles.None, out var time)
-                    ? time.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) : "无")));
+                    ? time.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) : I18nService.Instance.Translate("无"))));
         }
     }
 

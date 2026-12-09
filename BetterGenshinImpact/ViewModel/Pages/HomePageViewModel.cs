@@ -92,16 +92,16 @@ public partial class HomePageViewModel : ViewModel, IDisposable
     /// 云原神实例在 Banner 中展示的名称。
     /// </summary>
     public string CloudWebInstanceDisplayName =>
-        $"云原神 · {InstanceBootstrap.Current.Context.InstanceName}";
+        string.Format(I18nService.Instance.Translate("云原神 · {0}"), InstanceBootstrap.Current.Context.InstanceName);
 
     /// <summary>
     /// 云原神连接状态的简短展示文本。
     /// </summary>
     public string CloudWebStatusText => TaskDispatcherEnabled
-        ? "已连接 · 1080P"
+        ? I18nService.Instance.Translate("已连接 · 1080P")
         : IsRuntimeStarting
-            ? "登录或排队中 · 1080P"
-            : "等待连接 · 1080P";
+            ? I18nService.Instance.Translate("登录或排队中 · 1080P")
+            : I18nService.Instance.Translate("等待连接 · 1080P");
 
     /// <summary>
     /// 「云原神网页版」卡片只在 Debug 构建且已附加调试器的 Primary 显示
@@ -644,7 +644,7 @@ public partial class HomePageViewModel : ViewModel, IDisposable
     {
         var dialog = new OpenFileDialog
         {
-            Filter = "原神|YuanShen.exe;GenshinImpact.exe|可执行文件|*.exe|所有文件|*.*"
+            Filter = I18nService.Instance.Translate("原神|YuanShen.exe;GenshinImpact.exe|可执行文件|*.exe|所有文件|*.*")
         };
         if (dialog.ShowDialog() != true)
         {
@@ -690,7 +690,7 @@ public partial class HomePageViewModel : ViewModel, IDisposable
         var viewModel = _hardwareAccelerationFactory.Create();
         var dialogWindow = new FluentWindow
         {
-            Title = "推理引擎设置",
+            Title = I18nService.Instance.Translate("推理引擎设置"),
             Content = new HardwareAccelerationView(viewModel),
             // 引擎卡片一行两张（卡片 300 + 间距 12），额外留出一些横向空间，避免卡片内容显得拥挤。
             Width = 1000,
@@ -721,9 +721,9 @@ public partial class HomePageViewModel : ViewModel, IDisposable
     {
         get
         {
-            var text = _inferenceRuntime.IsReady ? _inferenceRuntime.Current.Description : "推理初始化中";
+            var text = _inferenceRuntime.IsReady ? _inferenceRuntime.Current.Description : I18nService.Instance.Translate("推理初始化中");
             return _inferenceRuntime.HasPendingRestart
-                ? text + "（设置已保存，待重启验证）" : text;
+                ? text + I18nService.Instance.Translate("（设置已保存，待重启验证）") : text;
         }
     }
 
@@ -809,7 +809,7 @@ public partial class HomePageViewModel : ViewModel, IDisposable
             _logger.LogError(ex, "下载自定义背景图片url失败，使用现有背景图片");
             if (showErrorToast)
             {
-                Toast.Error($"下载自定义背景图片url失败：{ex.Message}");
+                Toast.Error(string.Format(I18nService.Instance.Translate("下载自定义背景图片url失败：{0}"), ex.Message));
             }
 
             LoadFallbackBannerImage();
@@ -853,8 +853,8 @@ public partial class HomePageViewModel : ViewModel, IDisposable
         {
             var openFileDialog = new OpenFileDialog
             {
-                Title = "选择背景图片",
-                Filter = "图片文件|*.jpg;*.jpeg;*.png;*.bmp;*.gif|所有文件|*.*",
+                Title = I18nService.Instance.Translate("选择背景图片"),
+                Filter = I18nService.Instance.Translate("图片文件|*.jpg;*.jpeg;*.png;*.bmp;*.gif|所有文件|*.*"),
                 Multiselect = false
             };
 
@@ -888,7 +888,7 @@ public partial class HomePageViewModel : ViewModel, IDisposable
         catch (Exception ex)
         {
             _logger.LogError(ex, "更换背景图片失败");
-            Toast.Error($"更换背景图片失败: {ex.Message}");
+            Toast.Error(string.Format(I18nService.Instance.Translate("更换背景图片失败: {0}"), ex.Message));
         }
     }
 
@@ -915,7 +915,7 @@ public partial class HomePageViewModel : ViewModel, IDisposable
         catch (Exception ex)
         {
             _logger.LogError(ex, "更换背景图片失败");
-            Toast.Error($"更换背景图片失败: {ex.Message}");
+            Toast.Error(string.Format(I18nService.Instance.Translate("更换背景图片失败: {0}"), ex.Message));
         }
     }
 
@@ -940,7 +940,7 @@ public partial class HomePageViewModel : ViewModel, IDisposable
         catch (Exception ex)
         {
             _logger.LogError(ex, "刷新背景图片失败");
-            Toast.Error($"刷新背景图片失败: {ex.Message}");
+            Toast.Error(string.Format(I18nService.Instance.Translate("刷新背景图片失败: {0}"), ex.Message));
         }
     }
 

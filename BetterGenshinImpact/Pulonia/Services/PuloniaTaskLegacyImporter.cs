@@ -24,6 +24,7 @@ using BetterGenshinImpact.Pulonia.Models;
 using BetterGenshinImpact.Service;
 using Newtonsoft.Json.Linq;
 using JsonSerializer = System.Text.Json.JsonSerializer;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Pulonia.Services;
 
@@ -66,7 +67,7 @@ public sealed class PuloniaTaskLegacyImporter
                     plan.RootTask.RepeatCount = null;
                     ApplyGroupConfig(Get(data, "group_config") as JObject, plan.RootTask, config, result, file);
                     if (data.Properties().Any(p => Normalize(p.Name).Contains("trigger") || Normalize(p.Name).Contains("schedule")))
-                        result.Differences.Add(file + "：d-v3 的 Quartz 调度不自动启用，请在触发方式中重建并核对。");
+                        result.Differences.Add(file + I18nService.Instance.Translate("：d-v3 的 Quartz 调度不自动启用，请在触发方式中重建并核对。"));
                 }
                 else if (Get(data, "projects") is JArray)
                     plan.RootTask = ConvertGroup(data, config, result, file);
@@ -81,7 +82,7 @@ public sealed class PuloniaTaskLegacyImporter
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
-                result.Differences.Add($"{file}：未导入，{ex.Message}");
+                result.Differences.Add(string.Format(I18nService.Instance.Translate("{0}：未导入，{1}"), file, ex.Message));
             }
         }
         return result;
@@ -99,7 +100,7 @@ public sealed class PuloniaTaskLegacyImporter
     /// <summary>旧配置组转换为可编辑分组，项目顺序沿用旧 Index 排序。</summary>
     private PuloniaTask ConvertGroup(JObject data, AllConfig config, PuloniaTaskImportResult result, string location)
     {
-        var group = new PuloniaTask { Name = Value<string>(data, "name") ?? "导入配置组" };
+        var group = new PuloniaTask { Name = Value<string>(data, "name") ?? I18nService.Instance.Translate("导入配置组") };
         ApplyGroupConfig(Get(data, "config") as JObject, group, config, result, location);
         var projects = Get(data, "projects") as JArray ?? throw new InvalidOperationException("缺少 projects。");
         if (projects.Count > 10000) throw new InvalidOperationException("配置组超过一万个节点。");
@@ -107,7 +108,7 @@ public sealed class PuloniaTaskLegacyImporter
         foreach (var project in projects.OfType<JObject>().OrderBy(p => Value<int?>(p, "index") ?? 0))
         {
             var type = (Value<string>(project, "type") ?? "").ToLowerInvariant();
-            var name = Value<string>(project, "name") ?? "导入任务";
+            var name = Value<string>(project, "name") ?? I18nService.Instance.Translate("导入任务");
             var node = new PuloniaTask { TaskType = type, Name = name, IsEnabled = Value<string>(project, "status") != "Disabled" };
             var folder = Value<string>(project, "folder_name") ?? "";
             switch (type)
@@ -115,19 +116,19 @@ public sealed class PuloniaTaskLegacyImporter
                 case "javascript":
                     node.Path = folder;
                     node.Parameters["settings"] = Get(project, "js_script_settings_object")?.DeepClone() ?? new JObject();
-                    result.Differences.Add(location + "/" + name + "：JS HTTP / 通知许可使用新宿主规则，请核对脚本权限。");
+                    result.Differences.Add(location + "/" + name + I18nService.Instance.Translate("：JS HTTP / 通知许可使用新宿主规则，请核对脚本权限。"));
                     break;
                 case "pathing": node.Path = Path.Combine(folder, name); break;
                 case "keymouse": node.Path = name; break;
                 case "shell": SetShellCommand(node, name); break;
-                default: Unsupported(node, project, result, location + "/" + name, "未知任务类型 " + type); break;
+                default: Unsupported(node, project, result, location + "/" + name, I18nService.Instance.Translate("未知任务类型") + " " + type); break;
             }
             var schedule = Value<string>(project, "schedule");
             if (!string.IsNullOrEmpty(schedule))
             {
                 // 旧周期是项目筛选/完成跳过规则，不能等价转换成主动调度触发器。
                 node.IsEnabled = false;
-                result.Differences.Add(location + "/" + name + "：旧周期 " + schedule + " 已保留在报告，节点暂时禁用；核对运行日程后启用。旧成功记录不计入新 CD。");
+                result.Differences.Add(location + "/" + name + I18nService.Instance.Translate("：旧周期") + " " + schedule + " " + I18nService.Instance.Translate("已保留在报告，节点暂时禁用；核对运行日程后启用。旧成功记录不计入新 CD。"));
             }
             var count = Value<int?>(project, "run_num") ?? 1;
             if (count is < 1 or > 10000) throw new InvalidOperationException("执行次数超出 1—10000：" + name);
@@ -143,7 +144,7 @@ public sealed class PuloniaTaskLegacyImporter
         if (data is null) return;
         var config = JsonSerializer.Deserialize<ScriptGroupConfig>(data.ToString(), LegacyOptions) ?? throw new InvalidOperationException("配置组设置无法解析。");
         MergeSettings(group.Settings, ToSharedSettings(config, global, true, result, location));
-        result.Differences.Add(location + "：行走、战斗、食物与 Shell 设置已转为分组共享设置（只保留与默认值不同的项）；旧任务周期、完成跳过、执行优先级及断点不迁入。");
+        result.Differences.Add(location + I18nService.Instance.Translate("：行走、战斗、食物与 Shell 设置已转为分组共享设置（只保留与默认值不同的项）；旧任务周期、完成跳过、执行优先级及断点不迁入。"));
     }
 
     /// <summary>旧配置组设置转为共享设置，转换说明以位置前缀写入差异报告。</summary>
@@ -172,7 +173,7 @@ public sealed class PuloniaTaskLegacyImporter
         JObject parameters;
         try { parameters = raw is JObject obj ? (JObject)obj.DeepClone() : string.IsNullOrWhiteSpace(raw?.Value<string>()) ? new JObject() : PuloniaTaskJson.Read<JObject>(raw!.Value<string>()!); }
         catch (Exception) { parameters = new JObject { ["raw"] = raw?.DeepClone() }; }
-        var node = new PuloniaTask { Name = Value<string>(data, "name") ?? "导入任务", TaskType = type,
+        var node = new PuloniaTask { Name = Value<string>(data, "name") ?? I18nService.Instance.Translate("导入任务"), TaskType = type,
             IsEnabled = Value<bool?>(data, "is_enabled") ?? true,
             Path = Value<string>(data, "path") };
         if (type is "group" or "root") node.TaskType = "group";
@@ -185,10 +186,10 @@ public sealed class PuloniaTaskLegacyImporter
             node.Path = Value<string>(parameters, "path") ?? Value<string>(parameters, "file_path") ?? Value<string>(parameters, "raw") ?? node.Path;
         else if (type == "shell")
         {
-            if (string.IsNullOrWhiteSpace(node.Path)) Unsupported(node, data, result, location, "旧 Shell 未明确保存命令");
+            if (string.IsNullOrWhiteSpace(node.Path)) Unsupported(node, data, result, location, I18nService.Instance.Translate("旧 Shell 未明确保存命令"));
             else SetShellCommand(node, node.Path);
         }
-        else Unsupported(node, data, result, location, "反射方法或未知类型没有显式注册映射");
+        else Unsupported(node, data, result, location, I18nService.Instance.Translate("反射方法或未知类型没有显式注册映射"));
         if (type is "javascript" or "pathing" && Get(parameters, "pathing_party_config") is JObject party)
         {
             // 行走设置写成节点共享设置；目录引用转为分组后，设置随节点保留在引用分组上。
@@ -236,7 +237,7 @@ public sealed class PuloniaTaskLegacyImporter
                 case "合成树脂":
                     node.TaskType = PuloniaSoloTaskExecutor.ToTaskType(GoToCraftingBenchTask.TaskId);
                     node.Parameters = ToParameters(new CraftCondensedResinParam { Country = dragon.CraftingBenchCountry, MinResinToKeep = ResinUsageLegacyMapper.NormalizeMinResinToKeep(dragon.MinResinToKeep) });
-                    result.Differences.Add(location + "/" + name + "：保留原粹树脂数取自本次导入的一条龙配置，运行时不再读取当前选中的一条龙配置。");
+                    result.Differences.Add(location + "/" + name + I18nService.Instance.Translate("：保留原粹树脂数取自本次导入的一条龙配置，运行时不再读取当前选中的一条龙配置。"));
                     break;
                 case "领取每日奖励":
                     node.TaskType = PuloniaSoloTaskExecutor.ToTaskType(ClaimDailyRewardsTask.TaskId);
@@ -245,14 +246,14 @@ public sealed class PuloniaTaskLegacyImporter
                 case "领取尘歌壶奖励":
                     node.TaskType = PuloniaSoloTaskExecutor.ToTaskType(GoToSereniteaPotTask.TaskId);
                     node.Parameters = ToParameters(new SereniteaPotParam { TeleportType = dragon.SereniteaPotTpType, SecretTreasureObjects = [.. dragon.SecretTreasureObjects] });
-                    result.Differences.Add(location + "/" + name + "：进壶方式与洞天百宝购买清单取自本次导入的一条龙配置，运行时不再读取当前选中的一条龙配置。");
+                    result.Differences.Add(location + "/" + name + I18nService.Instance.Translate("：进壶方式与洞天百宝购买清单取自本次导入的一条龙配置，运行时不再读取当前选中的一条龙配置。"));
                     break;
                 case "自动秘境":
                     node.TaskType = PuloniaSoloTaskExecutor.ToTaskType(AutoDomainTask.TaskId);
                     values = ToParameters(CreateDomainParam(config, dragon));
                     // 新一条龙不支持按星期切换配置，旧的每周秘境配置不导入
                     if (dragon.WeeklyDomainEnabled)
-                        result.Differences.Add(location + "/" + name + "：每周秘境配置未导入，新一条龙每天使用同一套秘境配置。");
+                        result.Differences.Add(location + "/" + name + I18nService.Instance.Translate("：每周秘境配置未导入，新一条龙每天使用同一套秘境配置。"));
                     break;
                 case "自动首领讨伐":
                     node.TaskType = PuloniaSoloTaskExecutor.ToTaskType(AutoBossTask.TaskId);
@@ -261,7 +262,7 @@ public sealed class PuloniaTaskLegacyImporter
                     {
                         values[PuloniaSoloTaskExecutor.BossTotalRunCountLimitParameter] = dragon.AutoBossTotalRunCountLimit;
                         node.IsEnabled = false;
-                        result.Differences.Add(location + "/" + name + "：累计上限已迁入；旧已完成次数无账户证据，未迁入，节点暂时禁用，请核对后启用。");
+                        result.Differences.Add(location + "/" + name + I18nService.Instance.Translate("：累计上限已迁入；旧已完成次数无账户证据，未迁入，节点暂时禁用，请核对后启用。"));
                     }
                     break;
                 case "自动幽境危战":
@@ -273,7 +274,7 @@ public sealed class PuloniaTaskLegacyImporter
                     values = ToParameters(CreateLeyLineParam(config, dragon));
                     // 新一条龙不支持按星期运行，旧的运行日期、类型和国家安排不导入
                     if (HasLeyLineWeekSettings(dragon))
-                        result.Differences.Add(location + "/" + name + "：每周运行安排未导入，新一条龙每天执行并使用同一套地脉花类型与国家。");
+                        result.Differences.Add(location + "/" + name + I18nService.Instance.Translate("：每周运行安排未导入，新一条龙每天执行并使用同一套地脉花类型与国家。"));
                     break;
                 default:
                     var directory = Global.Absolute("User/ScriptGroup");
@@ -289,9 +290,9 @@ public sealed class PuloniaTaskLegacyImporter
             nodeCount += CheckNodeCount(node);
             if (nodeCount > 10000) throw new InvalidOperationException("旧一条龙展开配置组后超过一万个节点。");
         }
-        if (!string.IsNullOrEmpty(dragon.NextTaskId)) result.Differences.Add(location + "：旧从此执行标记未当作新历史断点导入。");
-        if (!string.IsNullOrEmpty(dragon.CompletionAction)) result.Differences.Add(location + "：完成后操作“" + dragon.CompletionAction + "”未自动执行，请显式配置后处理步骤。");
-        result.Differences.Add(location + "：秘境、首领、幽境和地脉花的隐式业务配置已按导入时的全局配置写入各任务参数，战斗策略按名称保存并在运行时解析；旧领取流程结果仍需核验。");
+        if (!string.IsNullOrEmpty(dragon.NextTaskId)) result.Differences.Add(location + I18nService.Instance.Translate("：旧从此执行标记未当作新历史断点导入。"));
+        if (!string.IsNullOrEmpty(dragon.CompletionAction)) result.Differences.Add(location + I18nService.Instance.Translate("：完成后操作“") + dragon.CompletionAction + I18nService.Instance.Translate("”未自动执行，请显式配置后处理步骤。"));
+        result.Differences.Add(location + I18nService.Instance.Translate("：秘境、首领、幽境和地脉花的隐式业务配置已按导入时的全局配置写入各任务参数，战斗策略按名称保存并在运行时解析；旧领取流程结果仍需核验。"));
     }
 
     /// <summary>按独立任务参数合同（SoloTaskJson）把强类型参数转换为节点使用的参数 JSON。</summary>
@@ -415,7 +416,7 @@ public sealed class PuloniaTaskLegacyImporter
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            node.IsEnabled = false; result.Differences.Add(location + "/" + node.Name + "：资源不可用，节点暂时禁用，" + ex.Message);
+            node.IsEnabled = false; result.Differences.Add(location + "/" + node.Name + I18nService.Instance.Translate("：资源不可用，节点暂时禁用，") + ex.Message);
         }
         foreach (var child in node.Children) await FreezeResourcesAsync(child, result, location + "/" + node.Name, ct).ConfigureAwait(false);
     }
@@ -426,7 +427,7 @@ public sealed class PuloniaTaskLegacyImporter
         node.TaskType = "legacy.unsupported"; node.IsEnabled = false; node.Source = null; node.Children.Clear();
         node.Settings = new JObject(); node.ProfileId = null;
         node.Parameters = new JObject { ["legacy_data"] = raw.DeepClone() };
-        result.Differences.Add(location + "：" + reason + "；原数据保留为禁用步骤。");
+        result.Differences.Add(location + "：" + reason + I18nService.Instance.Translate("；原数据保留为禁用步骤。"));
     }
 
     /// <summary>旧 Shell 字符串转换为明确的隐藏命令进程参数。</summary>

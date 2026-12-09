@@ -1,3 +1,4 @@
+using BetterGenshinImpact.Service.I18n;
 namespace BetterGenshinImpact.Model;
 
 /// <summary>
@@ -8,5 +9,5 @@ namespace BetterGenshinImpact.Model;
 public sealed record CloudWebInstanceItem(string Name, bool IsRunning)
 {
     /// <summary>包含进程运行状态的简短实例名称。</summary>
-    public string DisplayName => IsRunning ? $"{Name}（运行中）" : Name;
+    public string DisplayName => IsRunning ? string.Format(I18nService.Instance.Translate("{0}（运行中）"), Name) : Name;
 }

@@ -19,6 +19,7 @@ using BetterGenshinImpact.Service.Interface;
 using BetterGenshinImpact.Service.Notification;
 using BetterGenshinImpact.Service.Notification.Model.Enum;
 using Microsoft.Extensions.Logging;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service;
 
@@ -94,7 +95,7 @@ public partial class ScriptService : IScriptService
     /// <param name="ct">所属顶层任务的取消令牌。</param>
     public async Task RunMulti(GameRuntime runtime, IEnumerable<ScriptGroupProject> projectList, string? groupName, CancellationToken ct)
     {
-        groupName ??= "默认";
+        groupName ??= I18nService.Instance.Translate("默认");
         ct.ThrowIfCancellationRequested();
 
         var list = ReloadScriptProjects(projectList);
@@ -154,7 +155,7 @@ public partial class ScriptService : IScriptService
             if (fisrt)
             {
                 fisrt = false;
-                Notify.Event(NotificationEvent.GroupStart).Success($"配置组{groupName}启动");
+                Notify.Event(NotificationEvent.GroupStart).Success(string.Format(I18nService.Instance.Translate("配置组{0}启动"), groupName));
             }
 
             for (var i = 0; i < project.RunNum; i++)
@@ -212,7 +213,7 @@ public partial class ScriptService : IScriptService
 
         if (!fisrt && !ct.IsCancellationRequested)
         {
-            Notify.Event(NotificationEvent.GroupEnd).Success($"配置组{groupName}结束");
+            Notify.Event(NotificationEvent.GroupEnd).Success(string.Format(I18nService.Instance.Translate("配置组{0}结束"), groupName));
         }
     }
 

@@ -45,6 +45,7 @@ using Wpf.Ui;
 using Wpf.Ui.Controls;
 
 using BetterGenshinImpact.Platform.Wine;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel;
 
@@ -348,7 +349,7 @@ public partial class MainWindowViewModel : ObservableObject, IViewModel, IDispos
             RefreshConnectedChildInstances();
             ThemedMessageBox.Warning(
                 $"无法唤起「{item.DisplayName}」，该实例可能已经离线。",
-                "实例不可用");
+                I18nService.Instance.Translate("实例不可用"));
         }
     }
 
@@ -380,11 +381,11 @@ public partial class MainWindowViewModel : ObservableObject, IViewModel, IDispos
             _logger.LogWarning(exception, "关闭子实例失败：{Instance}", item.DisplayName);
             RefreshConnectedChildInstances();
             var action = item.Endpoint.InstanceType == BetterGiInstanceType.ChildSession
-                ? "关闭并注销"
-                : "关闭";
+                ? I18nService.Instance.Translate("关闭并注销")
+                : I18nService.Instance.Translate("关闭");
             ThemedMessageBox.Warning(
                 $"无法{action}「{item.DisplayName}」：{exception.GetBaseException().Message}",
-                "实例不可用");
+                I18nService.Instance.Translate("实例不可用"));
         }
     }
 
@@ -526,7 +527,7 @@ public partial class MainWindowViewModel : ObservableObject, IViewModel, IDispos
 
         var result = await ThemedMessageBox.QuestionAsync(
             $"剪贴板中有 B 站视频链接：\n{link.Url}\n\n要在悬浮小窗中打开吗？\n\n可以在“悬浮小窗”设置页关闭这个提示。",
-            "悬浮小窗");
+            I18nService.Instance.Translate("悬浮小窗"));
         if (result == System.Windows.MessageBoxResult.Yes)
         {
             _guideWindowService.Open(new GuideOpenRequest(link.Url, GuideOpenSource.Clipboard));
@@ -665,7 +666,7 @@ public partial class MainWindowViewModel : ObservableObject, IViewModel, IDispos
             e.Cancel = true;
             ThemedMessageBox.Warning(
                 "WebView2 云原神实例仍在运行，请先关闭所有 WebView2 实例，再关闭主窗口。",
-                "WebView2 实例未关闭");
+                I18nService.Instance.Translate("WebView2 实例未关闭"));
             return;
         }
 
@@ -674,7 +675,7 @@ public partial class MainWindowViewModel : ObservableObject, IViewModel, IDispos
             e.Cancel = true;
             ThemedMessageBox.Warning(
                 "桌面分身仍在运行，请先关闭桌面分身，再关闭主窗口。",
-                "桌面分身未关闭");
+                I18nService.Instance.Translate("桌面分身未关闭"));
             return;
         }
 
@@ -852,9 +853,9 @@ public partial class MainWindowViewModel : ObservableObject, IViewModel, IDispos
             var backupPath = ScriptRepoUpdater.ScriptUpdateBackupPath;
             _logger.LogWarning("发现 {Count} 份未恢复的脚本数据备份：{Path}", backups.Count, backupPath);
             var result = await ThemedMessageBox.WarningAsync(
-                $"发现 {backups.Count} 份未恢复的脚本数据备份。\n" +
-                "可能是上次订阅脚本更新中途中断，或新版本脚本不再保留这些文件。\n\n" +
-                $"备份位于：{backupPath}\n" +
+                string.Format(I18nService.Instance.Translate("发现 {0} 份未恢复的脚本数据备份。\n"), backups.Count) +
+                I18nService.Instance.Translate("可能是上次订阅脚本更新中途中断，或新版本脚本不再保留这些文件。\n\n") +
+                string.Format(I18nService.Instance.Translate("备份位于：{0}\n"), backupPath) +
                 "确认不再需要后删除该目录即可不再提示。\n\n是否打开备份目录？",
                 "脚本数据备份",
                 System.Windows.MessageBoxButton.YesNo);
@@ -970,7 +971,7 @@ public partial class MainWindowViewModel : ObservableObject, IViewModel, IDispos
             _logger.LogWarning(e, "推理引擎启动验证未完成");
             if (!_inferenceRuntime.IsStopping)
                 await ThemedMessageBox.WarningAsync("推理引擎验证未能正常完成。\r\n\r\n" +
-                                                    "软件可以继续使用；详细错误已写入日志，请在首页的“硬件加速设置”中重新检测后再试。");
+                                                    I18nService.Instance.Translate("软件可以继续使用；详细错误已写入日志，请在首页的“硬件加速设置”中重新检测后再试。"));
         }
     }
 

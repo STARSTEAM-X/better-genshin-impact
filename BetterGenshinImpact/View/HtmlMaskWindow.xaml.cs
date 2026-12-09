@@ -462,7 +462,7 @@ public partial class HtmlMaskWindow : Window
         {
             TaskControl.Logger.LogError(e, "WebView2 初始化失败");
             // 告诉用户遮罩为什么没有出现，不再静默关闭
-            Toast.Error($"脚本遮罩网页初始化失败：{e.Message}");
+            Toast.Error(string.Format(I18nService.Instance.Translate("脚本遮罩网页初始化失败：{0}"), e.Message));
             if (!_isClosing)
             {
                 Close();

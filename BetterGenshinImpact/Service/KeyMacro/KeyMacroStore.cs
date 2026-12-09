@@ -11,6 +11,7 @@ using System.Linq;
 using System.Text;
 using System.Windows;
 using System.Windows.Threading;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.KeyMacro;
 
@@ -253,7 +254,7 @@ public sealed class KeyMacroStore
     public KeyMacroDefinition Duplicate(KeyMacroDefinition source)
     {
         return CreateCore(new KeyMacroFileContent(string.Empty, source.HotkeyType, source.TriggerMode, source.Enabled, source.Script),
-            source.Name + " 副本");
+            source.Name + " " + I18nService.Instance.Translate("副本"));
     }
 
     /// <summary>
@@ -315,7 +316,7 @@ public sealed class KeyMacroStore
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
-            error = $"重命名失败：{e.Message}";
+            error = string.Format(I18nService.Instance.Translate("重命名失败：{0}"), e.Message);
             return false;
         }
 
@@ -376,12 +377,12 @@ public sealed class KeyMacroStore
     {
         if (string.IsNullOrWhiteSpace(name))
         {
-            return "名称不能为空";
+            return I18nService.Instance.Translate("名称不能为空");
         }
 
         if (name.Length > MaxNameLength)
         {
-            return $"名称不能超过 {MaxNameLength} 个字符";
+            return string.Format(I18nService.Instance.Translate("名称不能超过 {0} 个字符"), MaxNameLength);
         }
 
         if (name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
@@ -391,18 +392,18 @@ public sealed class KeyMacroStore
 
         if (name.EndsWith('.') || name.EndsWith(' '))
         {
-            return "名称不能以点或空格结尾";
+            return I18nService.Instance.Translate("名称不能以点或空格结尾");
         }
 
         if (ReservedNames.Contains(name))
         {
-            return "名称不能使用系统保留名";
+            return I18nService.Instance.Translate("名称不能使用系统保留名");
         }
 
         var exists = Macros.Any(m => !ReferenceEquals(m, self) && string.Equals(m.Name, name, StringComparison.OrdinalIgnoreCase))
                      || (!string.Equals(self?.Name, name, StringComparison.OrdinalIgnoreCase)
                          && File.Exists(Path.Combine(DirectoryPath, name + ".txt")));
-        return exists ? "已有同名的宏" : null;
+        return exists ? I18nService.Instance.Translate("已有同名的宏") : null;
     }
 
     /// <summary>
@@ -434,7 +435,7 @@ public sealed class KeyMacroStore
         var cleaned = new string(baseName.Trim().Select(c => invalid.Contains(c) ? '_' : c).ToArray()).TrimEnd('.', ' ');
         if (cleaned.Length == 0 || ReservedNames.Contains(cleaned))
         {
-            cleaned = "按键宏";
+            cleaned = I18nService.Instance.Translate("按键宏");
         }
 
         if (cleaned.Length > MaxNameLength - 4)

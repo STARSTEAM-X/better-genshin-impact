@@ -15,6 +15,7 @@ using BetterGenshinImpact.Helpers;
 using BetterGenshinImpact.Service.Instance;
 using Microsoft.Extensions.DependencyInjection;
 using Wpf.Ui;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service;
 
@@ -98,7 +99,7 @@ public class ApplicationHostService(
                 }
                 catch (Exception e)
                 {
-                    await BetterGenshinImpact.View.Windows.ThemedMessageBox.WarningAsync($"OCR 预热失败：{e.Message}");
+                    await BetterGenshinImpact.View.Windows.ThemedMessageBox.WarningAsync(string.Format(I18nService.Instance.Translate("OCR 预热失败：{0}"), e.Message));
                 }
 
                 HandleWebViewActivation(cmdOptions);

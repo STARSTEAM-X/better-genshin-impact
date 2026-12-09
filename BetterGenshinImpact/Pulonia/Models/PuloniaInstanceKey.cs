@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Pulonia.Models;
 
@@ -42,8 +43,8 @@ public static class PuloniaInstanceKey
     /// <returns>界面显示名称</returns>
     public static string Describe(string instanceKey) => instanceKey switch
     {
-        Primary => "主实例",
-        ChildSession => "桌面分身",
+        Primary => I18nService.Instance.Translate("主实例"),
+        ChildSession => I18nService.Instance.Translate("桌面分身"),
         _ when instanceKey.StartsWith(WebViewPrefix, StringComparison.Ordinal) => "云原神 · " + instanceKey[WebViewPrefix.Length..],
         _ => instanceKey
     };
@@ -66,8 +67,8 @@ public static class PuloniaInstanceKey
     /// <returns>界面显示名称</returns>
     public static string DescribeDirectory(string directoryName) => directoryName switch
     {
-        Primary => "主实例",
-        ChildSession => "桌面分身",
+        Primary => I18nService.Instance.Translate("主实例"),
+        ChildSession => I18nService.Instance.Translate("桌面分身"),
         _ when directoryName.StartsWith("webview-", StringComparison.Ordinal) => "云原神 · " + directoryName["webview-".Length..],
         _ => directoryName
     };
@@ -118,6 +119,6 @@ public static class PuloniaInstanceKey
                 return;
         }
         throw new PuloniaTaskValidationException("instance_key",
-            "实例键必须是 primary、child_session 或 webview:<小写实例名>（1—32 个字符，不含路径非法字符）。");
+            I18nService.Instance.Translate("实例键必须是 primary、child_session 或 webview:<小写实例名>（1—32 个字符，不含路径非法字符）。"));
     }
 }

@@ -90,8 +90,8 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <ui:TextBox Text="{Binding NewInstanceName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                PlaceholderText="例如：小号A、日常号" MaxLength="32" MinHeight="32"
-                                AutomationProperties.Name="实例名称">
+                                PlaceholderText="{i18n:T 例如：小号A、日常号}" MaxLength="32" MinHeight="32"
+                                AutomationProperties.Name="{i18n:T 实例名称}">
                         <ui:TextBox.InputBindings>
                             <KeyBinding Key="Enter" Command="{Binding CreateAndLaunchCommand, Mode=OneWay}" />
                         </ui:TextBox.InputBindings>
@@ -110,12 +110,12 @@
                     <TextBlock Text="{i18n:T 当前账户}" FontSize="12" Margin="0,0,0,7" />
                     <ComboBox MinHeight="32"
                               HorizontalAlignment="Stretch"
-                              AutomationProperties.Name="新实例的当前账户"
+                              AutomationProperties.Name="{i18n:T 新实例的当前账户}"
                               DisplayMemberPath="DisplayText"
                               ItemsSource="{Binding AccountOptions, Mode=OneWay}"
                               SelectedValue="{Binding NewInstanceAccountId, Mode=TwoWay}"
                               SelectedValuePath="Id"
-                              ToolTip="这个云原神实例的游戏将登录的账户；云原神实例不能自动切换账户" />
+                              ToolTip="{i18n:T 这个云原神实例的游戏将登录的账户；云原神实例不能自动切换账户}" />
                 </StackPanel>
                 <TextBlock Text="{Binding CreationError, Mode=OneWay}" Style="{StaticResource CloudErrorTextStyle}" />
             </StackPanel>

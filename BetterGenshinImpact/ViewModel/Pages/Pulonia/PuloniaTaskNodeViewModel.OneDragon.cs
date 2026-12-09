@@ -2,6 +2,7 @@ using BetterGenshinImpact.Pulonia.Executors;
 using BetterGenshinImpact.Pulonia.Models;
 using BetterGenshinImpact.Pulonia.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Pages.Pulonia;
 
@@ -29,12 +30,12 @@ public partial class PuloniaTaskNodeViewModel
         OneDragonStatusKind = PuloniaTaskRunClassifier.ClassifySubtree(run, Document.RootNode.Id, Id);
         OneDragonStatusText = OneDragonStatusKind switch
         {
-            PuloniaTaskSubtreeStatus.Running => "执行中",
-            PuloniaTaskSubtreeStatus.Failed => "执行失败",
-            PuloniaTaskSubtreeStatus.NeedsVerification => "待核验",
-            PuloniaTaskSubtreeStatus.Completed => "已完成",
-            PuloniaTaskSubtreeStatus.SkippedOrStopped => "已跳过或停止",
-            _ => "尚未执行"
+            PuloniaTaskSubtreeStatus.Running => I18nService.Instance.Translate("执行中"),
+            PuloniaTaskSubtreeStatus.Failed => I18nService.Instance.Translate("执行失败"),
+            PuloniaTaskSubtreeStatus.NeedsVerification => I18nService.Instance.Translate("待核验"),
+            PuloniaTaskSubtreeStatus.Completed => I18nService.Instance.Translate("已完成"),
+            PuloniaTaskSubtreeStatus.SkippedOrStopped => I18nService.Instance.Translate("已跳过或停止"),
+            _ => I18nService.Instance.Translate("尚未执行")
         };
     }
 }

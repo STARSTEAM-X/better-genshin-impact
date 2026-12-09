@@ -280,9 +280,9 @@
                     <ui:TextBox VerticalAlignment="Center"
                                 FontSize="15"
                                 MaxLength="64"
-                                PlaceholderText="宏名称"
+                                PlaceholderText="{i18n:T 宏名称}"
                                 Text="{Binding EditingName, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
-                                ToolTip="宏名称就是文件名，修改后点击其他位置生效" />
+                                ToolTip="{i18n:T 宏名称就是文件名，修改后点击其他位置生效}" />
                     <ui:ToggleSwitch Grid.Column="2"
                                      Margin="12,0"
                                      VerticalAlignment="Center"
@@ -644,13 +644,13 @@
                                                     <ui:TextBox Grid.Column="1"
                                                                 Margin="8,0,0,0"
                                                                 VerticalAlignment="Center"
-                                                                PlaceholderText="备注（可选）"
+                                                                PlaceholderText="{i18n:T 备注（可选）}"
                                                                 Text="{Binding Note, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                                                 Visibility="{Binding IsCommand, Mode=OneWay, Converter={StaticResource KeyMacroBoolVisibility}}" />
                                                     <ui:TextBox Grid.Column="0"
                                                                 Grid.ColumnSpan="2"
                                                                 VerticalAlignment="Center"
-                                                                PlaceholderText="注释文字，只用于说明，不会执行"
+                                                                PlaceholderText="{i18n:T 注释文字，只用于说明，不会执行}"
                                                                 Text="{Binding Text, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                                                 Visibility="{Binding IsComment, Mode=OneWay, Converter={StaticResource KeyMacroBoolVisibility}}" />
                                                 </Grid>

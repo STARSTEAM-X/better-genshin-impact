@@ -6,6 +6,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using BetterGenshinImpact.Service.Notifier.Exception;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.Notifier;
 
@@ -173,7 +174,7 @@ public sealed class DiscordBotApiClient
             "/users/@me/channels",
             content,
             ct,
-            "无法与该用户建立私信，请确认对方与机器人在同一个服务器");
+            I18nService.Instance.Translate("无法与该用户建立私信，请确认对方与机器人在同一个服务器"));
         return GetString(root.RootElement, "id");
     }
 
@@ -202,7 +203,7 @@ public sealed class DiscordBotApiClient
         var body = await response.Content.ReadAsStringAsync(ct);
         if (!response.IsSuccessStatusCode)
         {
-            var detail = ExtractErrorMessage(body) ?? response.ReasonPhrase ?? "未知错误";
+            var detail = ExtractErrorMessage(body) ?? response.ReasonPhrase ?? I18nService.Instance.Translate("未知错误");
             var hint = failureHint == null ? string.Empty : $"。{failureHint}";
             throw new NotifierException($"Discord API 请求失败 ({(int)response.StatusCode})：{detail}{hint}");
         }
@@ -271,6 +272,6 @@ public sealed class DiscordBotApiClient
         }
 
         var username = GetString(user, "username");
-        return string.IsNullOrWhiteSpace(username) ? "未知用户" : username;
+        return string.IsNullOrWhiteSpace(username) ? I18nService.Instance.Translate("未知用户") : username;
     }
 }

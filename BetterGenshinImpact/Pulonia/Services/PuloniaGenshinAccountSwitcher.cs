@@ -20,6 +20,7 @@ using BetterGenshinImpact.Pulonia.Models;
 using Microsoft.Extensions.Logging;
 using OpenCvSharp;
 using Vanara.PInvoke;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Pulonia.Services;
 
@@ -125,13 +126,13 @@ public sealed class PuloniaGenshinAccountSwitcher(PuloniaTaskStore store) : IPul
     private static string? GetUnsupportedRuntimeReason(GameRuntime runtime)
     {
         if (InputHub.Backend is not Win32InputBackend)
-            return "自动切换账户只支持本机 PC 官服窗口，云原神实例不能切换账户";
+            return I18nService.Instance.Translate("自动切换账户只支持本机 PC 官服窗口，云原神实例不能切换账户");
         User32.GetWindowThreadProcessId(runtime.Window.Handle, out var processId);
         using var process = Process.GetProcessById((int)processId);
         // B 服同为 YuanShen 进程，但登录界面与官服模板不同，会在模板匹配阶段停止而不会误操作，因此不再读取 config.ini 区分渠道。
         return string.Equals(process.ProcessName, "YuanShen", StringComparison.OrdinalIgnoreCase)
             ? null
-            : "自动切换账户只支持本机 PC 官服";
+            : I18nService.Instance.Translate("自动切换账户只支持本机 PC 官服");
     }
 
     /// <summary>要求当前租约绑定 PC 官服本机窗口，供采集账户图片等必须操作登录界面的功能使用。</summary>
@@ -160,7 +161,7 @@ public sealed class PuloniaGenshinAccountSwitcher(PuloniaTaskStore store) : IPul
                     var uid = Regex.Match(rawText.Replace(" ", ""), @"(?<!\d)\d{9,10}(?!\d)").Value;
                     // UID 核验失败时只能从 OCR 原文判断原因；Debug 级别只写入日志文件，不显示在遮罩日志框。
                     TaskControl.Logger.LogDebug("Pulonia UID 识别第 {Frame}/6 帧：OCR 原文“{Text}”，提取 UID“{Uid}”，目标 UID“{Expected}”",
-                        i + 1, rawText, uid, expected ?? "不限定");
+                        i + 1, rawText, uid, expected ?? I18nService.Instance.Translate("不限定"));
                     if (uid.Length > 0 && (expected is null || uid == expected))
                     {
                         if (previous == uid) return uid;

@@ -60,10 +60,10 @@ public sealed partial class QuestVoiceService
             case ContinuousFrameEventKind.Started:
                 Update(s => ResetStages(s) with
                 {
-                    OverallStatus = "等待对白",
+                    OverallStatus = I18nService.Instance.Translate("等待对白"),
                     OverallStatusState = QuestVoiceStageState.InProgress,
-                    DialogueState = "等待对白",
-                    StageSummary = "当前阶段：等待检测到原神对话界面"
+                    DialogueState = I18nService.Instance.Translate("等待对白"),
+                    StageSummary = I18nService.Instance.Translate("当前阶段：等待检测到原神对话界面")
                 });
                 break;
 
@@ -83,7 +83,7 @@ public sealed partial class QuestVoiceService
                     hasAcceptedCurrent = _acceptedCandidate is { } acc
                         && acc.Epoch == value.Epoch;
                 }
-                if (enteredDialogue) RecordEvent("检测到对话界面");
+                if (enteredDialogue) RecordEvent(I18nService.Instance.Translate("检测到对话界面"));
                 Update(s =>
                 {
                     var next = s with { Layout = layoutText };
@@ -91,11 +91,11 @@ public sealed partial class QuestVoiceService
                     {
                         next = next with
                         {
-                            OverallStatus = string.IsNullOrEmpty(next.Error) ? "运行中" : "异常",
+                            OverallStatus = string.IsNullOrEmpty(next.Error) ? I18nService.Instance.Translate("运行中") : I18nService.Instance.Translate("异常"),
                             OverallStatusState = string.IsNullOrEmpty(next.Error) ? QuestVoiceStageState.Completed : QuestVoiceStageState.Failed,
                             SceneStage = QuestVoiceStageState.Completed,
-                            DialogueState = "已检测到对话界面（等待对白稳定）",
-                            StageSummary = "当前阶段：已检测到对话界面，等待对白稳定"
+                            DialogueState = I18nService.Instance.Translate("已检测到对话界面（等待对白稳定）"),
+                            StageSummary = I18nService.Instance.Translate("当前阶段：已检测到对话界面，等待对白稳定")
                         };
                     }
                     return next;
@@ -121,8 +121,8 @@ public sealed partial class QuestVoiceService
                     RoutingStage = QuestVoiceStageState.Pending,
                     TtsStage = QuestVoiceStageState.Pending,
                     PlaybackStage = playingNow ? QuestVoiceStageState.InProgress : QuestVoiceStageState.Pending,
-                    DialogueState = inDialogueNow ? "对白更新，等待文字稳定" : "等待对白",
-                    StageSummary = inDialogueNow ? "当前阶段：检测到对白变化，等待文字稳定" : "当前阶段：等待检测到原神对话界面"
+                    DialogueState = inDialogueNow ? I18nService.Instance.Translate("对白更新，等待文字稳定") : I18nService.Instance.Translate("等待对白"),
+                    StageSummary = inDialogueNow ? I18nService.Instance.Translate("当前阶段：检测到对白变化，等待文字稳定") : I18nService.Instance.Translate("当前阶段：等待检测到原神对话界面")
                 });
                 break;
 
@@ -142,7 +142,7 @@ public sealed partial class QuestVoiceService
                 {
                     Update(s => s with
                     {
-                        OverallStatus = string.IsNullOrEmpty(s.Error) ? "运行中" : "异常",
+                        OverallStatus = string.IsNullOrEmpty(s.Error) ? I18nService.Instance.Translate("运行中") : I18nService.Instance.Translate("异常"),
                         OverallStatusState = string.IsNullOrEmpty(s.Error) ? QuestVoiceStageState.Completed : QuestVoiceStageState.Failed,
                         SceneStage = QuestVoiceStageState.Completed,
                         OcrStage = QuestVoiceStageState.InProgress,
@@ -151,8 +151,8 @@ public sealed partial class QuestVoiceService
                         TtsStage = QuestVoiceStageState.Pending,
                         PlaybackStage = playingDuringOcr ? QuestVoiceStageState.InProgress : QuestVoiceStageState.Pending,
                         Ocr = "识别中",
-                        DialogueState = "正在识别对白",
-                        StageSummary = "当前阶段：正在进行 OCR 识别"
+                        DialogueState = I18nService.Instance.Translate("正在识别对白"),
+                        StageSummary = I18nService.Instance.Translate("当前阶段：正在进行 OCR 识别")
                     });
                 }
                 break;
@@ -171,8 +171,8 @@ public sealed partial class QuestVoiceService
                     {
                         Ocr = "识别失败：" + value.Detail,
                         OcrStage = QuestVoiceStageState.Failed,
-                        DialogueState = "OCR 识别异常",
-                        StageSummary = "当前阶段：OCR 识别失败"
+                        DialogueState = I18nService.Instance.Translate("OCR 识别异常"),
+                        StageSummary = I18nService.Instance.Translate("当前阶段：OCR 识别失败")
                     });
                 }
                 else if (!isAcceptedRevision)
@@ -193,10 +193,10 @@ public sealed partial class QuestVoiceService
                     _inDialogue = true;
                     playingWhenAccepted = _isPlayingAudio;
                 }
-                var speakerName = string.IsNullOrWhiteSpace(ocr.Speaker) ? "未识别姓名" : ocr.Speaker.Trim();
+                var speakerName = string.IsNullOrWhiteSpace(ocr.Speaker) ? I18nService.Instance.Translate("未识别姓名") : ocr.Speaker.Trim();
                 Update(s => s with
                 {
-                    OverallStatus = "运行中",
+                    OverallStatus = I18nService.Instance.Translate("运行中"),
                     OverallStatusState = QuestVoiceStageState.Completed,
                     SceneStage = QuestVoiceStageState.Completed,
                     OcrStage = QuestVoiceStageState.Completed,
@@ -204,16 +204,16 @@ public sealed partial class QuestVoiceService
                     RoutingStage = QuestVoiceStageState.InProgress,
                     TtsStage = QuestVoiceStageState.Pending,
                     PlaybackStage = playingWhenAccepted ? QuestVoiceStageState.InProgress : QuestVoiceStageState.Pending,
-                    DialogueState = "已检测到稳定对白",
+                    DialogueState = I18nService.Instance.Translate("已检测到稳定对白"),
                     Ocr = "已接受稳定对白",
                     Character = speakerName,
                     Dialogue = ocr.Dialogue,
-                    Voice = "正在匹配声线...",
-                    StageSummary = "当前阶段：OCR 与角色识别完成，正在匹配声线路由",
+                    Voice = I18nService.Instance.Translate("正在匹配声线..."),
+                    StageSummary = I18nService.Instance.Translate("当前阶段：OCR 与角色识别完成，正在匹配声线路由"),
                     Error = ""
                 });
-                RecordEvent("OCR 识别成功");
-                RecordEvent($"识别角色：{speakerName}");
+                RecordEvent(I18nService.Instance.Translate("OCR 识别成功"));
+                RecordEvent(string.Format(I18nService.Instance.Translate("识别角色：{0}"), speakerName));
                 break;
 
             case ContinuousFrameEventKind.LeftDialogue:
@@ -223,14 +223,14 @@ public sealed partial class QuestVoiceService
             case ContinuousFrameEventKind.Failed:
                 Update(s => s with
                 {
-                    OverallStatus = "异常",
+                    OverallStatus = I18nService.Instance.Translate("异常"),
                     OverallStatusState = QuestVoiceStageState.Failed,
                     SceneStage = s.OcrStage == QuestVoiceStageState.InProgress ? s.SceneStage : QuestVoiceStageState.Failed,
                     OcrStage = s.OcrStage == QuestVoiceStageState.InProgress ? QuestVoiceStageState.Failed : s.OcrStage,
-                    DialogueState = "识别异常",
-                    StageSummary = "当前阶段：画面或 OCR 识别失败"
+                    DialogueState = I18nService.Instance.Translate("识别异常"),
+                    StageSummary = I18nService.Instance.Translate("当前阶段：画面或 OCR 识别失败")
                 });
-                Diagnose(value.Detail ?? "帧处理失败");
+                Diagnose(value.Detail ?? I18nService.Instance.Translate("帧处理失败"));
                 break;
         }
     }
@@ -266,29 +266,29 @@ public sealed partial class QuestVoiceService
             {
                 Update(s => s with
                 {
-                    OverallStatus = "异常",
+                    OverallStatus = I18nService.Instance.Translate("异常"),
                     OverallStatusState = QuestVoiceStageState.Failed,
                     PlaybackStage = QuestVoiceStageState.Failed,
-                    Playback = "播放失败",
-                    StageSummary = "当前阶段：音频播放异常",
-                    Error = value.Detail ?? "播放设备错误"
+                    Playback = I18nService.Instance.Translate("播放失败"),
+                    StageSummary = I18nService.Instance.Translate("当前阶段：音频播放异常"),
+                    Error = value.Detail ?? I18nService.Instance.Translate("播放设备错误")
                 });
-                Diagnose(value.Detail ?? "播放设备错误");
+                Diagnose(value.Detail ?? I18nService.Instance.Translate("播放设备错误"));
             }
             else if (isCurrentAccepted)
             {
                 Update(s => s with
                 {
                     PlaybackStage = value.PlaybackSucceeded ? QuestVoiceStageState.Completed : QuestVoiceStageState.Pending,
-                    Playback = value.PlaybackSucceeded ? "播放结束" : "已停止",
-                    StageSummary = value.PlaybackSucceeded ? "当前阶段：本句配音播放完成，等待下一句对白" : s.StageSummary
+                    Playback = value.PlaybackSucceeded ? I18nService.Instance.Translate("播放结束") : I18nService.Instance.Translate("已停止"),
+                    StageSummary = value.PlaybackSucceeded ? I18nService.Instance.Translate("当前阶段：本句配音播放完成，等待下一句对白") : s.StageSummary
                 });
             }
             else
             {
                 // 旧句播放结束时，若新句尚未开始播放，则将播放状态归位为等待播放音频。
                 Update(s => s.PlaybackStage == QuestVoiceStageState.InProgress
-                    ? s with { PlaybackStage = QuestVoiceStageState.Pending, Playback = "等待播放音频" }
+                    ? s with { PlaybackStage = QuestVoiceStageState.Pending, Playback = I18nService.Instance.Translate("等待播放音频") }
                     : s);
             }
             return;
@@ -298,14 +298,14 @@ public sealed partial class QuestVoiceService
         {
             Update(s => s with
             {
-                OverallStatus = "异常",
+                OverallStatus = I18nService.Instance.Translate("异常"),
                 OverallStatusState = QuestVoiceStageState.Failed,
                 PlaybackStage = QuestVoiceStageState.Failed,
-                Playback = "播放失败",
-                StageSummary = "当前阶段：音频播放停止异常",
-                Error = value.Detail ?? "播放设备错误"
+                Playback = I18nService.Instance.Translate("播放失败"),
+                StageSummary = I18nService.Instance.Translate("当前阶段：音频播放停止异常"),
+                Error = value.Detail ?? I18nService.Instance.Translate("播放设备错误")
             });
-            Diagnose(value.Detail ?? "播放设备错误");
+            Diagnose(value.Detail ?? I18nService.Instance.Translate("播放设备错误"));
             return;
         }
 
@@ -328,13 +328,13 @@ public sealed partial class QuestVoiceService
                 Update(s => s with
                 {
                     RoutingStage = QuestVoiceStageState.InProgress,
-                    StageSummary = "当前阶段：正在解析角色声线路由"
+                    StageSummary = I18nService.Instance.Translate("当前阶段：正在解析角色声线路由")
                 });
                 break;
 
             case ContinuousVoiceEventKind.Routed:
                 var routing = value.Work?.Routing;
-                var characterName = routing?.CanonicalName ?? value.Work?.Candidate.AcceptedName ?? "默认 NPC";
+                var characterName = routing?.CanonicalName ?? value.Work?.Candidate.AcceptedName ?? I18nService.Instance.Translate("默认 NPC");
                 var voiceDisplay = FormatRoutedVoice(routing);
                 var voiceShortName = routing?.Voice.Name ?? _activeVoiceName;
                 Update(s => s with
@@ -345,7 +345,7 @@ public sealed partial class QuestVoiceService
                     RoutingStage = QuestVoiceStageState.Completed,
                     StageSummary = string.Format(I18nService.Instance.Translate("当前阶段：声线路由完成（{0}）"), voiceDisplay)
                 });
-                RecordEvent($"声线路由命中：{voiceShortName}");
+                RecordEvent(string.Format(I18nService.Instance.Translate("声线路由命中：{0}"), voiceShortName));
                 break;
 
             case ContinuousVoiceEventKind.Duplicate:
@@ -354,8 +354,8 @@ public sealed partial class QuestVoiceService
                     RoutingStage = QuestVoiceStageState.Completed,
                     TtsStage = QuestVoiceStageState.Completed,
                     PlaybackStage = QuestVoiceStageState.Completed,
-                    Tts = "同句已播，跳过重复合成",
-                    StageSummary = "当前阶段：当前对白已播放，等待下一句对白"
+                    Tts = I18nService.Instance.Translate("同句已播，跳过重复合成"),
+                    StageSummary = I18nService.Instance.Translate("当前阶段：当前对白已播放，等待下一句对白")
                 });
                 break;
 
@@ -364,21 +364,21 @@ public sealed partial class QuestVoiceService
                 {
                     RoutingStage = QuestVoiceStageState.Completed,
                     TtsStage = QuestVoiceStageState.InProgress,
-                    Tts = streamingMode ? "流式合成中" : "合成中",
-                    Playback = playingAudio ? s.Playback : "等待播放音频",
+                    Tts = streamingMode ? I18nService.Instance.Translate("流式合成中") : I18nService.Instance.Translate("合成中"),
+                    Playback = playingAudio ? s.Playback : I18nService.Instance.Translate("等待播放音频"),
                     StageSummary = streamingMode
-                        ? "当前阶段：正在等待流式音频首段返回"
+                        ? I18nService.Instance.Translate("当前阶段：正在等待流式音频首段返回")
                         : string.Format(I18nService.Instance.Translate("当前阶段：正在请求 {0} 合成语音"), _activeProviderName)
                 });
-                RecordEvent($"开始 {_activeProviderName} 合成");
+                RecordEvent(string.Format(I18nService.Instance.Translate("开始 {0} 合成"), _activeProviderName));
                 break;
 
             case ContinuousVoiceEventKind.SynthesisDraining:
                 Update(s => s with
                 {
                     TtsStage = QuestVoiceStageState.InProgress,
-                    Tts = "候选已取消，正在排空旧响应",
-                    StageSummary = "当前阶段：正在排空上一条后端合成响应"
+                    Tts = I18nService.Instance.Translate("候选已取消，正在排空旧响应"),
+                    StageSummary = I18nService.Instance.Translate("当前阶段：正在排空上一条后端合成响应")
                 });
                 break;
 
@@ -388,22 +388,22 @@ public sealed partial class QuestVoiceService
                 {
                     // 流式首段就绪时后续音频仍在接收，因此保持 TTS 合成进行中，允许与播放重叠。
                     TtsStage = isStreamingReady ? QuestVoiceStageState.InProgress : QuestVoiceStageState.Completed,
-                    Tts = value.Detail ?? "完整音频已就绪",
+                    Tts = value.Detail ?? I18nService.Instance.Translate("完整音频已就绪"),
                     StageSummary = isStreamingReady
-                        ? "当前阶段：流式音频首段已就绪，准备播放并继续接收后续音频"
-                        : "当前阶段：语音合成完成，等待开始播放"
+                        ? I18nService.Instance.Translate("当前阶段：流式音频首段已就绪，准备播放并继续接收后续音频")
+                        : I18nService.Instance.Translate("当前阶段：语音合成完成，等待开始播放")
                 });
-                if (isStreamingReady) RecordEvent("等待流式音频片段");
+                if (isStreamingReady) RecordEvent(I18nService.Instance.Translate("等待流式音频片段"));
                 break;
 
             case ContinuousVoiceEventKind.SynthesisCompleted:
                 Update(s => s with
                 {
                     TtsStage = QuestVoiceStageState.Completed,
-                    Tts = value.Detail ?? "合成完成",
+                    Tts = value.Detail ?? I18nService.Instance.Translate("合成完成"),
                     StageSummary = s.PlaybackStage == QuestVoiceStageState.InProgress
-                        ? "当前阶段：语音合成已完成，正在播放音频"
-                        : "当前阶段：语音合成已完成，等待播放音频"
+                        ? I18nService.Instance.Translate("当前阶段：语音合成已完成，正在播放音频")
+                        : I18nService.Instance.Translate("当前阶段：语音合成已完成，等待播放音频")
                 });
                 break;
 
@@ -416,12 +416,12 @@ public sealed partial class QuestVoiceService
                 Update(s => s with
                 {
                     PlaybackStage = QuestVoiceStageState.InProgress,
-                    Playback = "正在播放",
+                    Playback = I18nService.Instance.Translate("正在播放"),
                     StageSummary = s.TtsStage == QuestVoiceStageState.InProgress
-                        ? "当前阶段：流式合成与音频播放同时进行中"
-                        : "当前阶段：正在播放音频"
+                        ? I18nService.Instance.Translate("当前阶段：流式合成与音频播放同时进行中")
+                        : I18nService.Instance.Translate("当前阶段：正在播放音频")
                 });
-                RecordEvent("开始播放音频");
+                RecordEvent(I18nService.Instance.Translate("开始播放音频"));
                 break;
 
             case ContinuousVoiceEventKind.CandidateFailed:
@@ -429,18 +429,18 @@ public sealed partial class QuestVoiceService
                 var failedDuringRouting = value.Work?.Routing is null && routingMode;
                 Update(s => s with
                 {
-                    OverallStatus = "异常",
+                    OverallStatus = I18nService.Instance.Translate("异常"),
                     OverallStatusState = QuestVoiceStageState.Failed,
                     RoutingStage = failedDuringRouting ? QuestVoiceStageState.Failed : s.RoutingStage,
                     TtsStage = failedDuringRouting ? s.TtsStage : QuestVoiceStageState.Failed,
-                    Tts = unknown ? "后端状态未知；请停止并重启后端" : "本句合成失败，等待下一句",
+                    Tts = unknown ? I18nService.Instance.Translate("后端状态未知；请停止并重启后端") : I18nService.Instance.Translate("本句合成失败，等待下一句"),
                     BackendUnknown = s.BackendUnknown || unknown,
                     StageSummary = unknown
-                        ? "当前阶段：合成服务状态未知，请停止配音并检查后端"
-                        : "当前阶段：本句语音合成失败，等待下一句",
-                    Error = value.Detail ?? "配音失败"
+                        ? I18nService.Instance.Translate("当前阶段：合成服务状态未知，请停止配音并检查后端")
+                        : I18nService.Instance.Translate("当前阶段：本句语音合成失败，等待下一句"),
+                    Error = value.Detail ?? I18nService.Instance.Translate("配音失败")
                 });
-                Diagnose(value.Detail ?? "配音失败");
+                Diagnose(value.Detail ?? I18nService.Instance.Translate("配音失败"));
                 break;
         }
     }
@@ -452,11 +452,11 @@ public sealed partial class QuestVoiceService
         _logger.LogWarning(exception, "QuestVoice 单帧处理失败，继续等待下一帧");
         Update(s => s with
         {
-            OverallStatus = "异常",
+            OverallStatus = I18nService.Instance.Translate("异常"),
             OverallStatusState = QuestVoiceStageState.Failed,
             OcrStage = QuestVoiceStageState.Failed,
-            DialogueState = "单帧识别异常",
-            StageSummary = "当前阶段：本帧识别异常，继续等待下一帧",
+            DialogueState = I18nService.Instance.Translate("单帧识别异常"),
+            StageSummary = I18nService.Instance.Translate("当前阶段：本帧识别异常，继续等待下一帧"),
             Ocr = "本帧失败，等待下一帧",
             Error = exception.Message
         });
@@ -476,14 +476,14 @@ public sealed partial class QuestVoiceService
         }
         Update(s => ResetStages(s) with
         {
-            OverallStatus = s.IsRunning && string.IsNullOrEmpty(s.Error) && !s.BackendUnknown ? "等待对白" : s.OverallStatus,
+            OverallStatus = s.IsRunning && string.IsNullOrEmpty(s.Error) && !s.BackendUnknown ? I18nService.Instance.Translate("等待对白") : s.OverallStatus,
             OverallStatusState = s.IsRunning && string.IsNullOrEmpty(s.Error) && !s.BackendUnknown
                 ? QuestVoiceStageState.InProgress : s.OverallStatusState,
-            DialogueState = s.IsRunning ? "等待对白" : "未运行",
+            DialogueState = s.IsRunning ? I18nService.Instance.Translate("等待对白") : I18nService.Instance.Translate("未运行"),
             Ocr = "已离开对白",
-            StageSummary = "当前阶段：已离开对话界面，等待下一段对白"
+            StageSummary = I18nService.Instance.Translate("当前阶段：已离开对话界面，等待下一段对白")
         });
-        if (wasInDialogue) RecordEvent("已离开对话界面");
+        if (wasInDialogue) RecordEvent(I18nService.Instance.Translate("已离开对话界面"));
     }
 
     /// <summary>生成实际声线路由展示文本，明确区分映射命中、固定默认声线与兜底原因。</summary>

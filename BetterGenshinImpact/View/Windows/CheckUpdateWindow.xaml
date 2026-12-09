@@ -158,7 +158,7 @@
                             <ui:TextBlock Grid.Row="1"
                                           Grid.Column="0"
                                           Foreground="{ui:ThemeResource TextFillColorTertiaryBrush}"
-                                          Text="胡桃云CDN用户，可使用 Hutao Cloud CDN 高速更新"
+                                          Text="{i18n:T 胡桃云CDN用户，可使用 Hutao Cloud CDN 高速更新}"
                                           TextWrapping="Wrap" />
                         </Grid>
                     </ui:CardControl.Header>
@@ -166,7 +166,7 @@
                         <ui:Button
                             Appearance="Primary"
                             Icon="{ui:SymbolIcon ArrowBounce24}"
-                            Content="唤起胡桃"
+                            Content="{i18n:T 唤起胡桃}"
                             Command="{Binding OneKeyExecuteCommand}" />
                     </StackPanel>
                 </ui:CardControl>-->

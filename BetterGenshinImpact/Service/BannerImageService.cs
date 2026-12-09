@@ -8,6 +8,7 @@ using System.Runtime.ExceptionServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service;
 
@@ -87,7 +88,7 @@ public sealed class BannerImageService : IBannerImageService
         try
         {
             // 下载图片到临时文件，校验通过后再替换正式图片
-            var task = _downloads.Start(new DownloadRequest(uri, "网络背景图片", DownloadCategories.BannerImage)
+            var task = _downloads.Start(new DownloadRequest(uri, I18nService.Instance.Translate("网络背景图片"), DownloadCategories.BannerImage)
             {
                 DestinationPath = tempPath,
                 MaxBytes = MaxDownloadBytes,

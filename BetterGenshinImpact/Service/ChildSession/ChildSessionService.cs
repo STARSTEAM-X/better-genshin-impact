@@ -17,6 +17,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using DrawingRectangle = System.Drawing.Rectangle;
 using DrawingSize = System.Drawing.Size;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.ChildSession;
 
@@ -58,7 +59,7 @@ public sealed class ChildSessionService : IDisposable
 
     public event EventHandler? AudioReconnectCompleted;
 
-    public string StatusText { get; private set; } = "桌面分身尚未启动";
+    public string StatusText { get; private set; } = I18nService.Instance.Translate("桌面分身尚未启动");
 
     public bool IsDesktopVisible => _desktopWindow?.IsVisible == true;
 
@@ -177,7 +178,7 @@ public sealed class ChildSessionService : IDisposable
 
             try
             {
-                ConnectCore("正在启动 BetterGI 桌面分身");
+                ConnectCore(I18nService.Instance.Translate("正在启动 BetterGI 桌面分身"));
             }
             catch
             {
@@ -225,7 +226,7 @@ public sealed class ChildSessionService : IDisposable
     {
         ThrowIfDisposed();
         _desktopWindow?.Hide();
-        RefreshState("已隐藏 BetterGI 桌面分身，RDP 连接保持不变");
+        RefreshState(I18nService.Instance.Translate("已隐藏 BetterGI 桌面分身，RDP 连接保持不变"));
     }
 
     public void ShowChildSessionDesktop()
@@ -234,7 +235,7 @@ public sealed class ChildSessionService : IDisposable
         var window = EnsureDesktopWindow();
         ShowDesktopWindow(window);
         window.RdpHost.SendShowDesktopShortcut();
-        RefreshState("已向 BetterGI 桌面分身发送 Win+D");
+        RefreshState(I18nService.Instance.Translate("已向 BetterGI 桌面分身发送 Win+D"));
     }
 
     public void ShowChildSessionTaskView()
@@ -243,7 +244,7 @@ public sealed class ChildSessionService : IDisposable
         var window = EnsureDesktopWindow();
         ShowDesktopWindow(window);
         window.RdpHost.SendTaskViewShortcut();
-        RefreshState("已向 BetterGI 桌面分身发送 Win+Tab");
+        RefreshState(I18nService.Instance.Translate("已向 BetterGI 桌面分身发送 Win+Tab"));
     }
 
     public void SetSmartSizing(bool enabled)
@@ -251,21 +252,21 @@ public sealed class ChildSessionService : IDisposable
         ThrowIfDisposed();
         EnsureDesktopWindow().RdpHost.SetSmartSizing(enabled);
         _config.SmartSizingEnabled = enabled;
-        RefreshState(enabled ? "窗口显示模式已切换为自适应" : "窗口显示模式已切换为 1:1");
+        RefreshState(enabled ? I18nService.Instance.Translate("窗口显示模式已切换为自适应") : I18nService.Instance.Translate("窗口显示模式已切换为 1:1"));
     }
 
     public void SetKeepAspectRatio(bool enabled)
     {
         ThrowIfDisposed();
         _config.KeepAspectRatio = enabled;
-        RefreshState(enabled ? "桌面分身窗口将保持宽高比" : "桌面分身窗口不再保持宽高比");
+        RefreshState(enabled ? I18nService.Instance.Translate("桌面分身窗口将保持宽高比") : I18nService.Instance.Translate("桌面分身窗口不再保持宽高比"));
     }
 
     public void SetTopmost(bool enabled)
     {
         ThrowIfDisposed();
         _config.TopmostEnabled = enabled;
-        RefreshState(enabled ? "桌面分身窗口已置顶" : "桌面分身窗口已取消置顶");
+        RefreshState(enabled ? I18nService.Instance.Translate("桌面分身窗口已置顶") : I18nService.Instance.Translate("桌面分身窗口已取消置顶"));
     }
 
     public bool SetSendSystemShortcutsToRemote(bool enabled)
@@ -280,11 +281,11 @@ public sealed class ChildSessionService : IDisposable
         _config.SendSystemShortcutsToRemote = enabled;
         var window = EnsureDesktopWindow();
         window.RdpHost.SetSendSystemShortcutsToRemote(enabled);
-        var target = enabled ? "桌面分身" : "本机";
+        var target = enabled ? I18nService.Instance.Translate("桌面分身") : I18nService.Instance.Translate("本机");
         return ReconnectForRdpSettingChange(
             window,
             RdpSettingChange.SystemShortcuts,
-            $"系统组合键已改为在{target}生效");
+            string.Format(I18nService.Instance.Translate("系统组合键已改为在{0}生效"), target));
     }
 
     public bool SetAudioMuted(bool muted)
@@ -301,7 +302,7 @@ public sealed class ChildSessionService : IDisposable
         return ReconnectForRdpSettingChange(
             window,
             RdpSettingChange.Audio,
-            muted ? "桌面分身声音已关闭" : "桌面分身声音已开启");
+            muted ? I18nService.Instance.Translate("桌面分身声音已关闭") : I18nService.Instance.Translate("桌面分身声音已开启"));
     }
 
     public void SetGameMouseModeEnabled(bool enabled)
@@ -310,8 +311,8 @@ public sealed class ChildSessionService : IDisposable
         _instanceService.SetGameMouseModeEnabled(enabled);
         _config.GameMouseModeEnabled = enabled;
         RefreshState(enabled
-            ? "已切换为游戏鼠标模式"
-            : "已切换为普通鼠标模式");
+            ? I18nService.Instance.Translate("已切换为游戏鼠标模式")
+            : I18nService.Instance.Translate("已切换为普通鼠标模式"));
     }
 
     public void SetWatchModeEnabled(bool enabled)
@@ -320,8 +321,8 @@ public sealed class ChildSessionService : IDisposable
         _config.WatchModeEnabled = enabled;
         _desktopWindow?.RdpHost.SetInputBlocked(enabled);
         RefreshState(enabled
-            ? "已进入观看模式，本机鼠标和键盘不会进入桌面分身"
-            : "已退出观看模式，可以操作桌面分身");
+            ? I18nService.Instance.Translate("已进入观看模式，本机鼠标和键盘不会进入桌面分身")
+            : I18nService.Instance.Translate("已退出观看模式，可以操作桌面分身"));
     }
 
     public Task LaunchBetterGiAsync()
@@ -385,7 +386,7 @@ public sealed class ChildSessionService : IDisposable
                 && active != expected)
             {
                 throw new InvalidOperationException(
-                    $"桌面分身会话已从 {expected} 变更为 {active}，已取消注销操作。");
+                    string.Format(I18nService.Instance.Translate("桌面分身会话已从 {0} 变更为 {1}，已取消注销操作。"), expected, active));
             }
 
             // 完成目标会话校验后再取消连接和重试状态，避免旧菜单项影响刚创建的新会话。
@@ -396,7 +397,7 @@ public sealed class ChildSessionService : IDisposable
             _connectionAttemptCompletionSource?.TrySetResult(false);
 
             TryDisconnectRdpHost();
-            RefreshState("正在断开 RDP 并注销 BetterGI 桌面分身");
+            RefreshState(I18nService.Instance.Translate("正在断开 RDP 并注销 BetterGI 桌面分身"));
 
             var terminatedSessionId = await Task.Run(() =>
                 expectedSessionId is { } targetSessionId
@@ -404,8 +405,8 @@ public sealed class ChildSessionService : IDisposable
                     : ChildSessionNativeMethods.TerminateChildSession());
             _desktopWindow?.Hide();
             RefreshState(terminatedSessionId is null
-                ? "当前没有桌面分身会话，桌面分身窗口已隐藏"
-                : $"桌面分身会话 {terminatedSessionId.Value} 已注销，桌面分身窗口已隐藏");
+                ? I18nService.Instance.Translate("当前没有桌面分身会话，桌面分身窗口已隐藏")
+                : string.Format(I18nService.Instance.Translate("桌面分身会话 {0} 已注销，桌面分身窗口已隐藏"), terminatedSessionId.Value));
         }
         finally
         {
@@ -433,16 +434,16 @@ public sealed class ChildSessionService : IDisposable
 
             var connectionText = ConnectedState switch
             {
-                0 => "未连接",
-                1 => "已连接",
-                2 => "正在连接",
-                _ => $"未知连接状态 {ConnectedState}"
+                0 => I18nService.Instance.Translate("未连接"),
+                1 => I18nService.Instance.Translate("已连接"),
+                2 => I18nService.Instance.Translate("正在连接"),
+                _ => string.Format(I18nService.Instance.Translate("未知连接状态 {0}"), ConnectedState)
             };
-            var sessionText = ChildSessionId?.ToString() ?? "无";
+            var sessionText = ChildSessionId?.ToString() ?? I18nService.Instance.Translate("无");
             var mainText = _lastOperationMessage ?? connectionText;
 
             StatusText =
-                $"{mainText} | RDP：{connectionText} | 桌面分身会话：{sessionText} | 功能已启用：{enabled}";
+                string.Format(I18nService.Instance.Translate("{0} | RDP：{1} | 桌面分身会话：{2} | 功能已启用：{3}"), mainText, connectionText, sessionText, enabled);
         }
         catch (Exception exception) when (IsExpectedChildSessionException(exception))
         {
@@ -546,7 +547,7 @@ public sealed class ChildSessionService : IDisposable
         ChildSessionCredentialStore.Save(credential);
         HasSavedCredential = true;
         _desktopWindow?.RdpHost.SetCredential(credential);
-        RefreshState("已保存桌面分身登录密码，下次连接时自动登录");
+        RefreshState(I18nService.Instance.Translate("已保存桌面分身登录密码，下次连接时自动登录"));
     }
 
     /// <summary>
@@ -558,7 +559,7 @@ public sealed class ChildSessionService : IDisposable
         ChildSessionCredentialStore.Delete();
         HasSavedCredential = false;
         _desktopWindow?.RdpHost.SetCredential(null);
-        RefreshState("已清除保存的桌面分身登录密码");
+        RefreshState(I18nService.Instance.Translate("已清除保存的桌面分身登录密码"));
     }
 
     private ChildSessionCredential? TryReadSavedCredential()
@@ -636,11 +637,11 @@ public sealed class ChildSessionService : IDisposable
         {
             var childSessionId = GetRequiredChildSessionId();
             RefreshState(isAutomatic
-                ? "桌面分身已加载，正在自动以管理员权限启动 BetterGI"
-                : "正在以管理员权限启动 BetterGI");
+                ? I18nService.Instance.Translate("桌面分身已加载，正在自动以管理员权限启动 BetterGI")
+                : I18nService.Instance.Translate("正在以管理员权限启动 BetterGI"));
             await ChildSessionProcessLauncher.LaunchBetterGiAsync(childSessionId);
             RefreshState(
-                $"已在桌面分身（会话 {childSessionId}）中以管理员权限启动 BetterGI");
+                string.Format(I18nService.Instance.Translate("已在桌面分身（会话 {0}）中以管理员权限启动 BetterGI"), childSessionId));
         }
         finally
         {
@@ -706,7 +707,7 @@ public sealed class ChildSessionService : IDisposable
             _rdpSettingsReconnectRetriesRemaining = 0;
             CompleteConnectionFailure(new ChildSessionConnectionFailedEventArgs(
                 $"{e.Message}\n\n已保存的桌面分身登录密码未通过验证，已自动清除。"
-                + "请在「更多 → 保存登录密码…」中重新保存，或直接重新连接后手动输入密码。",
+                + I18nService.Instance.Translate("请在「更多 → 保存登录密码…」中重新保存，或直接重新连接后手动输入密码。"),
                 e.ErrorCode,
                 e.ExtendedErrorCode));
             return;
@@ -757,7 +758,7 @@ public sealed class ChildSessionService : IDisposable
             _pendingRdpSettingChanges = RdpSettingChange.None;
             _rdpSettingsReconnectRetriesRemaining = 0;
             _rdpSettingsReconnectRetryInProgress = false;
-            RefreshState("自动重新连接完成，RDP 设置已生效");
+            RefreshState(I18nService.Instance.Translate("自动重新连接完成，RDP 设置已生效"));
 
             if (completedSettingChanges.HasFlag(RdpSettingChange.SystemShortcuts))
             {
@@ -771,7 +772,7 @@ public sealed class ChildSessionService : IDisposable
         }
         else
         {
-            RefreshState("桌面分身登录初始化完成");
+            RefreshState(I18nService.Instance.Translate("桌面分身登录初始化完成"));
         }
 
         if (!_autoLaunchBetterGiPending)
@@ -813,7 +814,7 @@ public sealed class ChildSessionService : IDisposable
 
         _logger.LogWarning(
             "RDP 设置切换后的自动重连失败，将在 {RetryDelaySeconds} 秒后进行第 {RetryNumber} 次重试。"
-            + "错误：{ErrorMessage}，错误代码：{ErrorCode}，扩展错误代码：{ExtendedErrorCode}",
+            + I18nService.Instance.Translate("错误：{ErrorMessage}，错误代码：{ErrorCode}，扩展错误代码：{ExtendedErrorCode}"),
             retryDelay.TotalSeconds,
             retryNumber,
             firstFailure.Message,
@@ -832,7 +833,7 @@ public sealed class ChildSessionService : IDisposable
             }
 
             RefreshState(
-                $"正在重试 RDP 自动连接（{retryNumber}/{RdpSettingsReconnectRetryCount}）");
+                string.Format(I18nService.Instance.Translate("正在重试 RDP 自动连接（{0}/{1}）"), retryNumber, RdpSettingsReconnectRetryCount));
             _rdpSettingsReconnectRetryInProgress = false;
             EnsureDesktopWindow().RdpHost.ReconnectToChildSession(DefaultDesktopSize);
         }
@@ -870,7 +871,7 @@ public sealed class ChildSessionService : IDisposable
 
         _logger.LogWarning(
             "桌面分身首次初始化连接失败，将在 {RetryDelaySeconds} 秒后进行第 {RetryNumber} 次重试。"
-            + "错误：{ErrorMessage}，错误代码：{ErrorCode}，扩展错误代码：{ExtendedErrorCode}",
+            + I18nService.Instance.Translate("错误：{ErrorMessage}，错误代码：{ErrorCode}，扩展错误代码：{ExtendedErrorCode}"),
             retryDelay.TotalSeconds,
             retryNumber,
             firstFailure.Message,
@@ -895,7 +896,7 @@ public sealed class ChildSessionService : IDisposable
             }
 
             RefreshState(
-                $"正在重试桌面分身连接（{retryNumber}/{InitialConnectionRetryCount}）");
+                string.Format(I18nService.Instance.Translate("正在重试桌面分身连接（{0}/{1}）"), retryNumber, InitialConnectionRetryCount));
             _connectionRetryInProgress = false;
             // OnLogonError 触发后 ActiveX 可能仍处于连接状态，必须先断开再重连。
             // 否则这里直接退出会丢失已捕获的真实错误，最终只剩外层连接超时。
@@ -955,7 +956,7 @@ public sealed class ChildSessionService : IDisposable
     private ChildSessionConnectionFailedEventArgs CreateConnectionTimeoutFailure()
     {
         var timeoutMessage =
-            $"桌面分身连接及登录初始化未能在 {ConnectionTimeout.TotalSeconds:0} 秒内完成。";
+            string.Format(I18nService.Instance.Translate("桌面分身连接及登录初始化未能在 {0:0} 秒内完成。"), ConnectionTimeout.TotalSeconds);
         var lastDiagnostic =
             _desktopWindow?.RdpHost.LastConnectionDiagnostic
             ?? _lastConnectionFailure;
@@ -986,8 +987,8 @@ public sealed class ChildSessionService : IDisposable
             builder.AppendLine().AppendLine();
             builder.Append(
                 "诊断：当前没有可用的桌面分身会话，说明 Windows 未能建立 RDP 会话。"
-                + "该状态本身无法确定原因——系统无法创建会话与凭据未通过验证都会得到这个结果，"
-                + "请结合上面的 RDP ActiveX 错误信息一并判断。");
+                + I18nService.Instance.Translate("该状态本身无法确定原因——系统无法创建会话与凭据未通过验证都会得到这个结果，")
+                + I18nService.Instance.Translate("请结合上面的 RDP ActiveX 错误信息一并判断。"));
         }
 
         if (_environmentIssues.Count > 0)
@@ -1039,7 +1040,7 @@ public sealed class ChildSessionService : IDisposable
         RefreshState();
         if (window.RdpHost.ConnectedState == 0 && ChildSessionId is null)
         {
-            RefreshState($"{operationMessage}，将在下次 RDP 连接后应用");
+            RefreshState(string.Format(I18nService.Instance.Translate("{0}，将在下次 RDP 连接后应用"), operationMessage));
             return false;
         }
 
@@ -1061,7 +1062,7 @@ public sealed class ChildSessionService : IDisposable
             throw;
         }
 
-        RefreshState($"{operationMessage}，正在自动重新连接 RDP");
+        RefreshState(string.Format(I18nService.Instance.Translate("{0}，正在自动重新连接 RDP"), operationMessage));
         return true;
     }
 

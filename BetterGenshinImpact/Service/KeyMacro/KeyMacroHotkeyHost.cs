@@ -18,6 +18,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
 using Vanara.PInvoke;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.KeyMacro;
 
@@ -119,7 +120,7 @@ public sealed class KeyMacroHotkeyHost : IHostedService
     /// <inheritdoc />
     public Task StopAsync(CancellationToken cancellationToken)
     {
-        StopAll("程序退出");
+        StopAll(I18nService.Instance.Translate("程序退出"));
         return Task.CompletedTask;
     }
 
@@ -195,9 +196,9 @@ public sealed class KeyMacroHotkeyHost : IHostedService
         _config.KeyMacroConfig.PropertyChanged += OnConfigPropertyChanged;
         _stopRegistration = _taskStopService.Register(reason => StopAll(reason switch
         {
-            TaskStopReason.RuntimeStopped => "截图器停止",
-            TaskStopReason.ApplicationShutdown => "程序退出",
-            _ => "停止任务"
+            TaskStopReason.RuntimeStopped => I18nService.Instance.Translate("截图器停止"),
+            TaskStopReason.ApplicationShutdown => I18nService.Instance.Translate("程序退出"),
+            _ => I18nService.Instance.Translate("停止任务")
         }));
         _dispatcher.ShutdownStarted += OnShutdownStarted;
         _refreshTimer = new DispatcherTimer(DispatcherPriority.Background, _dispatcher) { Interval = RefreshDelay };
@@ -224,7 +225,7 @@ public sealed class KeyMacroHotkeyHost : IHostedService
         {
             foreach (var stale in _entries.Keys.Except(definitions).ToList())
             {
-                _entries[stale].Dispose("宏已删除");
+                _entries[stale].Dispose(I18nService.Instance.Translate("宏已删除"));
                 _entries.Remove(stale);
             }
 
@@ -238,7 +239,7 @@ public sealed class KeyMacroHotkeyHost : IHostedService
                         continue;
                     }
 
-                    existing.Dispose("设置已变化");
+                    existing.Dispose(I18nService.Instance.Translate("设置已变化"));
                 }
 
                 _entries[definition] = CreateEntry(definition, signature);
@@ -270,7 +271,7 @@ public sealed class KeyMacroHotkeyHost : IHostedService
 
         if (!IsHotkeyAvailable)
         {
-            entry.Error = "云原神网页版实例不响应快捷键";
+            entry.Error = I18nService.Instance.Translate("云原神网页版实例不响应快捷键");
             return entry;
         }
 
@@ -281,7 +282,7 @@ public sealed class KeyMacroHotkeyHost : IHostedService
         }
         catch (ArgumentException)
         {
-            entry.Error = "快捷键格式无效";
+            entry.Error = I18nService.Instance.Translate("快捷键格式无效");
             return entry;
         }
 
@@ -293,19 +294,19 @@ public sealed class KeyMacroHotkeyHost : IHostedService
         var type = definition.EffectiveHotkeyType;
         if (type == HotKeyTypeEnum.KeyboardMonitor && hotKey.Modifiers != ModifierKeys.None)
         {
-            entry.Error = "键鼠监听不支持组合键";
+            entry.Error = I18nService.Instance.Translate("键鼠监听不支持组合键");
             return entry;
         }
 
         if (type == HotKeyTypeEnum.GlobalRegister && hotKey.MouseButton != MouseButton.Left)
         {
-            entry.Error = "全局热键不支持鼠标侧键";
+            entry.Error = I18nService.Instance.Translate("全局热键不支持鼠标侧键");
             return entry;
         }
 
         if (HotKeySettingModel.ConflictsWithHotKeyConfig(hotKey, type, _config.HotKeyConfig))
         {
-            entry.Error = "与软件已有的快捷键冲突，请在快捷键页查看";
+            entry.Error = I18nService.Instance.Translate("与软件已有的快捷键冲突，请在快捷键页查看");
             return entry;
         }
 
@@ -325,7 +326,7 @@ public sealed class KeyMacroHotkeyHost : IHostedService
         model.RegisterHotKey();
         if (model.HotKey.IsEmpty)
         {
-            entry.Error = model.RegistrationError ?? "快捷键注册失败";
+            entry.Error = model.RegistrationError ?? I18nService.Instance.Translate("快捷键注册失败");
             model.UnRegisterHotKey();
             _logger.LogWarning("按键宏「{Name}」的快捷键 {Hotkey} 注册失败：{Error}", definition.Name, definition.Hotkey, entry.Error);
             return entry;
@@ -435,7 +436,7 @@ public sealed class KeyMacroHotkeyHost : IHostedService
         {
             foreach (var entry in _entries.Values)
             {
-                entry.Dispose("程序退出");
+                entry.Dispose(I18nService.Instance.Translate("程序退出"));
             }
 
             _entries.Clear();

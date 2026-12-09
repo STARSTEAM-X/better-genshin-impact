@@ -172,7 +172,7 @@
                           IsDropDownOpen="{Binding IsUidDropDownOpen, Mode=TwoWay}"
                           Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                           HorizontalContentAlignment="Stretch"
-                          ToolTip="选择账户；列出账户页中填写了 UID 的账户">
+                          ToolTip="{i18n:T 选择账户；列出账户页中填写了 UID 的账户}">
                     <ComboBox.ItemContainerStyle>
                         <Style TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
                             <Setter Property="HorizontalContentAlignment" Value="Stretch" />

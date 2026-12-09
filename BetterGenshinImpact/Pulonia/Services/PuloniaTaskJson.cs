@@ -6,6 +6,7 @@ using BetterGenshinImpact.Pulonia.Models;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Newtonsoft.Json.Serialization;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Pulonia.Services;
 
@@ -105,7 +106,7 @@ public static class PuloniaTaskJson
         if (state.SchemaVersion != PuloniaTaskState.CurrentSchemaVersion)
             throw new PuloniaTaskValidationException("state.json",
                 $"不支持运行状态格式版本 {state.SchemaVersion}，开发期不转换旧格式。请删除本实例目录 "
-                + "User/Pulonia/instances/<实例目录名>/ 下的 state.json 与 state.json.bak 后重新启动（主实例为 instances/primary）。");
+                + I18nService.Instance.Translate("User/Pulonia/instances/<实例目录名>/ 下的 state.json 与 state.json.bak 后重新启动（主实例为 instances/primary）。"));
         if (state.Sequence < 0 || state.PendingRequests is null || state.PendingArchives is null
             || state.TriggerStates is null)
             throw new PuloniaTaskValidationException("state.json", "运行状态内容不完整或序列无效。");

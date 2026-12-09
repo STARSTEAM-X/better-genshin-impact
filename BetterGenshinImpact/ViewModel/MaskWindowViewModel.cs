@@ -35,6 +35,7 @@ using Vanara.PInvoke;
 using MaskMapPoint = BetterGenshinImpact.Model.MaskMap.MaskMapPoint;
 using MaskMapPointLabel = BetterGenshinImpact.Model.MaskMap.MaskMapPointLabel;
 using Rect = System.Windows.Rect;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel
 {
@@ -208,8 +209,8 @@ namespace BetterGenshinImpact.ViewModel
 
         public IReadOnlyList<MapPointApiProviderOption> MapPointApiProviderOptions { get; } =
         [
-            new(MapPointApiProvider.MihoyoMap, "米游社大地图"),
-            new(MapPointApiProvider.KongyingTavern, "空荧酒馆"),
+            new(MapPointApiProvider.MihoyoMap, I18nService.Instance.Translate("米游社大地图")),
+            new(MapPointApiProvider.KongyingTavern, I18nService.Instance.Translate("空荧酒馆")),
             new(MapPointApiProvider.HoYoLab, "HoYoLab")
         ];
 
@@ -1325,7 +1326,7 @@ namespace BetterGenshinImpact.ViewModel
                 return labelName;
             }
 
-            return $"点位 {point.Id}";
+            return string.Format(I18nService.Instance.Translate("点位 {0}"), point.Id);
         }
 
         [RelayCommand]

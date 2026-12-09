@@ -91,7 +91,7 @@
                 </StackPanel>
                 <ComboBox Grid.Column="1" Width="180" VerticalAlignment="Center"
                           ItemsSource="{x:Static tasksVm:ResinPlanSettingsViewModel.CountryChoices}" SelectedItem="{Binding CraftCountry, Mode=TwoWay}"
-                          AutomationProperties.Name="合成台所在地区"/>
+                          AutomationProperties.Name="{i18n:T 合成台所在地区}"/>
             </Grid>
         </ui:CardExpander>
 

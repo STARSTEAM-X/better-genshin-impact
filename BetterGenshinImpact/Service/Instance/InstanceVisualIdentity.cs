@@ -4,6 +4,7 @@ using System.Text;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.Instance;
 
@@ -121,10 +122,10 @@ public sealed class InstanceVisualIdentity
     {
         return context.InstanceType switch
         {
-            BetterGiInstanceType.Primary => "主实例",
-            BetterGiInstanceType.ChildSession => $"桌面分身 · 会话 {context.WindowsSessionId}",
-            BetterGiInstanceType.WebView => $"云原神 · {context.InstanceName ?? "未命名"}",
-            _ => "BetterGI 实例"
+            BetterGiInstanceType.Primary => I18nService.Instance.Translate("主实例"),
+            BetterGiInstanceType.ChildSession => string.Format(I18nService.Instance.Translate("桌面分身 · 会话 {0}"), context.WindowsSessionId),
+            BetterGiInstanceType.WebView => string.Format(I18nService.Instance.Translate("云原神 · {0}"), context.InstanceName ?? I18nService.Instance.Translate("未命名")),
+            _ => I18nService.Instance.Translate("BetterGI 实例")
         };
     }
 
@@ -134,7 +135,7 @@ public sealed class InstanceVisualIdentity
     private static string GetWindowIdentity(InstanceContext context, string displayName)
     {
         return context.InstanceType == BetterGiInstanceType.WebView && !string.IsNullOrWhiteSpace(context.InstanceName)
-            ? $"{context.InstanceName} · 云原神"
+            ? string.Format(I18nService.Instance.Translate("{0} · 云原神"), context.InstanceName)
             : displayName;
     }
 

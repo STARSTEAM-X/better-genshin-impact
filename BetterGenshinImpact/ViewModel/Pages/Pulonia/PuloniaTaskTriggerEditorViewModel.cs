@@ -9,6 +9,7 @@ using BetterGenshinImpact.Pulonia.Models;
 using BetterGenshinImpact.Pulonia.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Pages.Pulonia;
 
@@ -54,8 +55,8 @@ public partial class PuloniaTaskTriggerEditorViewModel : ObservableObject
     public string LocalizedHotkeyTypeName => HotkeyType.ToLocalizedName();
     /// <summary>当前热键类型支持的输入及生效条件。</summary>
     public string HotkeyHelp => HotkeyType == HotKeyTypeEnum.GlobalRegister
-        ? "全局热键：支持组合键或功能键，BGI 运行时生效。普通键请搭配 Ctrl / Alt / Win；F12 为系统保留。"
-        : "键鼠监听：支持键盘单键或鼠标侧键，不支持组合键。与现有快捷键一致，启动功能、开启键鼠监听且游戏在前台时生效。";
+        ? I18nService.Instance.Translate("全局热键：支持组合键或功能键，BGI 运行时生效。普通键请搭配 Ctrl / Alt / Win；F12 为系统保留。")
+        : I18nService.Instance.Translate("键鼠监听：支持键盘单键或鼠标侧键，不支持组合键。与现有快捷键一致，启动功能、开启键鼠监听且游戏在前台时生效。");
     /// <summary>原神服务器使用的固定时区选项。</summary>
     public IReadOnlyDictionary<PuloniaTaskServerTimeZone, string> ServerTimeZones { get; }
         = new Dictionary<PuloniaTaskServerTimeZone, string>
@@ -90,9 +91,9 @@ public partial class PuloniaTaskTriggerEditorViewModel : ObservableObject
 
     /// <summary>执行实例的说明文字。</summary>
     public string InstanceHint => IsHotkey
-        ? "计划热键只在主实例生效。"
-        : (IsInstanceMultiSelect ? "" : "计划指定了运行账户，同一账户不能同时在多个实例运行，只能选一个执行实例。")
-          + "到点时由执行实例自己检查并运行，实例需要开着；没开时，启动后按补触发规则处理。";
+        ? I18nService.Instance.Translate("计划热键只在主实例生效。")
+        : (IsInstanceMultiSelect ? "" : I18nService.Instance.Translate("计划指定了运行账户，同一账户不能同时在多个实例运行，只能选一个执行实例。"))
+          + I18nService.Instance.Translate("到点时由执行实例自己检查并运行，实例需要开着；没开时，启动后按补触发规则处理。");
 
     /// <summary>从计划和触发器建立独立草稿。</summary>
     /// <param name="trigger">要编辑的触发器</param>
@@ -236,7 +237,7 @@ public partial class PuloniaTaskTriggerEditorViewModel : ObservableObject
         result.Enabled = Enabled; result.ServerTimeZone = ServerTimeZone;
         result.Hotkey = Hotkey.ToString(); result.HotkeyType = HotkeyType;
         result.TargetTaskId = string.IsNullOrEmpty(TargetTaskId) ? null : TargetTaskId;
-        result.WindowMinutes = Number(WindowMinutes, "允许延迟启动（分钟）", 1, 10080);
+        result.WindowMinutes = Number(WindowMinutes, I18nService.Instance.Translate("允许延迟启动（分钟）"), 1, 10080);
         result.CatchUp = CatchUp; result.BusyPolicy = BusyPolicy;
         if (IsSchedule)
         {
@@ -268,7 +269,7 @@ public partial class PuloniaTaskTriggerEditorViewModel : ObservableObject
             var trigger = BuildTrigger();
             if (IsHotkey)
             {
-                PreviewText = "保存后在左侧卡片启用。" + HotkeyHelp + " 快捷键冲突会在下方显示。";
+                PreviewText = I18nService.Instance.Translate("保存后在左侧卡片启用。") + HotkeyHelp + " " + I18nService.Instance.Translate("快捷键冲突会在下方显示。");
                 IsValid = true;
                 return;
             }
@@ -285,17 +286,17 @@ public partial class PuloniaTaskTriggerEditorViewModel : ObservableObject
                 // 本机时区与服务器时区不同时附注本机时间，避免用户按本机时钟误判
                 var localOffset = TimeZoneInfo.Local.GetUtcOffset(next.Value);
                 if (localOffset != utcOffset)
-                    line += "（本机 " + next.Value.ToOffset(localOffset).ToString("MM-dd HH:mm", culture) + "）";
+                    line += I18nService.Instance.Translate("（本机") + " " + next.Value.ToOffset(localOffset).ToString("MM-dd HH:mm", culture) + "）";
                 lines.Add(line);
                 after = next.Value;
             }
             var instances = string.Join("、", InstanceOptions.Where(option => option.IsSelected).Select(option => option.InstanceName));
             PreviewText = PuloniaCronDescriber.Describe(trigger.Cron)
-                          + "（服务器时间 UTC" + ((int)trigger.ServerTimeZone).ToString("+0;-0", CultureInfo.InvariantCulture) + "）\n"
-                          + (lines.Count > 0 ? "接下来执行：\n" + string.Join("\n", lines) : "未来八年没有可执行时间。")
-                          + "\n执行实例：" + instances;
+                          + I18nService.Instance.Translate("（服务器时间 UTC") + ((int)trigger.ServerTimeZone).ToString("+0;-0", CultureInfo.InvariantCulture) + "）\n"
+                          + (lines.Count > 0 ? I18nService.Instance.Translate("接下来执行：\n") + string.Join("\n", lines) : I18nService.Instance.Translate("未来八年没有可执行时间。"))
+                          + I18nService.Instance.Translate("\n执行实例：") + instances;
             IsValid = true;
         }
-        catch (Exception ex) { PreviewText = "配置无效：" + ex.Message; IsValid = false; }
+        catch (Exception ex) { PreviewText = I18nService.Instance.Translate("配置无效：") + ex.Message; IsValid = false; }
     }
 }

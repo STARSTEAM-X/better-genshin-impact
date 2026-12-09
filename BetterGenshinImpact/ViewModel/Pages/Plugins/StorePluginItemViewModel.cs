@@ -10,6 +10,7 @@ using BetterGenshinImpact.Service.Interface;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using static BetterGenshinImpact.ViewModel.Pages.Plugins.PluginText;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Pages.Plugins;
 
@@ -170,15 +171,15 @@ public sealed partial class StorePluginItemViewModel : ObservableObject
     /// <summary>
     /// 来源标记：内置源为“官方”，自定义源为“第三方”。
     /// </summary>
-    public string TrustText => Source.IsBuiltin ? T("官方") : T("第三方");
+    public string TrustText => Source.IsBuiltin ? T(I18nService.Instance.Translate("官方")) : T(I18nService.Instance.Translate("第三方"));
 
     /// <summary>
     /// 封面右上角的角标：已安装、可更新；没有时为空。
     /// </summary>
     public string CornerText => State switch
     {
-        StorePluginState.Update => T("可更新"),
-        StorePluginState.Installed => T("已安装"),
+        StorePluginState.Update => T(I18nService.Instance.Translate("可更新")),
+        StorePluginState.Installed => T(I18nService.Instance.Translate("已安装")),
         _ => string.Empty,
     };
 
@@ -191,8 +192,8 @@ public sealed partial class StorePluginItemViewModel : ObservableObject
     /// 主按钮的文字：“安装”或“更新到 x.y.z”。
     /// </summary>
     public string ActionText => State == StorePluginState.Update
-        ? F("更新到 {0}", InstallableVersion?.Version)
-        : T("安装");
+        ? F(I18nService.Instance.Translate("更新到 {0}"), InstallableVersion?.Version)
+        : T(I18nService.Instance.Translate("安装"));
 
     /// <summary>
     /// 是否显示主按钮：可安装或可更新、未在进行中，且是主实例。
@@ -259,7 +260,7 @@ public sealed partial class StorePluginItemViewModel : ObservableObject
 
         IsBusy = true;
         Progress = 0;
-        ProgressText = T("准备下载");
+        ProgressText = T(I18nService.Instance.Translate("准备下载"));
         _cts = new CancellationTokenSource();
         try
         {
@@ -290,10 +291,10 @@ public sealed partial class StorePluginItemViewModel : ObservableObject
         Progress = progress.Percentage ?? 0;
         ProgressText = progress.State switch
         {
-            DownloadState.Queued => T("排队中"),
-            DownloadState.Verifying => T("正在校验"),
-            DownloadState.Completed => T("正在安装"),
-            _ => progress.Percentage is { } percentage ? $"{percentage:F0}%" : T("下载中"),
+            DownloadState.Queued => T(I18nService.Instance.Translate("排队中")),
+            DownloadState.Verifying => T(I18nService.Instance.Translate("正在校验")),
+            DownloadState.Completed => T(I18nService.Instance.Translate("正在安装")),
+            _ => progress.Percentage is { } percentage ? $"{percentage:F0}%" : T(I18nService.Instance.Translate("下载中")),
         };
     }
 

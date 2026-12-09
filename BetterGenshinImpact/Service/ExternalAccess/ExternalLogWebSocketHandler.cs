@@ -6,6 +6,7 @@ using System.Net.WebSockets;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.ExternalAccess;
 
@@ -28,14 +29,14 @@ public sealed class ExternalLogWebSocketHandler(ExternalLogHub logHub)
         if (!context.WebSockets.IsWebSocketRequest)
         {
             context.Response.StatusCode = StatusCodes.Status400BadRequest;
-            await context.Response.WriteAsync("该端点仅接受 WebSocket 连接。", context.RequestAborted);
+            await context.Response.WriteAsync(I18nService.Instance.Translate("该端点仅接受 WebSocket 连接。"), context.RequestAborted);
             return;
         }
 
         if (!TryParseMinimumLevel(context.Request.Query["minimumLevel"], out var minimumLevel))
         {
             context.Response.StatusCode = StatusCodes.Status400BadRequest;
-            await context.Response.WriteAsync("minimumLevel 不是有效的 Serilog 日志级别。", context.RequestAborted);
+            await context.Response.WriteAsync(I18nService.Instance.Translate("minimumLevel 不是有效的 Serilog 日志级别。"), context.RequestAborted);
             return;
         }
 

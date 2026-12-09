@@ -226,7 +226,7 @@
                                     <StackPanel>
                                         <TextBlock Text="{i18n:T 执行设备}" FontSize="12" Margin="0,0,0,6" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
                                         <ComboBox ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice}" DisplayMemberPath="Name" HorizontalAlignment="Stretch"
-                                                  IsEnabled="{Binding IsInstalled}" ToolTip="{Binding SelectedDevice.Name}" AutomationProperties.Name="执行设备" />
+                                                  IsEnabled="{Binding IsInstalled}" ToolTip="{Binding SelectedDevice.Name}" AutomationProperties.Name="{i18n:T 执行设备}" />
                                         <TextBlock Text="{Binding DeviceMessage}" FontSize="11" TextWrapping="Wrap" Margin="0,5,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" MaxHeight="34" ToolTip="{Binding DeviceMessage}" />
                                         <ui:ToggleSwitch Margin="0,12,0,0" Content="{i18n:T 启用模型缓存}" IsChecked="{Binding Settings.EnableModelCache, Mode=TwoWay}" IsEnabled="{Binding IsInstalled}"
                                                          ToolTip="{i18n:T 缩短后续模型加载时间，缓存位置由程序管理。}" Visibility="{Binding SupportsCache, Converter={StaticResource BooleanToVisibilityConverter}}" />
@@ -266,7 +266,7 @@
                             </StackPanel>
                             <ComboBox Grid.Column="1" ItemsSource="{Binding CpuThreadChoices}" DisplayMemberPath="Name" SelectedValuePath="Count"
                                       SelectedValue="{Binding CpuThreads, Mode=TwoWay}" IsEnabled="{Binding CanInteract}" VerticalAlignment="Center"
-                                      AutomationProperties.Name="通用 CPU 推理线程数" />
+                                      AutomationProperties.Name="{i18n:T 通用 CPU 推理线程数}" />
                         </Grid>
                     </StackPanel>
                 </Border>

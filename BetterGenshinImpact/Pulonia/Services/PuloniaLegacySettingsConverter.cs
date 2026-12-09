@@ -5,6 +5,7 @@ using BetterGenshinImpact.Core.Config;
 using BetterGenshinImpact.Core.Script.Group;
 using Newtonsoft.Json.Linq;
 using JsonSerializer = System.Text.Json.JsonSerializer;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Pulonia.Services;
 
@@ -30,7 +31,7 @@ public static class PuloniaLegacySettingsConverter
         if (!pathing.Enabled)
         {
             effective = CreateFromGlobal(global);
-            notes.Add("原配置未启用地图追踪行走配置，已改为按地图追踪条件配置选队，战斗、回复、小道具与吃药已按导入时的全局配置固定。");
+            notes.Add(I18nService.Instance.Translate("原配置未启用地图追踪行走配置，已改为按地图追踪条件配置选队，战斗、回复、小道具与吃药已按导入时的全局配置固定。"));
         }
         else
         {
@@ -41,7 +42,7 @@ public static class PuloniaLegacySettingsConverter
                 var withGlobalFight = JsonSerializer.Deserialize<PathingPartyConfig>(JsonSerializer.Serialize(pathing))!;
                 withGlobalFight.AutoFightConfig = global.AutoFightConfig;
                 effective = withGlobalFight;
-                notes.Add("原配置未启用组战斗配置，战斗设置已按导入时的全局自动战斗配置固定。");
+                notes.Add(I18nService.Instance.Translate("原配置未启用组战斗配置，战斗设置已按导入时的全局自动战斗配置固定。"));
             }
         }
 

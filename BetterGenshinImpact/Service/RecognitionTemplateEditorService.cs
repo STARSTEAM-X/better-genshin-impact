@@ -11,6 +11,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service;
 
@@ -50,7 +51,7 @@ public sealed class RecognitionTemplateEditorService
         return OpenCoreAsync(
             () => Task.Run<EditorSource?>(() => new EditorSource(CaptureRecognitionCanvas(), "")),
             "无法截取当前游戏画面并打开模板制作工具。",
-            "请先在启动页启动截图器，并确认游戏窗口未最小化。");
+            I18nService.Instance.Translate("请先在启动页启动截图器，并确认游戏窗口未最小化。"));
     }
 
     public Task OpenFromImageAsync()
@@ -58,7 +59,7 @@ public sealed class RecognitionTemplateEditorService
         return OpenCoreAsync(
             SelectLocalImageAsync,
             "无法读取所选图片并打开模板制作工具。",
-            "请选择有效的 PNG、JPEG、BMP 或 WebP 图片。");
+            I18nService.Instance.Translate("请选择有效的 PNG、JPEG、BMP 或 WebP 图片。"));
     }
 
     private async Task OpenCoreAsync(
@@ -168,8 +169,8 @@ public sealed class RecognitionTemplateEditorService
         {
             var dialog = new OpenFileDialog
             {
-                Title = "选择模板制作参考图片",
-                Filter = "图片文件|*.png;*.jpg;*.jpeg;*.bmp;*.webp|PNG 图片|*.png|所有文件|*.*",
+                Title = I18nService.Instance.Translate("选择模板制作参考图片"),
+                Filter = I18nService.Instance.Translate("图片文件|*.png;*.jpg;*.jpeg;*.bmp;*.webp|PNG 图片|*.png|所有文件|*.*"),
                 CheckFileExists = true
             };
             return dialog.ShowDialog(Application.Current.MainWindow) == true

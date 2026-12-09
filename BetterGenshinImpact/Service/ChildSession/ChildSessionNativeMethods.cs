@@ -6,6 +6,7 @@ using System.Runtime.InteropServices;
 using System.Security;
 using System.Text;
 using Microsoft.Win32;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.ChildSession;
 
@@ -181,7 +182,7 @@ internal static class ChildSessionNativeMethods
 
             throw new Win32Exception(
                 error,
-                $"无法取得 RDP Child Session ID（Win32 错误 {error}）");
+                string.Format(I18nService.Instance.Translate("无法取得 RDP Child Session ID（Win32 错误 {0}）"), error));
         }
 
         if (childSessionId == NoChildSessionId)
@@ -192,7 +193,7 @@ internal static class ChildSessionNativeMethods
         if (expectedSessionId is { } expected && childSessionId != expected)
         {
             throw new InvalidOperationException(
-                $"桌面分身会话已从 {expected} 变更为 {childSessionId}，已取消注销操作。");
+                string.Format(I18nService.Instance.Translate("桌面分身会话已从 {0} 变更为 {1}，已取消注销操作。"), expected, childSessionId));
         }
 
         if (!WTSLogoffSession(CurrentServerHandle, childSessionId, wait))

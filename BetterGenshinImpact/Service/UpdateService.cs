@@ -109,7 +109,7 @@ public class UpdateService : IUpdateService
         {
             Owner = Application.Current.MainWindow,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            Title = $"发现新版本 {newVersion}",
+            Title = string.Format(I18nService.Instance.Translate("发现新版本 {0}"), newVersion),
             UserInteraction = async (sender, button) =>
             {
                 CheckUpdateWindow win = (CheckUpdateWindow)sender;
@@ -226,7 +226,7 @@ public class UpdateService : IUpdateService
                 else if (result.Code < 0)
                 {
                     Toast.Error(
-                        $"Mirror酱源更新检查失败，意料之外的严重错误，请及时联系 Mirror 酱的技术支持处理\n，错误代码：{result.Code}，错误信息：{result.Msg}");
+                        string.Format(I18nService.Instance.Translate("Mirror酱源更新检查失败，意料之外的严重错误，请及时联系 Mirror 酱的技术支持处理\n，错误代码：{0}，错误信息：{1}"), result.Code, result.Msg));
                     return string.Empty;
                 }
                 else
@@ -238,7 +238,7 @@ public class UpdateService : IUpdateService
         catch (Exception e)
         {
             _logger.LogDebug(e, "Mirror源更新检查失败");
-            Toast.Warning($"Mirror源更新检查失败,{e.Message}");
+            Toast.Warning(string.Format(I18nService.Instance.Translate("Mirror源更新检查失败,{0}"), e.Message));
 
         }
 
@@ -269,7 +269,7 @@ public class UpdateService : IUpdateService
         }
         else
         {
-            Toast.Warning($"Mirror酱源更新检查失败，错误信息：{response.Msg}");
+            Toast.Warning(string.Format(I18nService.Instance.Translate("Mirror酱源更新检查失败，错误信息：{0}"), response.Msg));
         }
     }
 

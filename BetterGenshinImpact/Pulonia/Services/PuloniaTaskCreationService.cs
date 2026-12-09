@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using BetterGenshinImpact.Core.Script.Repositories;
 using BetterGenshinImpact.Pulonia.Models;
 using Newtonsoft.Json.Linq;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Pulonia.Services;
 
@@ -242,7 +243,7 @@ public sealed class PuloniaTaskCreationService
         var parameters = TaskParameters(request);
         if (parameters.Count > 0)
             throw new FormatException("目录引用不能保存任务参数：" + string.Join("、", parameters.Properties()
-                .Select(property => PuloniaTaskFieldNames.GetDisplayName(property.Name))) + "。请改用展开方式添加。");
+                .Select(property => PuloniaTaskFieldNames.GetDisplayName(property.Name))) + I18nService.Instance.Translate("。请改用展开方式添加。"));
         reference.Settings = SharedSettings(request);
     }
 

@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using BetterGenshinImpact.Infrastructure.WebView;
 using BetterGenshinImpact.View.Windows;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.View.Controls.Webview;
 
@@ -49,7 +50,7 @@ public static class WebViewRuntimePrompt
         }
         catch (Exception e)
         {
-            ThemedMessageBox.Error($"无法打开浏览器：{e.Message}\n请手动访问 {WebViewRuntime.DownloadUrl}");
+            ThemedMessageBox.Error(string.Format(I18nService.Instance.Translate("无法打开浏览器：{0}\n请手动访问 {1}"), e.Message, WebViewRuntime.DownloadUrl));
         }
     }
 }

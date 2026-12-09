@@ -16,6 +16,7 @@ using BetterGenshinImpact.View.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Wpf.Ui;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Pages;
 
@@ -120,13 +121,13 @@ public partial class AccountRecordsPageViewModel : ViewModel
     /// <summary>当前分页名称，用于搜索框提示。</summary>
     public string CurrentTabTitle => SelectedTabIndex switch
     {
-        1 => "材料需求",
-        2 => "活动日历",
-        _ => "库存记录"
+        1 => I18nService.Instance.Translate("材料需求"),
+        2 => I18nService.Instance.Translate("活动日历"),
+        _ => I18nService.Instance.Translate("库存记录")
     };
 
     /// <summary>搜索框提示当前搜索的分页。</summary>
-    public string SearchPlaceholder => $"搜索{CurrentTabTitle}";
+    public string SearchPlaceholder => string.Format(I18nService.Instance.Translate("搜索{0}"), CurrentTabTitle);
 
     /// <summary>当前分页的搜索词，不改变其他分页的输入。</summary>
     public string SearchText
@@ -271,8 +272,8 @@ public partial class AccountRecordsPageViewModel : ViewModel
         var settings = await _accounts.LoadAccountsAsync();
         if (settings.Accounts.Any(account => account.Uid == uid)) return true;
         // 2. 按“账户 尾号 xxxx”命名，确认后新建并保存账户目录
-        var name = UniqueAccountName("账户 尾号 " + uid[^4..], settings.Accounts.Select(account => account.Name.Trim()));
-        if (await ThemedMessageBox.ShowAsync($"UID {uid} 不在账户目录中。\n\n创建账户“{name}”并导入？", "导入库存",
+        var name = UniqueAccountName(I18nService.Instance.Translate("账户 尾号") + " " + uid[^4..], settings.Accounts.Select(account => account.Name.Trim()));
+        if (await ThemedMessageBox.ShowAsync(string.Format(I18nService.Instance.Translate("UID {0} 不在账户目录中。\n\n创建账户“{1}”并导入？"), uid, name), "导入库存",
                 MessageBoxButton.YesNo, ThemedMessageBox.MessageBoxIcon.Question, MessageBoxResult.No) != MessageBoxResult.Yes)
             return false;
         settings.Accounts.Add(new PuloniaGenshinAccountProfile
@@ -320,7 +321,7 @@ public partial class AccountRecordsPageViewModel : ViewModel
         }
         var dialog = new Microsoft.Win32.SaveFileDialog
         {
-            Title = "导出当前库存", Filter = "狛荷屋库存 JSON|*.json", DefaultExt = ".json", AddExtension = true,
+            Title = I18nService.Instance.Translate("导出当前库存"), Filter = I18nService.Instance.Translate("狛荷屋库存 JSON|*.json"), DefaultExt = ".json", AddExtension = true,
             FileName = $"AccountRecords-{uid}-{DateTime.Now:yyyyMMdd-HHmmss}.json"
         };
         if (dialog.ShowDialog() != true) return;
@@ -346,7 +347,7 @@ public partial class AccountRecordsPageViewModel : ViewModel
         var uid = SelectedUid;
         if (uid == null) return;
         var name = UidOptions.FirstOrDefault(option => option.Uid == uid)?.DisplayText ?? uid;
-        if (await ThemedMessageBox.ShowAsync($"确定清空账户“{name}”的库存、异常、事件和库存快照？此操作不可撤销。", "清空库存记录",
+        if (await ThemedMessageBox.ShowAsync(string.Format(I18nService.Instance.Translate("确定清空账户“{0}”的库存、异常、事件和库存快照？此操作不可撤销。"), name), "清空库存记录",
                 MessageBoxButton.YesNo, ThemedMessageBox.MessageBoxIcon.Warning) != MessageBoxResult.Yes) return;
         try
         {

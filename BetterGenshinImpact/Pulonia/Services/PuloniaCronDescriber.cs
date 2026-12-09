@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Pulonia.Services;
 
@@ -40,7 +41,7 @@ public static class PuloniaCronDescriber
     {
         var parts = new List<string>();
         if (month != "*")
-            parts.Add("每年" + DescribeField(month, "月", "个月"));
+            parts.Add(I18nService.Instance.Translate("每年") + DescribeField(month, I18nService.Instance.Translate("月"), I18nService.Instance.Translate("个月")));
         if (day != "*")
             parts.Add((month == "*" ? "每月" : "") + DescribeField(day, "日", "天"));
         if (weekday != "*")
@@ -55,9 +56,9 @@ public static class PuloniaCronDescriber
             return string.Join("、", hours.SelectMany(h => minutes.Select(m => $"{h:D2}:{m:D2}")));
         // 小时不限：直接说分钟的节奏，例如“每分钟”“每 30 分钟”
         if (hour == "*" && minute == "*")
-            return "每分钟";
+            return I18nService.Instance.Translate("每分钟");
         if (hour == "*" && minute.StartsWith("*/", StringComparison.Ordinal) && !minute.Contains(','))
-            return $"每 {minute[2..]} 分钟";
+            return string.Format(I18nService.Instance.Translate("每 {0} 分钟"), minute[2..]);
         var hourText = hour == "*" ? "每小时" : DescribeField(hour, "点", "小时");
         var minuteText = minute == "*" ? "每分钟" : TryPlainList(minute, out _) ? "第 " + DescribeField(minute, " 分", "分钟") : DescribeField(minute, " 分", "分钟");
         return hourText + "，" + minuteText;
@@ -99,7 +100,7 @@ public static class PuloniaCronDescriber
                 return baseText;
             return step[0] == "*" ? $"每 {step[1]} {unit}"
                 : range.Length == 2 ? $"{baseText}每 {step[1]} {unit}"
-                : $"从 {baseText}起每 {step[1]} {unit}";
+                : string.Format(I18nService.Instance.Translate("从 {0}起每 {1} {2}"), baseText, step[1], unit);
         });
         return string.Join("、", parts);
     }

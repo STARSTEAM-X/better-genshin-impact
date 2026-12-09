@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using BetterGenshinImpact.Helpers;
 using BetterGenshinImpact.Service.Instance;
 using BetterGenshinImpact.Service.Interface;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.ChildSession;
 
@@ -99,7 +100,7 @@ internal static class ChildSessionProcessLauncher
         {
             throw new InvalidOperationException(
                 $"目标 Child Session 已发生变化。请求会话为 {childSessionId}，当前会话为 "
-                + (actualChildSessionId?.ToString(CultureInfo.InvariantCulture) ?? "无")
+                + (actualChildSessionId?.ToString(CultureInfo.InvariantCulture) ?? I18nService.Instance.Translate("无"))
                 + "。");
         }
 

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Newtonsoft.Json.Linq;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.SoloTaskSettings;
 
@@ -44,7 +45,7 @@ public partial class SereniteaPotSettingsViewModel : SoloTaskSettingsViewModel
 
         // 数组首项是购买日期，后续项是商品；空配置只提供界面默认值，不自动生成购买参数。
         var purchase = (Original["secret_treasure_objects"] as JArray)?.Values<string>().OfType<string>().ToArray() ?? [];
-        _originalPurchaseSchedule = purchase.FirstOrDefault() ?? "每天重复";
+        _originalPurchaseSchedule = purchase.FirstOrDefault() ?? I18nService.Instance.Translate("每天重复");
         _originalPurchaseItems = purchase.Skip(1).ToArray();
         _purchaseSchedule = _originalPurchaseSchedule;
         PurchaseScheduleChoices = WithCurrentChoice(["每天重复", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"], _originalPurchaseSchedule);

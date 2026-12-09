@@ -7,6 +7,7 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using BetterGenshinImpact.Pulonia.Models;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Pulonia.Services;
 
@@ -138,7 +139,7 @@ public sealed partial class PuloniaTaskStore
             CredentialVault.Delete(target);
         return failures.Count == 0
             ? null
-            : "以下账户的登录凭据未能写入，请重新填写后保存：" + string.Join("；", failures);
+            : I18nService.Instance.Translate("以下账户的登录凭据未能写入，请重新填写后保存：") + string.Join("；", failures);
     }
 
     /// <summary>
@@ -283,7 +284,7 @@ public sealed partial class PuloniaTaskStore
                 // 最多一个账户可以不填 UID（初始的“我的账户”）；之后新增的账户必须填写。
                 if (withoutUid is not null)
                     throw new InvalidOperationException(
-                        $"账户“{withoutUid.Name}”和“{account.Name}”都没有填写 UID；目录中最多一个账户可以不填 UID。");
+                        string.Format(I18nService.Instance.Translate("账户“{0}”和“{1}”都没有填写 UID；目录中最多一个账户可以不填 UID。"), withoutUid.Name, account.Name));
                 withoutUid = account;
             }
             else if (!Regex.IsMatch(account.Uid, "^[0-9]{9,10}\\z"))

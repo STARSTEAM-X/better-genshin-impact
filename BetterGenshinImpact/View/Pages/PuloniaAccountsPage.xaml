@@ -91,7 +91,7 @@
                           MinWidth="220"
                           Margin="16,0,0,0"
                           VerticalAlignment="Center"
-                          AutomationProperties.Name="本实例当前账户"
+                          AutomationProperties.Name="{i18n:T 本实例当前账户}"
                           DisplayMemberPath="DisplayText"
                           IsEnabled="{Binding ViewModel.CanEdit, Mode=OneWay}"
                           ItemsSource="{Binding ViewModel.CurrentAccountOptions, Mode=OneWay}"
@@ -215,7 +215,7 @@
                                     HorizontalAlignment="Left">
                             <TextBlock Margin="0,0,0,6" Text="{i18n:T 账户名称}" />
                             <TextBox Margin="0,0,0,14"
-                                     AutomationProperties.Name="账户名称"
+                                     AutomationProperties.Name="{i18n:T 账户名称}"
                                      Text="{Binding ViewModel.SelectedAccount.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
                             <TextBlock Margin="0,0,0,6" Text="UID" />
@@ -244,7 +244,7 @@
                             <ComboBox Margin="0,0,0,4"
                                       HorizontalAlignment="Left"
                                       MinWidth="260"
-                                      AutomationProperties.Name="服务器"
+                                      AutomationProperties.Name="{i18n:T 服务器}"
                                       DisplayMemberPath="Value"
                                       ItemsSource="{Binding ViewModel.ServerTimeZones, Mode=OneWay}"
                                       SelectedValue="{Binding ViewModel.SelectedAccount.ServerTimeZone, Mode=TwoWay}"
@@ -303,7 +303,7 @@
                             <ComboBox Margin="0,0,0,14"
                                       HorizontalAlignment="Left"
                                       MinWidth="260"
-                                      AutomationProperties.Name="登录方式"
+                                      AutomationProperties.Name="{i18n:T 登录方式}"
                                       DisplayMemberPath="Value"
                                       ItemsSource="{Binding ViewModel.LoginModes, Mode=OneWay}"
                                       SelectedValue="{Binding ViewModel.SelectedAccount.LoginMode, Mode=TwoWay}"
@@ -313,7 +313,7 @@
                                        Text="{i18n:T 登录列表中的账号文字（按登录列表填写脱敏手机号或邮箱）}"
                                        TextWrapping="Wrap" />
                             <TextBox Margin="0,0,0,14"
-                                     AutomationProperties.Name="登录列表文字"
+                                     AutomationProperties.Name="{i18n:T 登录列表文字}"
                                      Text="{Binding ViewModel.SelectedAccount.ListText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
                             <TextBlock Margin="0,0,0,6" Text="{i18n:T 账户图片}" />
@@ -343,10 +343,10 @@
                                        Text="{i18n:T 密码只保存在 Windows 凭据管理器。留空保留已保存的凭据；登录方式为账户图片或列表文字时，保存后删除已保存的凭据。}"
                                        TextWrapping="Wrap" />
                             <ui:TextBox Margin="0,0,0,8"
-                                        AutomationProperties.Name="登录账号"
-                                        PlaceholderText="账号"
+                                        AutomationProperties.Name="{i18n:T 登录账号}"
+                                        PlaceholderText="{i18n:T 账号}"
                                         Text="{Binding ViewModel.SelectedAccount.LoginUsername, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                            <PasswordBox Margin="0,0,0,18" AutomationProperties.Name="登录密码">
+                            <PasswordBox Margin="0,0,0,18" AutomationProperties.Name="{i18n:T 登录密码}">
                                 <b:Interaction.Behaviors>
                                     <behavior:PasswordBoxBindingBehavior Password="{Binding ViewModel.SelectedAccount.LoginPassword, Mode=TwoWay}" />
                                 </b:Interaction.Behaviors>

@@ -40,7 +40,7 @@
                                           DisplayMemberPath="Name" SelectedValuePath="Count" SelectedValue="{Binding Settings.Threads, Mode=TwoWay}"
                                           IsEnabled="{Binding DataContext.CanInteract, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                           AutomationProperties.Name="{Binding Title, StringFormat='{}{0} CPU 模式线程数'}"
-                                          ToolTip="CPU 模式的主推理线程数；Vulkan 模式下不使用。" />
+                                          ToolTip="{i18n:T CPU 模式的主推理线程数；Vulkan 模式下不使用。}" />
                             </StackPanel>
                             <StackPanel Margin="12,0,12,0">
                                 <TextBlock Text="{Binding Title, StringFormat='{}{0} Vulkan 模式线程数'}" FontSize="12" Margin="0,0,0,6" />
@@ -48,14 +48,14 @@
                                           DisplayMemberPath="Name" SelectedValuePath="Count" SelectedValue="{Binding Settings.GpuThreads, Mode=TwoWay}"
                                           IsEnabled="{Binding DataContext.CanInteract, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                           AutomationProperties.Name="{Binding Title, StringFormat='{}{0} Vulkan 模式线程数'}"
-                                          ToolTip="GPU 并行度由着色器决定，此值仅作用于 Vulkan 模式下仍由 CPU 执行的部分：回落 CPU 的算子、fp16 输出转换、加载期权重预处理。" />
+                                          ToolTip="{i18n:T GPU 并行度由着色器决定，此值仅作用于 Vulkan 模式下仍由 CPU 执行的部分：回落 CPU 的算子、fp16 输出转换、加载期权重预处理。}" />
                             </StackPanel>
                             <StackPanel Margin="12,0,0,0">
                                 <TextBlock Text="{i18n:T 并行会话数}" FontSize="12" Margin="0,0,0,6" />
                                 <ComboBox ItemsSource="{Binding DataContext.NcnnParallelChoices, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                           DisplayMemberPath="Name" SelectedValuePath="Count" SelectedValue="{Binding Settings.ParallelSessions, Mode=TwoWay}"
                                           IsEnabled="{Binding DataContext.CanInteract, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                          AutomationProperties.Name="并行会话数" />
+                                          AutomationProperties.Name="{i18n:T 并行会话数}" />
                             </StackPanel>
                         </UniformGrid>
                         <TextBlock Text="{i18n:T 并行会话数 > 1 时该用途会同时持有多个会话并并行推理，显存与线程占用同步上升；默认 1 保持顺序执行。}"
@@ -339,7 +339,7 @@
             <TextBlock Text="{i18n:T 推理设备}" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,6" />
             <ComboBox ItemsSource="{Binding NcnnDevices}" SelectedItem="{Binding SelectedNcnnDevice, Mode=TwoWay}"
                       DisplayMemberPath="DisplayName" IsEnabled="{Binding CanInteract}" MaxWidth="420" HorizontalAlignment="Left"
-                      AutomationProperties.Name="ncnn Vulkan 推理设备" />
+                      AutomationProperties.Name="{i18n:T ncnn Vulkan 推理设备}" />
             <DockPanel Margin="0,8,0,0">
                 <TextBlock DockPanel.Dock="Right" Text="{Binding NcnnHeapBudgetText}" FontWeight="SemiBold"
                            FontFamily="Consolas" VerticalAlignment="Center" Margin="16,0,0,0" />

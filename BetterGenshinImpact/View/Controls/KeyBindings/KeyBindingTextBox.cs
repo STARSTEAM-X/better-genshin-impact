@@ -8,6 +8,7 @@ using static Vanara.PInvoke.User32;
 using KeyEventArgs = System.Windows.Input.KeyEventArgs;
 using MouseButton = System.Windows.Input.MouseButton;
 using TextBox = Wpf.Ui.Controls.TextBox;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.View.Controls.KeyBindings;
 
@@ -79,7 +80,7 @@ public class KeyBindingTextBox:TextBox
 
     protected override void OnGotFocus(RoutedEventArgs e)
     {
-        Text = "等待按键...";
+        Text = I18nService.Instance.Translate("等待按键...");
         base.OnGotFocus(e);
     }
 

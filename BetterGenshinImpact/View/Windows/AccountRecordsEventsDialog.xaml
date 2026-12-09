@@ -19,7 +19,7 @@
   <DockPanel>
   <DockPanel DockPanel.Dock="Top" Margin="4,0,4,8">
    <CheckBox DockPanel.Dock="Right" Content="{i18n:T 仅看错误}" IsChecked="{Binding ErrorsOnly, Mode=TwoWay}" Margin="12,0,0,0" VerticalAlignment="Center" />
-   <ui:TextBox PlaceholderText="搜索事件关键词" Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=250}" ToolTip="搜索物品名、来源、说明、事件 ID 和追溯记录" />
+   <ui:TextBox PlaceholderText="{i18n:T 搜索事件关键词}" Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=250}" ToolTip="{i18n:T 搜索物品名、来源、说明、事件 ID 和追溯记录}" />
   </DockPanel>
   <ListBox x:Name="EventList" VirtualizingPanel.ScrollUnit="Pixel" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Background="Transparent" BorderThickness="0" ItemsSource="{Binding Events, Mode=OneWay}" SelectedItem="{Binding Selected, Mode=TwoWay}" HorizontalContentAlignment="Stretch">
    <ListBox.ContextMenu>

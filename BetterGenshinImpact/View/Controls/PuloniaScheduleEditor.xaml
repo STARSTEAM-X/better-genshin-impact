@@ -55,24 +55,24 @@
         <!-- 简单设置：像一句话一样读，“每周 一 三 五 的 04:00”。 -->
         <StackPanel Visibility="{Binding IsSimple, Mode=OneWay, Converter={StaticResource BoolVisibility}}">
             <WrapPanel>
-                <ComboBox Width="130" AutomationProperties.Name="重复方式"
+                <ComboBox Width="130" AutomationProperties.Name="{i18n:T 重复方式}"
                           ItemsSource="{Binding Repeats, Mode=OneWay}" DisplayMemberPath="Value" SelectedValuePath="Key"
                           SelectedValue="{Binding Repeat, Mode=TwoWay}" />
-                <ComboBox Width="90" AutomationProperties.Name="每月日期"
+                <ComboBox Width="90" AutomationProperties.Name="{i18n:T 每月日期}"
                           ItemsSource="{Binding MonthDays, Mode=OneWay}" DisplayMemberPath="Value" SelectedValuePath="Key"
                           SelectedValue="{Binding MonthDay, Mode=TwoWay}"
                           Visibility="{Binding IsMonthly, Mode=OneWay, Converter={StaticResource BoolVisibility}}" />
-                <ComboBox Width="120" AutomationProperties.Name="间隔小时"
+                <ComboBox Width="120" AutomationProperties.Name="{i18n:T 间隔小时}"
                           ItemsSource="{Binding IntervalHourOptions, Mode=OneWay}" DisplayMemberPath="Value" SelectedValuePath="Key"
                           SelectedValue="{Binding IntervalHours, Mode=TwoWay}"
                           Visibility="{Binding IsEveryHours, Mode=OneWay, Converter={StaticResource BoolVisibility}}" />
                 <TextBlock Style="{StaticResource InlineText}" Text="{i18n:T 从}"
                            Visibility="{Binding IsEveryHours, Mode=OneWay, Converter={StaticResource BoolVisibility}}" />
-                <ComboBox Width="76" AutomationProperties.Name="小时"
+                <ComboBox Width="76" AutomationProperties.Name="{i18n:T 小时}"
                           ItemsSource="{Binding Hours, Mode=OneWay}" DisplayMemberPath="Value" SelectedValuePath="Key"
                           SelectedValue="{Binding Hour, Mode=TwoWay}" />
                 <TextBlock Style="{StaticResource InlineText}" Text=":" FontWeight="SemiBold" />
-                <ComboBox Width="76" AutomationProperties.Name="分钟"
+                <ComboBox Width="76" AutomationProperties.Name="{i18n:T 分钟}"
                           ItemsSource="{Binding Minutes, Mode=OneWay}" DisplayMemberPath="Value" SelectedValuePath="Key"
                           SelectedValue="{Binding Minute, Mode=TwoWay}" />
                 <TextBlock Style="{StaticResource InlineText}" Text="{i18n:T 开始}"
@@ -119,8 +119,8 @@
 
         <!-- Cron 模式：输入框 + 实时含义 + 常用写法 + 写法说明 -->
         <StackPanel Visibility="{Binding IsAdvanced, Mode=OneWay, Converter={StaticResource BoolVisibility}}">
-            <ui:TextBox FontFamily="Consolas" PlaceholderText="分 时 日 月 星期，例如 0 4 * * *"
-                        AutomationProperties.Name="Cron 表达式"
+            <ui:TextBox FontFamily="Consolas" PlaceholderText="{i18n:T 分 时 日 月 星期，例如 0 4 * * *}"
+                        AutomationProperties.Name="{i18n:T Cron 表达式}"
                         Text="{Binding Expression, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
             <TextBlock Margin="0,6,0,0" Text="{Binding CronMeaning, Mode=OneWay}">
                 <TextBlock.Style>

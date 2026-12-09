@@ -53,7 +53,7 @@ public sealed partial class QuestVoiceService : IDisposable
     /// <summary>当前引擎显示名冻结于启动时。</summary>
     private string _activeProviderName = "GPT-SoVITS";
     /// <summary>冻结实际默认声音；预设引擎显示其 voice ID，不借用旧 GPT 默认名。</summary>
-    private string _activeVoiceName = "默认 NPC";
+    private string _activeVoiceName = I18nService.Instance.Translate("默认 NPC");
     /// <summary>单调时钟起点及上次已接收帧。</summary>
     private long _startedAt, _lastCapture;
     /// <summary>限频计数摘要，下次输出的单调时刻；仅编码任务写入。</summary>
@@ -148,7 +148,7 @@ public sealed partial class QuestVoiceService : IDisposable
         if (runtime is null || runtime.IsStopping || !runtime.Window.IsAlive) return false;
         if (Status.BackendUnknown)
         {
-            Update(s => s with { Session = "后端状态未知，等待确认", Error = "后端状态未知。请先手动重启 GPT-SoVITS，再点击“确认后端已重启”。" });
+            Update(s => s with { Session = I18nService.Instance.Translate("后端状态未知，等待确认"), Error = I18nService.Instance.Translate("后端状态未知。请先手动重启 GPT-SoVITS，再点击“确认后端已重启”。") });
             return false;
         }
         try
@@ -167,11 +167,11 @@ public sealed partial class QuestVoiceService : IDisposable
             Update(s => ResetStages(s) with
             {
                 IsBusy = true,
-                Session = "正在校验并启动",
-                OverallStatus = "等待对白",
+                Session = I18nService.Instance.Translate("正在校验并启动"),
+                OverallStatus = I18nService.Instance.Translate("等待对白"),
                 OverallStatusState = QuestVoiceStageState.InProgress,
-                DialogueState = "正在启动",
-                StageSummary = "当前阶段：正在校验配置并启动自动配音",
+                DialogueState = I18nService.Instance.Translate("正在启动"),
+                StageSummary = I18nService.Instance.Translate("当前阶段：正在校验配置并启动自动配音"),
                 Error = ""
             });
             _overlay.BeginSession();
@@ -190,20 +190,20 @@ public sealed partial class QuestVoiceService : IDisposable
             {
                 IsRunning = true,
                 IsBusy = false,
-                Session = "运行中",
-                OverallStatus = "等待对白",
+                Session = I18nService.Instance.Translate("运行中"),
+                OverallStatus = I18nService.Instance.Translate("等待对白"),
                 OverallStatusState = QuestVoiceStageState.InProgress,
-                DialogueState = "等待对白",
-                StageSummary = "当前阶段：等待检测到原神对话界面",
+                DialogueState = I18nService.Instance.Translate("等待对白"),
+                StageSummary = I18nService.Instance.Translate("当前阶段：等待检测到原神对话界面"),
                 Ocr = "等待稳定对白",
-                Tts = "等待首次合成",
-                Playback = "空闲",
+                Tts = I18nService.Instance.Translate("等待首次合成"),
+                Playback = I18nService.Instance.Translate("空闲"),
                 Character = "—",
                 Voice = "—",
-                Dialogue = "尚未识别到稳定对白",
-                Capture = _config.CaptureMode + " · 复用已有帧；等待原神前台画面"
+                Dialogue = I18nService.Instance.Translate("尚未识别到稳定对白"),
+                Capture = _config.CaptureMode + " " + I18nService.Instance.Translate("· 复用已有帧；等待原神前台画面")
             });
-            Diagnose("自动配音已启动");
+            Diagnose(I18nService.Instance.Translate("自动配音已启动"));
             return true;
         }
         catch (Exception exception)
@@ -221,11 +221,11 @@ public sealed partial class QuestVoiceService : IDisposable
             {
                 IsBusy = false,
                 IsRunning = false,
-                Session = cancelled ? "已停止" : "启动未完成",
-                OverallStatus = cancelled ? "已停止" : "异常",
+                Session = cancelled ? I18nService.Instance.Translate("已停止") : I18nService.Instance.Translate("启动未完成"),
+                OverallStatus = cancelled ? I18nService.Instance.Translate("已停止") : I18nService.Instance.Translate("异常"),
                 OverallStatusState = cancelled ? QuestVoiceStageState.Pending : QuestVoiceStageState.Failed,
-                DialogueState = "未运行",
-                StageSummary = cancelled ? "当前阶段：已停止" : "当前阶段：启动未完成",
+                DialogueState = I18nService.Instance.Translate("未运行"),
+                StageSummary = cancelled ? I18nService.Instance.Translate("当前阶段：已停止") : I18nService.Instance.Translate("当前阶段：启动未完成"),
                 Error = cancelled ? "" : exception.Message
             });
             return false;
@@ -258,8 +258,8 @@ public sealed partial class QuestVoiceService : IDisposable
             {
                 IsRunning = false,
                 IsBusy = true,
-                Session = "停止中；等待已发出的后端请求收尾",
-                StageSummary = "当前阶段：正在停止并排空已发出的请求"
+                Session = I18nService.Instance.Translate("停止中；等待已发出的后端请求收尾"),
+                StageSummary = I18nService.Instance.Translate("当前阶段：正在停止并排空已发出的请求")
             });
             await stopping.ConfigureAwait(false);
             if (_logger.IsEnabled(LogLevel.Debug)) _logger.LogDebug("QuestVoice final metrics {@Metrics}", _factory.Metrics.Snapshot());
@@ -275,16 +275,16 @@ public sealed partial class QuestVoiceService : IDisposable
             {
                 IsBusy = false,
                 IsRunning = false,
-                Session = "已停止",
-                OverallStatus = s.BackendUnknown || !string.IsNullOrEmpty(s.Error) ? "异常" : "已停止",
+                Session = I18nService.Instance.Translate("已停止"),
+                OverallStatus = s.BackendUnknown || !string.IsNullOrEmpty(s.Error) ? I18nService.Instance.Translate("异常") : I18nService.Instance.Translate("已停止"),
                 OverallStatusState = s.BackendUnknown || !string.IsNullOrEmpty(s.Error) ? QuestVoiceStageState.Failed : QuestVoiceStageState.Pending,
-                DialogueState = "未运行",
-                StageSummary = "当前阶段：已停止",
+                DialogueState = I18nService.Instance.Translate("未运行"),
+                StageSummary = I18nService.Instance.Translate("当前阶段：已停止"),
                 Ocr = "已停止",
-                Playback = "已停止",
-                Capture = "已停止采样"
+                Playback = I18nService.Instance.Translate("已停止"),
+                Capture = I18nService.Instance.Translate("已停止采样")
             });
-            Diagnose("自动配音已停止");
+            Diagnose(I18nService.Instance.Translate("自动配音已停止"));
             _overlay.Stopped();
         }
         catch (Exception exception)
@@ -293,10 +293,10 @@ public sealed partial class QuestVoiceService : IDisposable
             {
                 IsRunning = false,
                 IsBusy = false,
-                Session = "停止时发生错误",
-                OverallStatus = "异常",
+                Session = I18nService.Instance.Translate("停止时发生错误"),
+                OverallStatus = I18nService.Instance.Translate("异常"),
                 OverallStatusState = QuestVoiceStageState.Failed,
-                StageSummary = "当前阶段：停止时发生错误",
+                StageSummary = I18nService.Instance.Translate("当前阶段：停止时发生错误"),
                 Error = exception.Message
             });
             _overlay.StopFailed();
@@ -308,10 +308,10 @@ public sealed partial class QuestVoiceService : IDisposable
     private void UpdateIdleStatus()
     {
         if (_controller.IsRunning) return;
-        var reason = !_config.QuestVoiceConfig.Enabled ? "已关闭"
-            : _runtime.Current is not { IsStopping: false } ? "等待启动截图器"
-            : _dispatcher.IsInTask ? "独立任务运行中，已暂停"
-            : Volatile.Read(ref _settingsEditors) > 0 ? "设置窗口打开中，已暂停"
+        var reason = !_config.QuestVoiceConfig.Enabled ? I18nService.Instance.Translate("已关闭")
+            : _runtime.Current is not { IsStopping: false } ? I18nService.Instance.Translate("等待启动截图器")
+            : _dispatcher.IsInTask ? I18nService.Instance.Translate("独立任务运行中，已暂停")
+            : Volatile.Read(ref _settingsEditors) > 0 ? I18nService.Instance.Translate("设置窗口打开中，已暂停")
             : null;
         // 启动失败等情况保留已有的错误说明。
         if (reason is not null) Update(s => s.IsBusy ? s : s with { Session = reason });
@@ -349,7 +349,7 @@ public sealed partial class QuestVoiceService : IDisposable
                         var exit = DialogueExitDetector.HasConfirmedExit(copy);
                         metrics.Record(QuestVoiceMetric.ExitEvidence, Stopwatch.GetTimestamp() - exitStart);
                         // 编码结果直接移交给控制器，不再额外复制。
-                        if (_controller.TryObserve(bytes, at, exit)) Update(s => s with { Capture = $"已采样 {copy.Width}×{copy.Height} · {_sampleInterval} ms" });
+                        if (_controller.TryObserve(bytes, at, exit)) Update(s => s with { Capture = string.Format(I18nService.Instance.Translate("已采样 {0}×{1} · {2} ms"), copy.Width, copy.Height, _sampleInterval) });
                         var completedAt = Stopwatch.GetTimestamp();
                         if (completedAt >= _nextMetricsAt)
                         {
@@ -377,9 +377,9 @@ public sealed partial class QuestVoiceService : IDisposable
         Update(s => s with
         {
             BackendUnknown = false,
-            Tts = "已确认后端重启；合成待验证",
+            Tts = I18nService.Instance.Translate("已确认后端重启；合成待验证"),
             Error = "",
-            OverallStatus = "已停止",
+            OverallStatus = I18nService.Instance.Translate("已停止"),
             OverallStatusState = QuestVoiceStageState.Pending
         });
         RequestApply();

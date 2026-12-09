@@ -10,6 +10,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Windows;
 
@@ -67,7 +68,7 @@ public sealed partial class SoloTaskInstanceWindowViewModel : ObservableObject, 
     /// <summary>
     /// 窗口标题。
     /// </summary>
-    public string Title => $"管理 · {_registry.GetDisplayName(_taskId)}";
+    public string Title => string.Format(I18nService.Instance.Translate("管理 · {0}"), _registry.GetDisplayName(_taskId));
 
     /// <summary>
     /// 请求承载此 ViewModel 的窗口关闭。
@@ -144,11 +145,11 @@ public sealed partial class SoloTaskInstanceWindowViewModel : ObservableObject, 
                 // 查询失败时仍保留原始超时提示，连接事件会继续校正在线状态。
             }
 
-            await ThemedMessageBox.WarningAsync($"实例操作等待确认超时：{ex.Message}", "独立任务");
+            await ThemedMessageBox.WarningAsync(string.Format(I18nService.Instance.Translate("实例操作等待确认超时：{0}"), ex.Message), "独立任务");
         }
         catch (Exception ex)
         {
-            await ThemedMessageBox.ErrorAsync($"实例操作失败：{ex.Message}", "独立任务");
+            await ThemedMessageBox.ErrorAsync(string.Format(I18nService.Instance.Translate("实例操作失败：{0}"), ex.Message), "独立任务");
         }
         finally
         {

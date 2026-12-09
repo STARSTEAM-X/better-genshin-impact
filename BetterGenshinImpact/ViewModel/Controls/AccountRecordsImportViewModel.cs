@@ -10,6 +10,7 @@ using Microsoft.Win32;
 using Newtonsoft.Json.Linq;
 using System.Windows;
 using BetterGenshinImpact.View.Windows;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Controls;
 
@@ -71,7 +72,7 @@ public partial class AccountRecordsImportViewModel : ObservableObject
     [RelayCommand]
     private async Task ChooseFile()
     {
-        var dialog = new OpenFileDialog { Filter = "狛荷屋库存 JSON|*.json", Title = "选择狛荷屋库存文件", CheckFileExists = true };
+        var dialog = new OpenFileDialog { Filter = I18nService.Instance.Translate("狛荷屋库存 JSON|*.json"), Title = I18nService.Instance.Translate("选择狛荷屋库存文件"), CheckFileExists = true };
         if (dialog.ShowDialog() != true) return;
         IsBusy = true;
         _package = null;
@@ -94,7 +95,7 @@ public partial class AccountRecordsImportViewModel : ObservableObject
             if (_package["note"]?.Type == JTokenType.String) Summary += "\n" + (string?)_package["note"];
             HasPackage = true;
         }
-        catch (Exception ex) { Summary = "文件未载入。"; Message = AccountRecordsErrorMessages.Describe(ex); }
+        catch (Exception ex) { Summary = I18nService.Instance.Translate("文件未载入。"); Message = AccountRecordsErrorMessages.Describe(ex); }
         finally { IsBusy = false; }
     }
 
@@ -120,13 +121,13 @@ public partial class AccountRecordsImportViewModel : ObservableObject
             {
                 if (!await _ensureAccountAsync(uid))
                 {
-                    Message = "已取消导入，没有创建账户。";
+                    Message = I18nService.Instance.Translate("已取消导入，没有创建账户。");
                     return;
                 }
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
-                Message = $"未能创建账户，没有导入：{AccountRecordsErrorMessages.Describe(ex)}";
+                Message = string.Format(I18nService.Instance.Translate("未能创建账户，没有导入：{0}"), AccountRecordsErrorMessages.Describe(ex));
                 return;
             }
             // 导入按批次保存，异常不代表没有写入；关闭后必须刷新这次实际操作的目标。
@@ -137,14 +138,14 @@ public partial class AccountRecordsImportViewModel : ObservableObject
             DuplicateCount = result.DuplicateCount;
             DuplicateErrorCount = result.DuplicateErrorCount;
             HasImportErrors = RejectedCount > 0 || DuplicateErrorCount > 0;
-            CompletionSummary = $"接受 {AcceptedCount} 项，忽略重复 {DuplicateCount} 项（已有异常 {DuplicateErrorCount} 项），新增异常 {RejectedCount} 项，分类提醒 {result.Warnings.Count} 项。";
+            CompletionSummary = string.Format(I18nService.Instance.Translate("接受 {0} 项，忽略重复 {1} 项（已有异常 {2} 项），新增异常 {3} 项，分类提醒 {4} 项。"), AcceptedCount, DuplicateCount, DuplicateErrorCount, RejectedCount, result.Warnings.Count);
             if (result.Warnings.Count > 0)
-                Message = $"分类提醒 {result.Warnings.Count} 项：已保留本地分类，数量独立处理。关闭窗口后可在库存中查看橘灯详情。\n{CompletionSummary}";
+                Message = string.Format(I18nService.Instance.Translate("分类提醒 {0} 项：已保留本地分类，数量独立处理。关闭窗口后可在库存中查看橘灯详情。\n{1}"), result.Warnings.Count, CompletionSummary);
             closeAfterImport = !HasImportErrors && result.Warnings.Count == 0;
             HasPackage = false;
             _package = null;
         }
-        catch (Exception ex) { Message = $"导入未完成：{AccountRecordsErrorMessages.Describe(ex)}\n已经成功保存的批次会保留。"; }
+        catch (Exception ex) { Message = string.Format(I18nService.Instance.Translate("导入未完成：{0}\n已经成功保存的批次会保留。"), AccountRecordsErrorMessages.Describe(ex)); }
         finally { IsBusy = false; }
         if (closeAfterImport) CloseRequested?.Invoke();
     }

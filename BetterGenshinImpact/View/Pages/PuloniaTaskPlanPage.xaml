@@ -923,8 +923,8 @@
                                               SelectedValuePath="Key"
                                               ItemsSource="{Binding ViewModel.RunAccountOptions, Mode=OneWay}"
                                               SelectedValue="{Binding ViewModel.SelectedRunAccountId, Mode=TwoWay}"
-                                              ToolTip="跟随当前账户：不切换，为本实例当前账户执行。指定账户：运行前切换到该账户并核验 UID，只能选择填写了 UID 的账户。"
-                                              AutomationProperties.Name="运行账户" />
+                                              ToolTip="{i18n:T 跟随当前账户：不切换，为本实例当前账户执行。指定账户：运行前切换到该账户并核验 UID，只能选择填写了 UID 的账户。}"
+                                              AutomationProperties.Name="{i18n:T 运行账户}" />
                                     <TextBlock MaxWidth="320"
                                                Margin="8,0,0,0"
                                                VerticalAlignment="Center"
@@ -960,8 +960,8 @@
                                               SelectedValuePath="Key"
                                               ItemsSource="{Binding ViewModel.CooldownAccountOptions, Mode=OneWay}"
                                               SelectedValue="{Binding ViewModel.SelectedCooldownAccountId, Mode=TwoWay}"
-                                              ToolTip="任务树的路线 CD 标记、计划摘要和路线 CD 表单按这个账户的完成记录显示。默认按计划的运行账户：指定账户的计划为该账户，跟随当前账户的计划为本实例当前账户。临时改选只影响本页显示，不修改计划和实例设置，切换计划后恢复。"
-                                              AutomationProperties.Name="CD 按账户" />
+                                              ToolTip="{i18n:T 任务树的路线 CD 标记、计划摘要和路线 CD 表单按这个账户的完成记录显示。默认按计划的运行账户：指定账户的计划为该账户，跟随当前账户的计划为本实例当前账户。临时改选只影响本页显示，不修改计划和实例设置，切换计划后恢复。}"
+                                              AutomationProperties.Name="{i18n:T CD 按账户}" />
                                     <TextBlock Margin="8,0,0,0"
                                                VerticalAlignment="Center"
                                                FontSize="12"

@@ -65,7 +65,7 @@
                             Grid.Column="1"
                             Width="260"
                             Margin="0,0,36,0"
-                            AutomationProperties.Name="代理地址"
+                            AutomationProperties.Name="{i18n:T 代理地址}"
                             PlaceholderText="http://127.0.0.1:7890"
                             Text="{Binding ProxyAddressText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
                     <ui:TextBox.InputBindings>
@@ -118,7 +118,7 @@
                             Grid.Column="1"
                             Width="260"
                             Margin="0,0,36,0"
-                            AutomationProperties.Name="不使用代理的地址"
+                            AutomationProperties.Name="{i18n:T 不使用代理的地址}"
                             PlaceholderText="localhost;127.*;192.168.*"
                             Text="{Binding BypassListText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
                     <ui:TextBox.InputBindings>

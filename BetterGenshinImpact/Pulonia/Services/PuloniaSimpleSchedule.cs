@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Pulonia.Services;
 
@@ -82,11 +83,11 @@ public sealed class PuloniaSimpleSchedule
         var time = $"{Hour:D2}:{Minute:D2}";
         return Repeat switch
         {
-            PuloniaSimpleRepeat.Weekly when Weekdays.Count >= 7 => "每天 " + time,
-            PuloniaSimpleRepeat.Weekly => "每" + DescribeWeekdays(Weekdays) + " " + time,
-            PuloniaSimpleRepeat.Monthly => $"每月 {MonthDay} 日 {time}",
+            PuloniaSimpleRepeat.Weekly when Weekdays.Count >= 7 => I18nService.Instance.Translate("每天") + " " + time,
+            PuloniaSimpleRepeat.Weekly => I18nService.Instance.Translate("每") + DescribeWeekdays(Weekdays) + " " + time,
+            PuloniaSimpleRepeat.Monthly => string.Format(I18nService.Instance.Translate("每月 {0} 日 {1}"), MonthDay, time),
             PuloniaSimpleRepeat.EveryHours => DescribeEveryHours(),
-            _ => "每天 " + time
+            _ => I18nService.Instance.Translate("每天") + " " + time
         };
     }
 
@@ -150,7 +151,7 @@ public sealed class PuloniaSimpleSchedule
     /// <summary>星期名称，0 为周日。</summary>
     public static string WeekdayName(int value) => value switch
     {
-        1 => "周一", 2 => "周二", 3 => "周三", 4 => "周四", 5 => "周五", 6 => "周六", _ => "周日"
+        1 => I18nService.Instance.Translate("周一"), 2 => I18nService.Instance.Translate("周二"), 3 => I18nService.Instance.Translate("周三"), 4 => I18nService.Instance.Translate("周四"), 5 => I18nService.Instance.Translate("周五"), 6 => I18nService.Instance.Translate("周六"), _ => I18nService.Instance.Translate("周日")
     };
 
     /// <summary>
@@ -168,7 +169,7 @@ public sealed class PuloniaSimpleSchedule
             while (j + 1 < ordered.Count && DisplayIndex(ordered[j + 1]) == DisplayIndex(ordered[j]) + 1)
                 j++;
             if (j - i >= 2)
-                parts.Add(WeekdayName(ordered[i]) + "至" + WeekdayName(ordered[j]));
+                parts.Add(WeekdayName(ordered[i]) + I18nService.Instance.Translate("至") + WeekdayName(ordered[j]));
             else
                 for (var k = i; k <= j; k++)
                     parts.Add(WeekdayName(ordered[k]));
@@ -185,9 +186,9 @@ public sealed class PuloniaSimpleSchedule
         var start = Hour % IntervalHours;
         var count = 24 / IntervalHours;
         if (count > 6)
-            return $"每 {IntervalHours} 小时（从 {start:D2}:{Minute:D2} 起）";
+            return string.Format(I18nService.Instance.Translate("每 {0} 小时（从 {1:D2}:{2:D2} 起）"), IntervalHours, start, Minute);
         var times = Enumerable.Range(0, count).Select(index => $"{start + index * IntervalHours:D2}:{Minute:D2}");
-        return $"每 {IntervalHours} 小时（{string.Join("、", times)}）";
+        return string.Format(I18nService.Instance.Translate("每 {0} 小时（{1}）"), IntervalHours, string.Join("、", times));
     }
 
     /// <summary>星期在周一优先顺序中的位置。</summary>

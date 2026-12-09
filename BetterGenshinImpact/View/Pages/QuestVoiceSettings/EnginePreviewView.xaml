@@ -13,7 +13,7 @@
     <StackPanel>
         <ui:TextBlock Text="{i18n:T 声线名称（可选）}" FontWeight="SemiBold" Margin="0,18,0,8" />
         <ui:TextBox Text="{Binding VoiceDisplayName, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
-                    PlaceholderText="留空使用当前声音名称；添加后可在“角色”页分配" />
+                    PlaceholderText="{i18n:T 留空使用当前声音名称；添加后可在“角色”页分配}" />
         <ui:Button Content="{i18n:T 添加为声线}" Command="{Binding RegisterVoiceCommand, Mode=OneWay}" Margin="0,8,0,4" />
         <ui:CardExpander IsExpanded="{Binding IsLibraryExpanded, Mode=TwoWay}" ContentPadding="16" Margin="0,12,0,8">
             <ui:CardExpander.Header><ui:TextBlock Text="{i18n:T 本引擎的声线}" /></ui:CardExpander.Header>

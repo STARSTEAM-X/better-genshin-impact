@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.ExternalAccess;
 
@@ -36,12 +37,12 @@ public sealed class ExternalAccessState : ObservableObject
     /// <summary>
     /// 当前状态的补充说明。
     /// </summary>
-    private string _message = "外部访问服务未启用";
+    private string _message = I18nService.Instance.Translate("外部访问服务未启用");
 
     /// <summary>
     /// 当前服务监听地址。
     /// </summary>
-    private string _address = "未启动";
+    private string _address = I18nService.Instance.Translate("未启动");
 
     /// <summary>
     /// 当前生命周期状态。
@@ -63,12 +64,12 @@ public sealed class ExternalAccessState : ObservableObject
     /// </summary>
     public string StatusText => Status switch
     {
-        ExternalAccessServiceStatus.Disabled => "未启用",
-        ExternalAccessServiceStatus.Starting => "正在启动",
-        ExternalAccessServiceStatus.Running => "运行中",
-        ExternalAccessServiceStatus.Failed => "启动失败",
-        ExternalAccessServiceStatus.Stopped => "已停止",
-        _ => "未知"
+        ExternalAccessServiceStatus.Disabled => I18nService.Instance.Translate("未启用"),
+        ExternalAccessServiceStatus.Starting => I18nService.Instance.Translate("正在启动"),
+        ExternalAccessServiceStatus.Running => I18nService.Instance.Translate("运行中"),
+        ExternalAccessServiceStatus.Failed => I18nService.Instance.Translate("启动失败"),
+        ExternalAccessServiceStatus.Stopped => I18nService.Instance.Translate("已停止"),
+        _ => I18nService.Instance.Translate("未知")
     };
 
     /// <summary>

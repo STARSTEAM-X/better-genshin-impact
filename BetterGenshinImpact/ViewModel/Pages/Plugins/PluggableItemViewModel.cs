@@ -3,6 +3,7 @@ using System.Linq;
 using System.Windows;
 using BetterGenshinImpact.Core.Plugins.Pluggables;
 using CommunityToolkit.Mvvm.ComponentModel;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Pages.Plugins;
 
@@ -95,14 +96,14 @@ public sealed partial class PluggableItemViewModel : ObservableObject
             {
                 Options.Add(new PluggableImplOption(
                     implementation.Id,
-                    $"{implementation.DisplayName} · {implementation.PluginName ?? "内置"}",
+                    string.Format(I18nService.Instance.Translate("{0} · {1}"), implementation.DisplayName, implementation.PluginName ?? I18nService.Instance.Translate("内置")),
                     false));
             }
 
             // 保存的实现来自未启用的插件：保留一项占位并选中，用户主动改选之前原来的选择不会丢失
             if (state is { SavedImplementationId: { } savedId, Saved: null })
             {
-                var placeholder = new PluggableImplOption(savedId, $"{savedId}（插件未启用）", true);
+                var placeholder = new PluggableImplOption(savedId, string.Format(I18nService.Instance.Translate("{0}（插件未启用）"), savedId), true);
                 Options.Add(placeholder);
                 SelectedOption = placeholder;
             }
@@ -117,7 +118,7 @@ public sealed partial class PluggableItemViewModel : ObservableObject
             {
                 { IsFallback: true, SavedFailed: true } =>
                     $"{state.Saved!.DisplayName} 加载失败，当前使用 {state.Effective.DisplayName}，原因见日志。",
-                { IsFallback: true } => $"所选实现来自未启用的插件，当前使用 {state.Effective.DisplayName}。",
+                { IsFallback: true } => string.Format(I18nService.Instance.Translate("所选实现来自未启用的插件，当前使用 {0}。"), state.Effective.DisplayName),
                 _ => null,
             };
         }

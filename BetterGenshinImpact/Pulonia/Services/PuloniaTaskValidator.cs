@@ -6,6 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using BetterGenshinImpact.Pulonia.Models;
 using Newtonsoft.Json.Linq;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Pulonia.Services;
 
@@ -364,12 +365,12 @@ public static class PuloniaTaskValidator
             && (task.TaskType is not ("javascript" or "pathing" or "keymouse")
                 || !Regex.IsMatch(task.ResourceVersion, "^[0-9a-f]{64}\\z")))
             throw new PuloniaTaskValidationException(location,
-                "只有资源任务可以保存 64 位小写 SHA-256 资源版本。");
+                I18nService.Instance.Translate("只有资源任务可以保存 64 位小写 SHA-256 资源版本。"));
 
         if (task.TaskType == "group"
             && (task.Parameters.Count != 0 || task.Path is not null || task.Resource is not null || task.ResourceVersion is not null))
             throw new PuloniaTaskValidationException(location,
-                "分组通过共享设置向下传播配置，不使用任务参数、path 或资源版本。");
+                I18nService.Instance.Translate("分组通过共享设置向下传播配置，不使用任务参数、path 或资源版本。"));
 
         if (task.Source is { } source)
         {

@@ -19,6 +19,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.Notification;
 
@@ -524,7 +525,7 @@ public class NotificationService : IHostedService, IDisposable
         }
         catch (Exception ex)
         {
-            return NotificationTestResult.Error($"测试通知时发生未知错误: {ex.Message}");
+            return NotificationTestResult.Error(string.Format(I18nService.Instance.Translate("测试通知时发生未知错误: {0}"), ex.Message));
         }
         finally
         {
@@ -542,7 +543,7 @@ public class NotificationService : IHostedService, IDisposable
         {
             Event = NotificationEvent.Test.Code,
             Result = NotificationEventResult.Success,
-            Message = "这是一条测试通知信息"
+            Message = I18nService.Instance.Translate("这是一条测试通知信息")
         };
 
         // 只在截图器已启动时附带截图；运行环境只在这里读取一次，不缓存

@@ -8,6 +8,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Windows;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Windows;
 
@@ -33,7 +34,7 @@ public partial class CustomHtmlMaskEditorViewModel : ObservableObject
         CustomHtmlMaskContent = content;
     }
 
-    public string PreviewButtonText => CustomHtmlMaskPreviewOpen ? "关闭预览" : "预览 HTML";
+    public string PreviewButtonText => CustomHtmlMaskPreviewOpen ? I18nService.Instance.Translate("关闭预览") : I18nService.Instance.Translate("预览 HTML");
 
     public bool HasUnsavedChanges => !string.Equals(CustomHtmlMaskContent, _savedCustomHtmlMaskContent, StringComparison.Ordinal);
 

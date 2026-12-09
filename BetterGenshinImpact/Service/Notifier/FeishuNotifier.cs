@@ -14,6 +14,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.Notifier;
 
@@ -103,7 +104,7 @@ public class FeishuNotifier : INotifier, IDisposable
                 alt = new
                 {
                     tag = "plain_text",
-                    content = "BetterGI 通知截图"
+                    content = I18nService.Instance.Translate("BetterGI 通知截图")
                 },
                 scale_type = "fit_horizontal",
                 preview = true
@@ -162,9 +163,9 @@ public class FeishuNotifier : INotifier, IDisposable
     private static string CreateMarkdownContent(BaseNotificationData notificationData)
     {
         var message = string.IsNullOrWhiteSpace(notificationData.Message)
-            ? "无详细内容"
+            ? I18nService.Instance.Translate("无详细内容")
             : EscapeHtml(notificationData.Message);
-        return $"**时间：** {notificationData.Timestamp:yyyy-MM-dd HH:mm:ss}\n\n**内容**\n\n{message}";
+        return string.Format(I18nService.Instance.Translate("**时间：** {0:yyyy-MM-dd HH:mm:ss}\n\n**内容**\n\n{1}"), notificationData.Timestamp, message);
     }
 
     private static string EscapeHtml(string value)
@@ -179,7 +180,7 @@ public class FeishuNotifier : INotifier, IDisposable
     {
         if (string.IsNullOrWhiteSpace(eventCode))
         {
-            return "BetterGI 通知";
+            return I18nService.Instance.Translate("BetterGI 通知");
         }
 
         var notificationEvent = NotificationEvent.GetAll().FirstOrDefault(item =>

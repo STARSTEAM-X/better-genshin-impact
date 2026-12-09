@@ -11,6 +11,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Controls;
 
@@ -42,7 +43,7 @@ public partial class AccountRecordsDictionaryViewModel : ObservableObject
     /// <summary>过滤后的项目。</summary>
     public ObservableCollection<AccountRecordsDictionaryEntry> Entries { get; } = [];
     /// <summary>供复制的只读内容。</summary>
-    public string Details => Selected?.Details ?? "请选择条目。";
+    public string Details => Selected?.Details ?? I18nService.Instance.Translate("请选择条目。");
 
     /// <summary>固定文件与权限，避免通过界面修改公共目录。</summary>
     public AccountRecordsDictionaryViewModel(string title, string path, bool canEdit, InventoryCatalog catalog,
@@ -78,7 +79,7 @@ public partial class AccountRecordsDictionaryViewModel : ObservableObject
         try
         {
             var entries = await Task.Run(() => !CanEdit
-                ? _catalog.Items.Select(pair => new AccountRecordsDictionaryEntry(pair.Key, $"名称：{pair.Key}\n分类：{pair.Value}")).ToArray()
+                ? _catalog.Items.Select(pair => new AccountRecordsDictionaryEntry(pair.Key, string.Format(I18nService.Instance.Translate("名称：{0}\n分类：{1}"), pair.Key, pair.Value))).ToArray()
                 : File.Exists(_path)
                     ? ReadDictionary().Properties().Select(property =>
                         new AccountRecordsDictionaryEntry(property.Name, property.Value.ToString(Formatting.Indented))).ToArray()
@@ -91,7 +92,7 @@ public partial class AccountRecordsDictionaryViewModel : ObservableObject
         {
             _entries = [];
             Filter();
-            Message = $"读取失败：{AccountRecordsErrorMessages.Describe(ex)}";
+            Message = string.Format(I18nService.Instance.Translate("读取失败：{0}"), AccountRecordsErrorMessages.Describe(ex));
         }
     }
 

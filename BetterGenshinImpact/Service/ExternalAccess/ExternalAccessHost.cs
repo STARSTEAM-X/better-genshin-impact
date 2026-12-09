@@ -17,6 +17,7 @@ using System.Net;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.ExternalAccess;
 
@@ -101,7 +102,7 @@ public sealed class ExternalAccessHost : IHostedService
     {
         if (!_instanceService.Context.IsRoot)
         {
-            _state.Update(ExternalAccessServiceStatus.Disabled, "仅 Primary 实例可以启动外部访问服务", "未启动");
+            _state.Update(ExternalAccessServiceStatus.Disabled, I18nService.Instance.Translate("仅 Primary 实例可以启动外部访问服务"), I18nService.Instance.Translate("未启动"));
             return;
         }
 
@@ -113,19 +114,19 @@ public sealed class ExternalAccessHost : IHostedService
 
         if (!httpApiEnabled && !webSocketEnabled && !mcpEnabled)
         {
-            _state.Update(ExternalAccessServiceStatus.Disabled, "外部访问服务未启用", "未启动");
+            _state.Update(ExternalAccessServiceStatus.Disabled, I18nService.Instance.Translate("外部访问服务未启用"), I18nService.Instance.Translate("未启动"));
             return;
         }
 
         if (port is < 1024 or > 65535)
         {
-            _state.Update(ExternalAccessServiceStatus.Failed, "端口必须在 1024 到 65535 之间", "未启动");
+            _state.Update(ExternalAccessServiceStatus.Failed, I18nService.Instance.Translate("端口必须在 1024 到 65535 之间"), I18nService.Instance.Translate("未启动"));
             _logger.LogError("外部访问服务端口 {Port} 不合法", port);
             return;
         }
 
         var address = $"http://127.0.0.1:{port}";
-        _state.Update(ExternalAccessServiceStatus.Starting, "正在启动本机外部访问服务", address);
+        _state.Update(ExternalAccessServiceStatus.Starting, I18nService.Instance.Translate("正在启动本机外部访问服务"), address);
 
         try
         {
@@ -137,7 +138,7 @@ public sealed class ExternalAccessHost : IHostedService
 
             _webApplication = BuildApplication(port, httpApiEnabled, webSocketEnabled, mcpEnabled);
             await _webApplication.StartAsync(cancellationToken).ConfigureAwait(false);
-            _state.Update(ExternalAccessServiceStatus.Running, "配置开关和端口将在下次重启时重新加载", address);
+            _state.Update(ExternalAccessServiceStatus.Running, I18nService.Instance.Translate("配置开关和端口将在下次重启时重新加载"), address);
             _logger.LogInformation(
                 "外部访问服务已启动：{Address}，HTTP={HttpEnabled}，WebSocket={WebSocketEnabled}，MCP={McpEnabled}",
                 address,
@@ -185,7 +186,7 @@ public sealed class ExternalAccessHost : IHostedService
 
         if (_state.Status != ExternalAccessServiceStatus.Disabled)
         {
-            _state.Update(ExternalAccessServiceStatus.Stopped, "外部访问服务已停止", "未启动");
+            _state.Update(ExternalAccessServiceStatus.Stopped, I18nService.Instance.Translate("外部访问服务已停止"), I18nService.Instance.Translate("未启动"));
         }
     }
 
@@ -257,7 +258,7 @@ public sealed class ExternalAccessHost : IHostedService
             if (!IsLoopbackHost(context.Request.Host.Host))
             {
                 context.Response.StatusCode = StatusCodes.Status400BadRequest;
-                await context.Response.WriteAsync("Host 必须是 loopback 地址。", context.RequestAborted);
+                await context.Response.WriteAsync(I18nService.Instance.Translate("Host 必须是 loopback 地址。"), context.RequestAborted);
                 return;
             }
 

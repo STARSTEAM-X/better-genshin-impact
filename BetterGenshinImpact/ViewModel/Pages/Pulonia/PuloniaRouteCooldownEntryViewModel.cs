@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using BetterGenshinImpact.Pulonia.Models;
 using BetterGenshinImpact.Pulonia.Services;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Pages.Pulonia;
 
@@ -86,13 +87,13 @@ public sealed class PuloniaRouteCooldownEntryViewModel
         NextText = State switch
         {
             PuloniaRouteCooldownState.CoolingDown => PuloniaCooldownText.Next(status.NextEligibleAt!.Value, now),
-            PuloniaRouteCooldownState.Completed => "不再自动执行",
-            PuloniaRouteCooldownState.NotChecked or PuloniaRouteCooldownState.Unmatched => "记录时不限制",
-            _ => "可执行"
+            PuloniaRouteCooldownState.Completed => I18nService.Instance.Translate("不再自动执行"),
+            PuloniaRouteCooldownState.NotChecked or PuloniaRouteCooldownState.Unmatched => I18nService.Instance.Translate("记录时不限制"),
+            _ => I18nService.Instance.Translate("可执行")
         };
         ScopeText = accountName;
         ToolTip = $"来源运行：{completion.RunId}\n执行实例：{PuloniaInstanceKey.DescribeDirectory(completion.Instance.Replace(':', '-'))}\n"
-                  + $"路线：{completion.Route}\n记录时规则：{RuleText}";
+                  + string.Format(I18nService.Instance.Translate("路线：{0}\n记录时规则：{1}"), completion.Route, RuleText);
     }
 
     /// <summary>把路线身份转换为可读路径：仓库路线去掉仓库前缀，本地路线显示完整路径。</summary>
@@ -127,10 +128,10 @@ public sealed class PuloniaRouteCooldownGroupViewModel
         var cooling = entries.Where(entry => entry.State == PuloniaRouteCooldownState.CoolingDown).ToArray();
         var completed = entries.Count(entry => entry.State == PuloniaRouteCooldownState.Completed);
         var parts = new List<string> { material, $"{entries.Count} 条" };
-        if (cooling.Length > 0) parts.Add($"{cooling.Length} 条 CD 中");
-        if (completed > 0) parts.Add($"{completed} 条已完成");
+        if (cooling.Length > 0) parts.Add(string.Format(I18nService.Instance.Translate("{0} 条 CD 中"), cooling.Length));
+        if (completed > 0) parts.Add(string.Format(I18nService.Instance.Translate("{0} 条已完成"), completed));
         if (cooling.Select(entry => entry.NextEligibleAt).Min() is { } earliest)
-            parts.Add($"最早 {earliest.ToLocalTime():MM-dd HH:mm} 可执行");
+            parts.Add(string.Format(I18nService.Instance.Translate("最早 {0:MM-dd HH:mm} 可执行"), earliest.ToLocalTime()));
         HeaderText = string.Join(" · ", parts);
     }
 }

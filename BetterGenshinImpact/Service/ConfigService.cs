@@ -12,6 +12,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Threading;
 using Application = System.Windows.Application;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service;
 
@@ -195,7 +196,7 @@ public class ConfigService : IConfigService
             Console.WriteLine(e.Message);
             Console.WriteLine(e.StackTrace);
             BackupConfigFile(filePath);
-            ShowConfigExceptionDialog("读取", e);
+            ShowConfigExceptionDialog(I18nService.Instance.Translate("读取"), e);
             return MigrateLegacyConfig(new AllConfig());
         }
     }
@@ -234,7 +235,7 @@ public class ConfigService : IConfigService
         {
             Console.WriteLine(e.Message);
             Console.WriteLine(e.StackTrace);
-            ShowConfigExceptionDialog("写入", e);
+            ShowConfigExceptionDialog(I18nService.Instance.Translate("写入"), e);
         }
     }
 
@@ -304,7 +305,7 @@ public class ConfigService : IConfigService
                 {
                     // 停止自动重试，等待下一次改动或退出时再尝试
                     Interlocked.Exchange(ref _snapshotFailures, 0);
-                    ShowConfigExceptionDialog("序列化", e);
+                    ShowConfigExceptionDialog(I18nService.Instance.Translate("序列化"), e);
                 }
 
                 return;
@@ -339,7 +340,7 @@ public class ConfigService : IConfigService
                 Console.WriteLine(e.StackTrace);
                 if (showDialogOnError)
                 {
-                    ShowConfigExceptionDialog("序列化", e);
+                    ShowConfigExceptionDialog(I18nService.Instance.Translate("序列化"), e);
                 }
 
                 return;
@@ -464,7 +465,7 @@ public class ConfigService : IConfigService
                 Serilog.Log.Error(e, "配置写入失败");
                 if (showDialogOnError)
                 {
-                    ShowConfigExceptionDialog("写入", e);
+                    ShowConfigExceptionDialog(I18nService.Instance.Translate("写入"), e);
                 }
             }
         }
@@ -594,8 +595,8 @@ public class ConfigService : IConfigService
         }
 
         var coreException = exception.GetBaseException();
-        var coreStack = string.IsNullOrWhiteSpace(coreException.StackTrace) ? "无可用堆栈信息" : coreException.StackTrace;
-        var message = $"配置文件{operation}失败\n错误：{coreException.Message}\n堆栈：\n{coreStack}";
+        var coreStack = string.IsNullOrWhiteSpace(coreException.StackTrace) ? I18nService.Instance.Translate("无可用堆栈信息") : coreException.StackTrace;
+        var message = string.Format(I18nService.Instance.Translate("配置文件{0}失败\n错误：{1}\n堆栈：\n{2}"), operation, coreException.Message, coreStack);
         _ = ThemedMessageBox.ErrorAsync(message, "配置文件异常");
     }
 

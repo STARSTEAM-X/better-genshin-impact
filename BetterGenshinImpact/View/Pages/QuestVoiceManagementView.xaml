@@ -47,7 +47,7 @@
       <ColumnDefinition Width="Auto" />
       <ColumnDefinition Width="Auto" />
      </Grid.ColumnDefinitions>
-     <ui:TextBox PlaceholderText="搜索名称、别名或识别纠错" Text="{Binding SpeakerSearch, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+     <ui:TextBox PlaceholderText="{i18n:T 搜索名称、别名或识别纠错}" Text="{Binding SpeakerSearch, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
      <ui:Button Grid.Column="1" Content="{i18n:T 添加角色}" Icon="{ui:SymbolIcon Add24}" Command="{Binding AddSpeakerCommand, Mode=OneWay}" Margin="8,0,0,0" />
      <ui:Button Grid.Column="2" Content="{i18n:T 删除}" Icon="{ui:SymbolIcon Delete24}" Command="{Binding DeleteSpeakerCommand, Mode=OneWay}" Margin="8,0,0,0" />
     </Grid>

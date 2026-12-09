@@ -12,6 +12,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.DependencyInjection;
 using static BetterGenshinImpact.ViewModel.Pages.Plugins.PluginText;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Pages.Plugins;
 
@@ -169,17 +170,17 @@ public sealed partial class InstalledPluginItemViewModel : ObservableObject
         {
             var text = Entry.State switch
             {
-                PluginState.Enabled when UsageText.Length > 0 => F("已启用 · 用于 {0}", UsageText),
-                PluginState.Enabled when Entry.Implementations.Count > 0 => T("已启用 · 未被使用"),
-                PluginState.Enabled => T("已启用"),
-                PluginState.Disabling => T("正在停用，等待进行中的调用结束"),
-                PluginState.Incompatible => F("不兼容：{0}", Entry.Error),
-                PluginState.LoadFailed => F("加载失败：{0}", Entry.Error),
-                PluginState.Duplicate => F("标识重复：{0}", Entry.Error),
-                PluginState.Uninstalled => T("已卸载，文件将在下次启动时删除"),
-                _ => T("未启用"),
+                PluginState.Enabled when UsageText.Length > 0 => F(I18nService.Instance.Translate("已启用 · 用于 {0}"), UsageText),
+                PluginState.Enabled when Entry.Implementations.Count > 0 => T(I18nService.Instance.Translate("已启用 · 未被使用")),
+                PluginState.Enabled => T(I18nService.Instance.Translate("已启用")),
+                PluginState.Disabling => T(I18nService.Instance.Translate("正在停用，等待进行中的调用结束")),
+                PluginState.Incompatible => F(I18nService.Instance.Translate("不兼容：{0}"), Entry.Error),
+                PluginState.LoadFailed => F(I18nService.Instance.Translate("加载失败：{0}"), Entry.Error),
+                PluginState.Duplicate => F(I18nService.Instance.Translate("标识重复：{0}"), Entry.Error),
+                PluginState.Uninstalled => T(I18nService.Instance.Translate("已卸载，文件将在下次启动时删除")),
+                _ => T(I18nService.Instance.Translate("未启用")),
             };
-            return Entry.PendingVersion is { } pending ? F("{0} · 重启后更新到 {1}", text, pending) : text;
+            return Entry.PendingVersion is { } pending ? F(I18nService.Instance.Translate("{0} · 重启后更新到 {1}"), text, pending) : text;
         }
     }
 
@@ -228,12 +229,12 @@ public sealed partial class InstalledPluginItemViewModel : ObservableObject
                 .ToList();
             if (Entry.UiLanguages.Count > 0)
             {
-                parts.Add(F("界面语言（{0}）", string.Join("、", Entry.UiLanguages.Select(l => l.DisplayName))));
+                parts.Add(F(I18nService.Instance.Translate("界面语言（{0}）"), string.Join("、", Entry.UiLanguages.Select(l => l.DisplayName))));
             }
 
             if (Entry.GameLanguages.Count > 0)
             {
-                parts.Add(F("游戏语言（{0}）", string.Join("、", Entry.GameLanguages.Select(l => l.DisplayName))));
+                parts.Add(F(I18nService.Instance.Translate("游戏语言（{0}）"), string.Join("、", Entry.GameLanguages.Select(l => l.DisplayName))));
             }
 
             return parts.Count == 0 ? T("启用后显示") : string.Join("；", parts);
@@ -258,7 +259,7 @@ public sealed partial class InstalledPluginItemViewModel : ObservableObject
     /// <summary>
     /// 封面右上角的角标，如“可更新 1.2.0”；没有更新时为空。
     /// </summary>
-    public string UpdateBadgeText => HasUpdate ? F("可更新 {0}", StoreItem!.InstallableVersion?.Version) : string.Empty;
+    public string UpdateBadgeText => HasUpdate ? F(I18nService.Instance.Translate("可更新 {0}"), StoreItem!.InstallableVersion?.Version) : string.Empty;
 
     /// <summary>
     /// 是否可以从这里更新：有更新、主实例、没有在更新中。

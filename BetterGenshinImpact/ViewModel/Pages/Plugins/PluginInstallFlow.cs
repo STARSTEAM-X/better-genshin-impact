@@ -14,6 +14,7 @@ using BetterGenshinImpact.View.Windows;
 using Microsoft.Extensions.Logging;
 using Microsoft.Win32;
 using static BetterGenshinImpact.ViewModel.Pages.Plugins.PluginText;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Pages.Plugins;
 
@@ -62,8 +63,8 @@ public sealed class PluginInstallFlow
     {
         var dialog = new OpenFileDialog
         {
-            Title = T("选择插件安装包"),
-            Filter = T("BetterGI 插件") + " (*.zip;*.nupkg)|*.zip;*.nupkg",
+            Title = T(I18nService.Instance.Translate("选择插件安装包")),
+            Filter = T(I18nService.Instance.Translate("BetterGI 插件")) + " (*.zip;*.nupkg)|*.zip;*.nupkg",
             CheckFileExists = true,
         };
         if (dialog.ShowDialog() != true)
@@ -153,9 +154,9 @@ public sealed class PluginInstallFlow
 
             var manifest = package.Manifest;
             var mismatch = manifest.Id != plugin.Id || !string.Equals(manifest.Version, version.Version, StringComparison.OrdinalIgnoreCase)
-                ? F("安装包中的插件（{0} {1}）与商店中的信息（{2} {3}）不一致。", manifest.Id, manifest.Version, plugin.Id, version.Version)
+                ? F(I18nService.Instance.Translate("安装包中的插件（{0} {1}）与商店中的信息（{2} {3}）不一致。"), manifest.Id, manifest.Version, plugin.Id, version.Version)
                 : downloaded.Source.Nuget is { } nuget && !string.Equals(manifest.PackageId, nuget.Id, StringComparison.OrdinalIgnoreCase)
-                    ? F("安装包的 NuGet 包标识（{0}）与商店中的信息（{1}）不一致。", manifest.PackageId, nuget.Id)
+                    ? F(I18nService.Instance.Translate("安装包的 NuGet 包标识（{0}）与商店中的信息（{1}）不一致。"), manifest.PackageId, nuget.Id)
                     : null;
             if (mismatch is not null)
             {
@@ -202,7 +203,7 @@ public sealed class PluginInstallFlow
         }
 
         if (await ThemedMessageBox.QuestionAsync(
-                F("插件“{0}”提供了{1}“{2}”，是否立即使用？", entry.Manifest.Name, pluggable.DisplayName, implementation.DisplayName),
+                F(I18nService.Instance.Translate("插件“{0}”提供了{1}“{2}”，是否立即使用？"), entry.Manifest.Name, pluggable.DisplayName, implementation.DisplayName),
                 T("启用插件")) == MessageBoxResult.Yes)
         {
             _registry.Select(implementation.PluggableId, implementation.Id);
@@ -260,38 +261,38 @@ public sealed class PluginInstallFlow
     {
         var installed = _manager.Find(id);
         var text = new StringBuilder();
-        text.AppendLine(F("名称：{0}", name));
-        text.AppendLine(F("标识：{0}", id));
+        text.AppendLine(F(I18nService.Instance.Translate("名称：{0}"), name));
+        text.AppendLine(F(I18nService.Instance.Translate("标识：{0}"), id));
         text.AppendLine(installed is null
-            ? F("版本：{0}", version)
-            : F("版本：{0} → {1}", installed.Manifest.Version, version));
+            ? F(I18nService.Instance.Translate("版本：{0}"), version)
+            : F(I18nService.Instance.Translate("版本：{0} → {1}"), installed.Manifest.Version, version));
         if (authors.Length > 0)
         {
-            text.AppendLine(F("作者：{0}", string.Join("、", authors)));
+            text.AppendLine(F(I18nService.Instance.Translate("作者：{0}"), string.Join("、", authors)));
         }
 
         if (bytes > 0)
         {
-            text.AppendLine(F("大小：{0:F1} MB", bytes / 1024d / 1024d));
+            text.AppendLine(F(I18nService.Instance.Translate("大小：{0:F1} MB"), bytes / 1024d / 1024d));
         }
 
         if (source is not null)
         {
-            text.AppendLine(F("来源：{0}", source));
+            text.AppendLine(F(I18nService.Instance.Translate("来源：{0}"), source));
         }
 
         if (installed is not null && Global.IsNewVersion(version, installed.Manifest.Version))
         {
-            text.AppendLine(T("注意：要安装的版本低于已安装的版本。"));
+            text.AppendLine(T(I18nService.Instance.Translate("注意：要安装的版本低于已安装的版本。")));
         }
 
         text.AppendLine();
         if (thirdParty)
         {
-            text.AppendLine(T("此插件来自第三方源，未经 BetterGI 审核。"));
+            text.AppendLine(T(I18nService.Instance.Translate("此插件来自第三方源，未经 BetterGI 审核。")));
         }
 
-        text.Append(T("插件拥有与 BetterGI 相同的系统权限（管理员），请只安装可信来源的插件。是否安装？"));
+        text.Append(T(I18nService.Instance.Translate("插件拥有与 BetterGI 相同的系统权限（管理员），请只安装可信来源的插件。是否安装？")));
         return text.ToString();
     }
 }

@@ -5,6 +5,7 @@ using BetterGenshinImpact.ViewModel.Pages.Pulonia;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Newtonsoft.Json.Linq;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Windows.Pulonia;
 
@@ -18,7 +19,7 @@ public partial class PuloniaSoloTaskCreationDialogViewModel : ObservableObject
     private readonly PuloniaTaskDefinition _definition;
 
     /// <summary>弹窗标题。</summary>
-    public string WindowTitle => $"添加任务：{DisplayName}";
+    public string WindowTitle => string.Format(I18nService.Instance.Translate("添加任务：{0}"), DisplayName);
 
     /// <summary>任务显示名称。</summary>
     public string DisplayName => _definition.DisplayName;
@@ -71,7 +72,7 @@ public partial class PuloniaSoloTaskCreationDialogViewModel : ObservableObject
         var name = CanEditName ? TaskName.Trim() : DisplayName;
         if (string.IsNullOrWhiteSpace(name))
         {
-            StatusMessage = "任务名称不能为空。";
+            StatusMessage = I18nService.Instance.Translate("任务名称不能为空。");
             return;
         }
         try

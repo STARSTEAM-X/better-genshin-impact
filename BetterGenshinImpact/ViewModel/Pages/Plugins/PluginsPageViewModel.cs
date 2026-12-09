@@ -17,6 +17,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
 using static BetterGenshinImpact.ViewModel.Pages.Plugins.PluginText;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Pages.Plugins;
 
@@ -193,7 +194,7 @@ public sealed partial class PluginsPageViewModel : ViewModel
     /// <summary>
     /// 可更新数量的说明。
     /// </summary>
-    public string UpdateSummaryText => F("{0} 个插件可更新", UpdateCount);
+    public string UpdateSummaryText => F(I18nService.Instance.Translate("{0} 个插件可更新"), UpdateCount);
 
     /// <summary>
     /// 进入插件页时重新扫描插件目录，并在后台检查商店（距上次超过 1 小时才请求）。第一次进入时，没有插件则打开商店。
@@ -311,7 +312,7 @@ public sealed partial class PluginsPageViewModel : ViewModel
     {
         var dataDirectory = Global.Absolute(Path.Combine("User", "PluginData", item.Id));
         if (await ThemedMessageBox.QuestionAsync(
-                F("确定卸载插件“{0}”吗？\n\n插件的数据保留在 {1}，重新安装后恢复。", item.Name, dataDirectory),
+                F(I18nService.Instance.Translate("确定卸载插件“{0}”吗？\n\n插件的数据保留在 {1}，重新安装后恢复。"), item.Name, dataDirectory),
                 T("卸载插件")) != MessageBoxResult.Yes)
         {
             return;

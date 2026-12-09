@@ -8,6 +8,7 @@ using System.Linq;
 using BetterGenshinImpact.Service.Notification.Model;
 using BetterGenshinImpact.Service.Notifier.Exception;
 using BetterGenshinImpact.Service.Notifier.Interface;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.Notifier
 {
@@ -269,8 +270,8 @@ namespace BetterGenshinImpact.Service.Notifier
                 var requestUrl = $"{_apiBaseUrl}/{deviceKey}";
                 
                 // 输出请求信息用于调试
-                Console.WriteLine($"发送通知到: {requestUrl}");
-                Console.WriteLine($"请求内容: {jsonPayload}");
+                Console.WriteLine(string.Format(I18nService.Instance.Translate("发送通知到: {0}"), requestUrl));
+                Console.WriteLine(string.Format(I18nService.Instance.Translate("请求内容: {0}"), jsonPayload));
                 
                 // 发送到API端点
                 var response = await _httpClient.PostAsync(requestUrl, httpContent);
@@ -280,17 +281,17 @@ namespace BetterGenshinImpact.Service.Notifier
                 
                 if (!response.IsSuccessStatusCode)
                 {
-                    Console.Error.WriteLine($"服务器返回错误: {(int)response.StatusCode} {response.StatusCode}");
-                    Console.Error.WriteLine($"响应内容: {responseContent}");
+                    Console.Error.WriteLine(string.Format(I18nService.Instance.Translate("服务器返回错误: {0} {1}"), (int)response.StatusCode, response.StatusCode));
+                    Console.Error.WriteLine(string.Format(I18nService.Instance.Translate("响应内容: {0}"), responseContent));
                     throw new HttpRequestException($"服务器返回错误: {(int)response.StatusCode} {response.StatusCode}, 响应内容: {responseContent}");
                 }
                 
-                Console.WriteLine($"通知发送成功: {responseContent}");
+                Console.WriteLine(string.Format(I18nService.Instance.Translate("通知发送成功: {0}"), responseContent));
             }
             catch (HttpRequestException ex)
             {
                 // 记录发送失败
-                Console.Error.WriteLine($"设备 {deviceKey} 通知发送失败: {ex.Message}");
+                Console.Error.WriteLine(string.Format(I18nService.Instance.Translate("设备 {0} 通知发送失败: {1}"), deviceKey, ex.Message));
                 throw new NotifierException($"Bark通知发送失败 (设备: {deviceKey}): {ex.Message}");
             }
         }
@@ -331,7 +332,7 @@ namespace BetterGenshinImpact.Service.Notifier
         /// </summary>
         private string FormatNotificationTitle(BaseNotificationData content)
         {
-            return $"通知 - {content.GetType().Name}";
+            return string.Format(I18nService.Instance.Translate("通知 - {0}"), content.GetType().Name);
         }
 
         /// <summary>

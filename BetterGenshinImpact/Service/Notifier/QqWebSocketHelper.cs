@@ -8,6 +8,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using BetterGenshinImpact.Service.Notifier.Exception;
 using Microsoft.Extensions.Logging;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.Notifier;
 
@@ -495,8 +496,8 @@ public class QqWebSocketHelper
                 }
 
                 onBindingStatus(isVerifyCodeMatched
-                    ? "已收到群内 @机器人消息，但未获取到群 OpenID，请重试"
-                    : "已收到群内 @机器人消息，但验证码不匹配，请发送当前显示的验证码");
+                    ? I18nService.Instance.Translate("已收到群内 @机器人消息，但未获取到群 OpenID，请重试")
+                    : I18nService.Instance.Translate("已收到群内 @机器人消息，但验证码不匹配，请发送当前显示的验证码"));
             }
             else if (eventType == "GROUP_ADD_ROBOT")
             {
@@ -506,7 +507,7 @@ public class QqWebSocketHelper
                 if (!string.IsNullOrWhiteSpace(groupOpenId))
                     return groupOpenId;
 
-                onBindingStatus("已收到机器人入群事件，但未获取到群 OpenID，请重试");
+                onBindingStatus(I18nService.Instance.Translate("已收到机器人入群事件，但未获取到群 OpenID，请重试"));
             }
         }
     }

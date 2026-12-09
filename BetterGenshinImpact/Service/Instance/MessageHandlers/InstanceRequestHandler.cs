@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using BetterGenshinImpact.GameTask.SoloTask.Execution;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.Instance.MessageHandlers;
 
@@ -129,7 +130,7 @@ internal sealed class InstanceRequestHandler
                 _ => InstanceIpcEnvelope.Failure(
                     request,
                     "unsupported_operation",
-                    $"不支持的实例 IPC 操作：{request.Operation}")
+                    string.Format(I18nService.Instance.Translate("不支持的实例 IPC 操作：{0}"), request.Operation))
             };
 
             // 多实例独立任务通过 task.* 操作启动、停止并回传状态；
@@ -251,7 +252,7 @@ internal sealed class InstanceRequestHandler
 
             _logger.LogInformation(
                 "WebView 已连接根实例：名称 {InstanceName}，进程 {ProcessId}，Session {SessionId}",
-                instanceName ?? "(无)",
+                instanceName ?? I18nService.Instance.Translate("(无)"),
                 processId,
                 sessionId);
             _connectedInstancesChanged();
@@ -265,7 +266,7 @@ internal sealed class InstanceRequestHandler
             && sessionId == _context.WindowsSessionId)
         {
             throw new InvalidOperationException(
-                "ChildSession 不能与根实例位于相同 Windows Session。");
+                I18nService.Instance.Translate("ChildSession 不能与根实例位于相同 Windows Session。"));
         }
 
         if (sessionId == _context.WindowsSessionId)
@@ -355,7 +356,7 @@ internal sealed class InstanceRequestHandler
                     else
                     {
                         throw new InvalidOperationException(
-                            $"Session {sessionId} 的 BetterGI 连接已发生变化。");
+                            string.Format(I18nService.Instance.Translate("Session {0} 的 BetterGI 连接已发生变化。"), sessionId));
                     }
                 }
             }
@@ -601,6 +602,6 @@ internal sealed class InstanceRequestHandler
         }
 
         throw new InvalidOperationException(
-            response.ErrorMessage ?? response.ErrorCode ?? "实例 IPC 请求失败。");
+            response.ErrorMessage ?? response.ErrorCode ?? I18nService.Instance.Translate("实例 IPC 请求失败。"));
     }
 }

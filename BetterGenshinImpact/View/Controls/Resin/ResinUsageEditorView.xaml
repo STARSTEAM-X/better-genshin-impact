@@ -88,7 +88,7 @@
                 <TextBlock Text="{i18n:T 原粹树脂档位}" /><TextBlock Text="{Binding TierDescription, Mode=OneWay}" Style="{StaticResource SoloDescription}" />
             </StackPanel>
             <ComboBox Grid.Column="1" Width="150" VerticalAlignment="Center" ItemsSource="{Binding TierChoices, Mode=OneWay}"
-                      SelectedItem="{Binding SelectedTier, Mode=TwoWay}" DisplayMemberPath="DisplayName" AutomationProperties.Name="原粹树脂档位" />
+                      SelectedItem="{Binding SelectedTier, Mode=TwoWay}" DisplayMemberPath="DisplayName" AutomationProperties.Name="{i18n:T 原粹树脂档位}" />
         </Grid>
     </StackPanel>
 </UserControl>

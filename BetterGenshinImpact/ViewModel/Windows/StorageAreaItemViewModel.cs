@@ -3,6 +3,7 @@ using System.Linq;
 using BetterGenshinImpact.Helpers;
 using BetterGenshinImpact.Infrastructure.Storage;
 using CommunityToolkit.Mvvm.ComponentModel;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Windows;
 
@@ -60,7 +61,7 @@ public partial class StorageAreaItemViewModel : ObservableObject
     /// <summary>
     /// 清理按钮文字；会丢失用户数据的操作带省略号，表示会先确认
     /// </summary>
-    public string CleanButtonText => Area.RequiresConfirmation ? "清除…" : "清理";
+    public string CleanButtonText => Area.RequiresConfirmation ? I18nService.Instance.Translate("清除…") : I18nService.Instance.Translate("清理");
 
     /// <summary>
     /// 是否参与一键清理
@@ -120,11 +121,11 @@ public partial class StorageAreaItemViewModel : ObservableObject
         {
             if (SizeBytes is not { } bytes)
             {
-                return IsMeasuring ? "计算中…" : "—";
+                return IsMeasuring ? I18nService.Instance.Translate("计算中…") : "—";
             }
 
             var text = ByteSizeFormatter.Format(bytes);
-            return IsPending ? $"{text} · 待清理" : text;
+            return IsPending ? string.Format(I18nService.Instance.Translate("{0} · 待清理"), text) : text;
         }
     }
 

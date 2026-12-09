@@ -10,6 +10,7 @@ using BetterGenshinImpact.Service.Interface;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using static BetterGenshinImpact.ViewModel.Pages.Plugins.PluginText;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Pages.Plugins;
 
@@ -139,7 +140,7 @@ public sealed partial class PluginStoreViewModel : ObservableObject
     /// </summary>
     public string ErrorText => _store.Index is null
         ? _store.Error ?? string.Empty
-        : F("{0}\n当前显示的是上次获取的数据。", _store.Error);
+        : F(I18nService.Instance.Translate("{0}\n当前显示的是上次获取的数据。"), _store.Error);
 
     /// <summary>
     /// 当前源是否为第三方源，显示审核提示。
@@ -152,8 +153,8 @@ public sealed partial class PluginStoreViewModel : ObservableObject
     public string StatusText => _store.LastUpdated is not { } time
         ? string.Empty
         : _store.IsOffline
-            ? F("离线数据，更新于 {0:MM-dd HH:mm}", time.LocalDateTime)
-            : F("更新于 {0:MM-dd HH:mm}", time.LocalDateTime);
+            ? F(I18nService.Instance.Translate("离线数据，更新于 {0:MM-dd HH:mm}"), time.LocalDateTime)
+            : F(I18nService.Instance.Translate("更新于 {0:MM-dd HH:mm}"), time.LocalDateTime);
 
     /// <summary>
     /// 是否显示“没有匹配的插件”：已有索引但筛选后为空。
@@ -249,7 +250,7 @@ public sealed partial class PluginStoreViewModel : ObservableObject
         // 2. 分类：保留原来选中的分类
         var selectedId = SelectedCategory?.Id;
         Categories.Clear();
-        Categories.Add(new StoreCategoryFilter(string.Empty, T("全部")));
+        Categories.Add(new StoreCategoryFilter(string.Empty, T(I18nService.Instance.Translate("全部"))));
         foreach (var category in index?.Categories ?? [])
         {
             if ((index?.Plugins ?? []).Any(p => p.Categories.Contains(category.Id)))

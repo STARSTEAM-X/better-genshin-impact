@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using BetterGenshinImpact.Service.AccountRecords.Model;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.AccountRecords;
 
@@ -22,12 +23,12 @@ public sealed partial class InventoryStore
             if (expired && pending == null)
             {
                 AddEvent(data, pair.Key, record.Source, "ExpirationCheck", "Pending", record.Quantity, now,
-                    "记录中存在已到期批次，尚未自动扣减库存。请重新采集并上报到期信息，或查看游戏后手动填写当前实际库存总数。");
+                    I18nService.Instance.Translate("记录中存在已到期批次，尚未自动扣减库存。请重新采集并上报到期信息，或查看游戏后手动填写当前实际库存总数。"));
                 changed = true;
             }
             else if (!expired && pending != null)
             {
-                Transition(pending, "Completed", "库存已更新，已过期批次的检查已完成。", true);
+                Transition(pending, "Completed", I18nService.Instance.Translate("库存已更新，已过期批次的检查已完成。"), true);
                 changed = true;
             }
         }

@@ -72,8 +72,8 @@
                           SelectedValuePath="Key"
                           ItemsSource="{Binding AccountOptions, Mode=OneWay}"
                           SelectedValue="{Binding SelectedAccountId, Mode=TwoWay}"
-                          ToolTip="按这个账户的完成记录预测本次会执行还是因路线 CD 跳过。改选只影响本窗口，开始执行后仍按计划的运行账户判定。"
-                          AutomationProperties.Name="CD 按账户" />
+                          ToolTip="{i18n:T 按这个账户的完成记录预测本次会执行还是因路线 CD 跳过。改选只影响本窗口，开始执行后仍按计划的运行账户判定。}"
+                          AutomationProperties.Name="{i18n:T CD 按账户}" />
                 <TextBlock Margin="8,0,0,0"
                            VerticalAlignment="Center"
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"

@@ -8,6 +8,7 @@ using BetterGenshinImpact.ViewModel.SoloTaskSettings;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Pages;
 
@@ -169,7 +170,7 @@ public partial class PuloniaOneDragonViewModel
         }
         catch (Exception ex) when (ex is PuloniaTaskValidationException or InvalidOperationException)
         {
-            SettingsMessage = "设置未生效：" + ex.Message;
+            SettingsMessage = I18nService.Instance.Translate("设置未生效：") + ex.Message;
         }
         finally { _isApplyingSettings = false; }
     }

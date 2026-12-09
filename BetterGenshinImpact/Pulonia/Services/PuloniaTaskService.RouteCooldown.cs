@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using BetterGenshinImpact.Pulonia.Models;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Pulonia.Services;
 
@@ -69,7 +70,7 @@ public sealed partial class PuloniaTaskService
         }
         catch (Exception ex)
         {
-            throw ReportRouteCommitFailure(state, "路线完成记录写盘失败，已停止自动运行：", ex);
+            throw ReportRouteCommitFailure(state, I18nService.Instance.Translate("路线完成记录写盘失败，已停止自动运行："), ex);
         }
         // 3. 第 2 步：节点结果、本次完成的路线与已完成地址在同一次替换中写入 state.json
         try
@@ -97,7 +98,7 @@ public sealed partial class PuloniaTaskService
         catch (Exception ex)
         {
             // 完成记录已经写入：下次运行会按 CD 跳过这份路线，本实例停止自动运行等待处理
-            throw ReportRouteCommitFailure(state, "路线完成记录已写入，但节点结果写盘失败，已停止自动运行：", ex);
+            throw ReportRouteCommitFailure(state, I18nService.Instance.Translate("路线完成记录已写入，但节点结果写盘失败，已停止自动运行："), ex);
         }
         RaiseRunChanged(state.RunId);
     }
@@ -194,6 +195,6 @@ public sealed partial class PuloniaTaskService
         if (await _accounts.GetCurrentAccountAsync(_accounts.CurrentInstanceKey, ct).ConfigureAwait(false) is { } current)
             return (current, null);
         var first = accounts[0];
-        return (first, $"本实例当前账户未确定，按账户列表第一个账户“{first.Name}”预测；实际运行前需要先设置本实例当前账户。");
+        return (first, string.Format(I18nService.Instance.Translate("本实例当前账户未确定，按账户列表第一个账户“{0}”预测；实际运行前需要先设置本实例当前账户。"), first.Name));
     }
 }

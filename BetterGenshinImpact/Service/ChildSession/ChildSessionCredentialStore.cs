@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Security.Principal;
 using System.Text;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.ChildSession;
 
@@ -78,7 +79,7 @@ internal static class ChildSessionCredentialStore
             {
                 Type = CredTypeGeneric,
                 TargetName = TargetName,
-                Comment = "BetterGI 桌面分身登录凭据",
+                Comment = I18nService.Instance.Translate("BetterGI 桌面分身登录凭据"),
                 CredentialBlobSize = (uint)passwordBytes.Length,
                 CredentialBlob = blob,
                 Persist = CredPersistLocalMachine,
@@ -89,7 +90,7 @@ internal static class ChildSessionCredentialStore
             {
                 throw new Win32Exception(
                     Marshal.GetLastWin32Error(),
-                    "保存桌面分身登录密码到 Windows 凭据管理器失败。");
+                    I18nService.Instance.Translate("保存桌面分身登录密码到 Windows 凭据管理器失败。"));
             }
         }
         finally
@@ -130,11 +131,11 @@ internal static class ChildSessionCredentialStore
         {
             Size = Marshal.SizeOf<CredUiInfo>(),
             ParentWindow = owner,
-            CaptionText = "BetterGI 桌面分身",
+            CaptionText = I18nService.Instance.Translate("BetterGI 桌面分身"),
             MessageText =
                 "请输入当前 Windows 账户的用户名和密码（不是 PIN）。\n"
-                + "微软账户的用户名可填写 MicrosoftAccount\\你的邮箱。\n"
-                + "密码只保存在本机 Windows 凭据管理器中，之后连接桌面分身时自动登录。"
+                + I18nService.Instance.Translate("微软账户的用户名可填写 MicrosoftAccount\\你的邮箱。\n")
+                + I18nService.Instance.Translate("密码只保存在本机 Windows 凭据管理器中，之后连接桌面分身时自动登录。")
         };
 
         var inBuffer = IntPtr.Zero;
@@ -189,7 +190,7 @@ internal static class ChildSessionCredentialStore
             {
                 throw new Win32Exception(
                     Marshal.GetLastWin32Error(),
-                    "读取输入的凭据失败。");
+                    I18nService.Instance.Translate("读取输入的凭据失败。"));
             }
 
             var fullUserName = domainName.Length > 0

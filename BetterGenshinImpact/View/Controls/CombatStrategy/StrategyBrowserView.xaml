@@ -43,14 +43,14 @@
         <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
         <Grid Margin="0,0,0,10">
             <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-            <ui:TextBox x:Name="SearchInput" Height="34" ClearButtonEnabled="False" VerticalContentAlignment="Center" PlaceholderText="搜索策略名称或路径…" Icon="{ui:SymbolIcon Search20}"
+            <ui:TextBox x:Name="SearchInput" Height="34" ClearButtonEnabled="False" VerticalContentAlignment="Center" PlaceholderText="{i18n:T 搜索策略名称或路径…}" Icon="{ui:SymbolIcon Search20}"
                         Text="{Binding DataContext.SearchText, RelativeSource={RelativeSource AncestorType=local:CombatStrategyPickerPanel}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                        AutomationProperties.Name="搜索当前类别策略" ToolTip="按策略名称和相对路径搜索" InputMethod.IsInputMethodEnabled="True" Padding="8,4,30,4" />
+                        AutomationProperties.Name="{i18n:T 搜索当前类别策略}" ToolTip="{i18n:T 按策略名称和相对路径搜索}" InputMethod.IsInputMethodEnabled="True" Padding="8,4,30,4" />
             <ui:Button Style="{StaticResource StrategySubtleButtonStyle}" x:Name="ClearSearchButton" Appearance="Transparent" Icon="{ui:SymbolIcon Dismiss16}" Width="28" Height="28" Padding="4" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,3,0"
                        Command="{Binding DataContext.ClearSearchCommand, RelativeSource={RelativeSource AncestorType=local:CombatStrategyPickerPanel}, Mode=OneWay}"
                        Visibility="{Binding DataContext.HasSearchText, RelativeSource={RelativeSource AncestorType=local:CombatStrategyPickerPanel}, Mode=OneWay, Converter={StaticResource StrategyVisibility}}" ToolTip="{i18n:T 清空搜索}" AutomationProperties.Name="{i18n:T 清空搜索}" />
             <ComboBox x:Name="SortSelector" Grid.Column="1" Width="112" Height="34" Margin="8,0,0,0" HorizontalAlignment="Stretch" Padding="8,4"
-                      ItemsSource="{Binding SortOptions, Mode=OneWay}" SelectedIndex="{Binding SortIndex, Mode=TwoWay}" AutomationProperties.Name="排序方式" />
+                      ItemsSource="{Binding SortOptions, Mode=OneWay}" SelectedIndex="{Binding SortIndex, Mode=TwoWay}" AutomationProperties.Name="{i18n:T 排序方式}" />
         </Grid>
         <Border Grid.Row="1" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}" Padding="0,0,0,8" Margin="0,0,0,6">
             <Grid>

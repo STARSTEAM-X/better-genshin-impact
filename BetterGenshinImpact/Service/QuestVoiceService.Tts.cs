@@ -40,7 +40,7 @@ public sealed partial class QuestVoiceService
                 _testCancellation = CancellationTokenSource.CreateLinkedTokenSource(token);
                 _testProvider = provider;
             }
-            Update(s => s with { IsBusy = true, Tts = "正在测试合成", Error = "" });
+            Update(s => s with { IsBusy = true, Tts = I18nService.Instance.Translate("正在测试合成"), Error = "" });
             try
             {
                 var voice = settings.Voice;
@@ -50,17 +50,17 @@ public sealed partial class QuestVoiceService
                 var result = await provider.SynthesizeAsync(settings, request, null, _testCancellation.Token).ConfigureAwait(false);
                 Update(s => s with { Tts = I18nService.Instance.Translate("合成完成：") + $"{result.AudioSeconds:F2}s · {result.SampleRate} Hz · {result.SourceEncoding}", Playback = "正在播放测试语音" });
                 await player.PlayAsync(result.Wav, _testCancellation.Token).ConfigureAwait(false);
-                Update(s => s with { Playback = "测试语音播放完成" });
+                Update(s => s with { Playback = I18nService.Instance.Translate("测试语音播放完成") });
             }
             catch (VoiceException exception)
             {
                 Update(s => s with { BackendUnknown = s.BackendUnknown || exception.BackendUnknown,
-                    Tts = "测试合成或播放失败", Error = exception.Message });
+                    Tts = I18nService.Instance.Translate("测试合成或播放失败"), Error = exception.Message });
                 throw;
             }
             catch (OperationCanceledException)
             {
-                Update(s => s with { Tts = "测试已取消；在途请求已收尾", Playback = "已停止" });
+                Update(s => s with { Tts = I18nService.Instance.Translate("测试已取消；在途请求已收尾"), Playback = I18nService.Instance.Translate("已停止") });
                 throw;
             }
             finally

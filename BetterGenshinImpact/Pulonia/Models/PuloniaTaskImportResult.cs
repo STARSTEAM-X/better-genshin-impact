@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Pulonia.Models;
 
@@ -13,9 +14,9 @@ public sealed class PuloniaTaskImportResult
     /// <summary>读取过的源文件与内容指纹，不覆盖或删除原文件。</summary>
     public List<string> Sources { get; } = [];
     /// <summary>可复制、可保存的中文导入报告。</summary>
-    public string Report => $"导入预览：{Plans.Count} 个计划\n\n"
-        + string.Join("\n", Plans.Select(p => $"计划：{p.Name}（{p.RootTask.Children.Count} 个顶层步骤）"))
+    public string Report => string.Format(I18nService.Instance.Translate("导入预览：{0} 个计划\n\n"), Plans.Count)
+        + string.Join("\n", Plans.Select(p => string.Format(I18nService.Instance.Translate("计划：{0}（{1} 个顶层步骤）"), p.Name, p.RootTask.Children.Count)))
         + "\n\n兼容差异：\n" + (Differences.Count == 0 ? "无已知参数转换差异。" : string.Join("\n", Differences.Select(d => "• " + d)))
-        + "\n\n来源（原文件保留）：\n" + string.Join("\n", Sources)
-        + "\n\n旧执行记录、CD、排队请求和断点不会导入。缺失资源及无法映射的节点保留为禁用步骤，需修改后再启用。";
+        + I18nService.Instance.Translate("\n\n来源（原文件保留）：\n") + string.Join("\n", Sources)
+        + I18nService.Instance.Translate("\n\n旧执行记录、CD、排队请求和断点不会导入。缺失资源及无法映射的节点保留为禁用步骤，需修改后再启用。");
 }

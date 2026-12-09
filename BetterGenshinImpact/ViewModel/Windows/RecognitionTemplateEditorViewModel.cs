@@ -20,6 +20,7 @@ using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Media.Imaging;
 using CvRect = OpenCvSharp.Rect;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Windows;
 
@@ -300,8 +301,8 @@ public partial class RecognitionTemplateEditorViewModel : ViewModel, IDisposable
     {
         var dialog = new SaveFileDialog
         {
-            Title = "选择或创建 Recognition.json",
-            Filter = "Recognition JSON (*.json)|*.json|所有文件 (*.*)|*.*",
+            Title = I18nService.Instance.Translate("选择或创建 Recognition.json"),
+            Filter = I18nService.Instance.Translate("Recognition JSON (*.json)|*.json|所有文件 (*.*)|*.*"),
             DefaultExt = ".json",
             AddExtension = true,
             OverwritePrompt = false,
@@ -328,7 +329,7 @@ public partial class RecognitionTemplateEditorViewModel : ViewModel, IDisposable
     {
         var dialog = new Wpf.Ui.Violeta.Win32.OpenFolderDialog
         {
-            Description = "选择输出文件夹（Recognition.json 写入此目录，图片写入 1920x1080 子目录）",
+            Description = I18nService.Instance.Translate("选择输出文件夹（Recognition.json 写入此目录，图片写入 1920x1080 子目录）"),
             UseDescriptionForTitle = true,
             SelectedPath = Directory.Exists(AssetsRootPath) ? AssetsRootPath : ""
         };

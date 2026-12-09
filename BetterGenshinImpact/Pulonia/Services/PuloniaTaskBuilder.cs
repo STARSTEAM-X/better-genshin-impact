@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using BetterGenshinImpact.Core.Script.Repositories;
 using BetterGenshinImpact.Pulonia.Models;
 using Newtonsoft.Json.Linq;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Pulonia.Services;
 
@@ -96,7 +97,7 @@ public sealed class PuloniaTaskBuilder
                       ?? throw new PuloniaTaskValidationException(plan.Id + "/account_id", "计划指定的账户不存在，请重新选择运行账户。");
         if (string.IsNullOrEmpty(account.Uid))
             throw new PuloniaTaskValidationException(plan.Id + "/account_id",
-                $"计划指定的账户“{account.Name}”没有填写 UID，不能按 UID 切换和核验；请先填写 UID 或改为跟随当前账户。");
+                string.Format(I18nService.Instance.Translate("计划指定的账户“{0}”没有填写 UID，不能按 UID 切换和核验；请先填写 UID 或改为跟随当前账户。"), account.Name));
         return PuloniaTaskJson.Read<PuloniaGenshinAccountProfile>(PuloniaTaskJson.Write(account));
     }
 
@@ -257,13 +258,13 @@ public sealed class PuloniaTaskBuilder
             var resolution = PuloniaParameterResolver.Resolve(task, definition, leafChain, callValues);
             if (resolution.ConflictingParameters.Count > 0)
                 throw new PuloniaTaskValidationException(address,
-                    $"任务参数 {string.Join("、", resolution.ConflictingParameters)} 属于共享设置，请在共享设置中修改。");
+                    string.Format(I18nService.Instance.Translate("任务参数 {0} 属于共享设置，请在共享设置中修改。"), string.Join("、", resolution.ConflictingParameters)));
             if (resolution.ConflictingCallParameters.Count > 0)
                 throw new PuloniaTaskValidationException(address,
-                    $"调用覆盖不能直接修改共享设置覆盖的参数 {string.Join("、", resolution.ConflictingCallParameters)}。");
+                    string.Format(I18nService.Instance.Translate("调用覆盖不能直接修改共享设置覆盖的参数 {0}。"), string.Join("、", resolution.ConflictingCallParameters)));
             if (resolution.UnusedLeafSettings.Count > 0)
                 throw new PuloniaTaskValidationException(address,
-                    $"任务类型 {task.TaskType} 不使用共享设置 {string.Join("、", resolution.UnusedLeafSettings)}。");
+                    string.Format(I18nService.Instance.Translate("任务类型 {0} 不使用共享设置 {1}。"), task.TaskType, string.Join("、", resolution.UnusedLeafSettings)));
             if (hasCallOverride)
                 context.UsedCallOverrides.Add(address);
 
@@ -299,7 +300,7 @@ public sealed class PuloniaTaskBuilder
                 }
                 if (task.ResourceVersion is not null && task.ResourceVersion != version)
                     throw new PuloniaTaskValidationException(address,
-                        "资源内容与任务创建时固定的版本不一致，请在任务计划中确认更新后再运行。");
+                        I18nService.Instance.Translate("资源内容与任务创建时固定的版本不一致，请在任务计划中确认更新后再运行。"));
             }
         }
 

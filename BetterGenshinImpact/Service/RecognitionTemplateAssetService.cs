@@ -8,6 +8,7 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Text;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service;
 
@@ -92,7 +93,7 @@ public sealed class RecognitionTemplateAssetService
         ArgumentNullException.ThrowIfNull(draft);
 
         var jsonPath = NormalizeJsonPath(draft.JsonPath);
-        var assetsRootPath = NormalizeDirectoryPath(draft.AssetsRootPath, "Assets 根目录");
+        var assetsRootPath = NormalizeDirectoryPath(draft.AssetsRootPath, I18nService.Instance.Translate("Assets 根目录"));
         var objectName = draft.ObjectName.Trim();
         var templateFileName = draft.TemplateFileName.Trim();
 
@@ -276,12 +277,12 @@ public sealed class RecognitionTemplateAssetService
         var conflicts = new List<string>();
         if (objects.Property(objectName, StringComparison.Ordinal) != null)
         {
-            conflicts.Add($"对象配置“{objectName}”已存在");
+            conflicts.Add(string.Format(I18nService.Instance.Translate("对象配置“{0}”已存在"), objectName));
         }
 
         if (File.Exists(imagePath))
         {
-            conflicts.Add($"模板图片“{imagePath}”已存在");
+            conflicts.Add(string.Format(I18nService.Instance.Translate("模板图片“{0}”已存在"), imagePath));
         }
 
         var otherReferences = objects.Properties()
@@ -295,7 +296,7 @@ public sealed class RecognitionTemplateAssetService
             .ToList();
         if (otherReferences.Count > 0)
         {
-            conflicts.Add($"模板图片还被这些对象引用：{string.Join("、", otherReferences)}");
+            conflicts.Add(string.Format(I18nService.Instance.Translate("模板图片还被这些对象引用：{0}"), string.Join("、", otherReferences)));
         }
 
         return conflicts;
@@ -464,7 +465,7 @@ public sealed class RecognitionTemplateAssetService
 
     private static void ValidateRecognitionParameters(RecognitionTemplateDraft draft)
     {
-        ValidateSelection(draft.Selection, draft.ReferenceWidth, draft.ReferenceHeight, "模板选区");
+        ValidateSelection(draft.Selection, draft.ReferenceWidth, draft.ReferenceHeight, I18nService.Instance.Translate("模板选区"));
         if (draft.Threshold is < 0 or > 1)
         {
             throw new ArgumentException("模板匹配阈值必须在 0 到 1 之间。");
@@ -472,7 +473,7 @@ public sealed class RecognitionTemplateAssetService
 
         if (draft.ReferenceSearchBox is { } searchBox)
         {
-            ValidateSelection(searchBox, draft.ReferenceWidth, draft.ReferenceHeight, "自定义搜索框");
+            ValidateSelection(searchBox, draft.ReferenceWidth, draft.ReferenceHeight, I18nService.Instance.Translate("自定义搜索框"));
         }
 
         if (draft.SearchExpandPercent is { } expandPercent)

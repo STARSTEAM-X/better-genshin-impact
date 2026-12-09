@@ -42,22 +42,22 @@ public partial class ColorPickerBox : UserControl
     /// </summary>
     private static readonly IReadOnlyList<ColorPreset> Presets =
     [
-        new("透明", "#00000000"),
-        new("白色", "#FFFFFFFF"),
-        new("冰蓝白", "#FFE6F0FF"),
-        new("浅灰色", "#FFD3D3D3"),
-        new("黑色", "#FF000000"),
-        new("半透明黑色", "#80000000"),
-        new("深蓝灰底板", "#D9161B26"),
-        new("淡金色", "#FFE0C38C"),
-        new("红色", "#FFFF4D4F"),
-        new("橙色", "#FFFFA940"),
-        new("黄色", "#FFFFE066"),
-        new("绿色", "#FF73D13D"),
-        new("青色", "#FF36CFC9"),
-        new("蓝色", "#FF4096FF"),
-        new("紫色", "#FF9254DE"),
-        new("粉色", "#FFFF85C0"),
+        new(I18nService.Instance.Translate("透明"), "#00000000"),
+        new(I18nService.Instance.Translate("白色"), "#FFFFFFFF"),
+        new(I18nService.Instance.Translate("冰蓝白"), "#FFE6F0FF"),
+        new(I18nService.Instance.Translate("浅灰色"), "#FFD3D3D3"),
+        new(I18nService.Instance.Translate("黑色"), "#FF000000"),
+        new(I18nService.Instance.Translate("半透明黑色"), "#80000000"),
+        new(I18nService.Instance.Translate("深蓝灰底板"), "#D9161B26"),
+        new(I18nService.Instance.Translate("淡金色"), "#FFE0C38C"),
+        new(I18nService.Instance.Translate("红色"), "#FFFF4D4F"),
+        new(I18nService.Instance.Translate("橙色"), "#FFFFA940"),
+        new(I18nService.Instance.Translate("黄色"), "#FFFFE066"),
+        new(I18nService.Instance.Translate("绿色"), "#FF73D13D"),
+        new(I18nService.Instance.Translate("青色"), "#FF36CFC9"),
+        new(I18nService.Instance.Translate("蓝色"), "#FF4096FF"),
+        new(I18nService.Instance.Translate("紫色"), "#FF9254DE"),
+        new(I18nService.Instance.Translate("粉色"), "#FFFF85C0"),
     ];
 
     // 当前颜色的 HSV 与透明度分量，色相单独保存，避免饱和度或明度为 0 时丢失色相
@@ -159,8 +159,8 @@ public partial class ColorPickerBox : UserControl
     private void UpdateHexToolTip()
     {
         HexTextBox.ToolTip = I18nService.Instance.Translate(ColorFormat == ColorTextFormat.Rgba
-            ? "格式为 #RRGGBBAA 或 #RRGGBB，AA 为不透明度"
-            : "格式为 #AARRGGBB 或 #RRGGBB，AA 为不透明度");
+            ? I18nService.Instance.Translate("格式为 #RRGGBBAA 或 #RRGGBB，AA 为不透明度")
+            : I18nService.Instance.Translate("格式为 #AARRGGBB 或 #RRGGBB，AA 为不透明度"));
     }
 
     /// <summary>

@@ -7,6 +7,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using BetterGenshinImpact.Pulonia.Models;
 using Microsoft.Extensions.Logging;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Pulonia.Services;
 
@@ -98,7 +99,7 @@ public sealed partial class PuloniaTaskService
         }
         // 日切时区取计划指定账户的服务器（快照固定的账户资料），与核验结果一起落盘
         ApplyAccountServerTime(state, account);
-        SetCurrentTask(state, address, "正在准备原神账户：“" + account.Name + "”。");
+        SetCurrentTask(state, address, I18nService.Instance.Translate("正在准备原神账户：“") + account.Name + "”。");
         // 1. 切换之前取得目标账户的占用（4.5）：避免切换后才发现它正在别处运行；失败时直接进入待处理
         AcquireAccountOccupancy(state, account, specified: true);
         // 2. 切换前检查（4.6）：另一个在线实例的当前账户就是目标账户时，切换会把它挤下线。
@@ -136,8 +137,8 @@ public sealed partial class PuloniaTaskService
         lock (_runsGate)
         {
             state.VerifiedUid = uid;
-            state.NodeResults.Add(new PuloniaTaskNodeResult(address, "切换账户", "genshin.account.prepare", 1,
-                PuloniaTaskNodeStatus.Succeeded, "账户已核验，实际 UID：" + uid, state.StartedAt!.Value, DateTimeOffset.UtcNow));
+            state.NodeResults.Add(new PuloniaTaskNodeResult(address, I18nService.Instance.Translate("切换账户"), "genshin.account.prepare", 1,
+                PuloniaTaskNodeStatus.Succeeded, I18nService.Instance.Translate("账户已核验，实际 UID：") + uid, state.StartedAt!.Value, DateTimeOffset.UtcNow));
         }
         await PersistCriticalStateAsync().ConfigureAwait(false);
         // 5. 核验成功后实例当前账户就是目标账户
@@ -155,7 +156,7 @@ public sealed partial class PuloniaTaskService
     private async Task ResolveInstanceCurrentAccountAsync(RunState state, string instanceKey, CancellationToken ct)
     {
         var address = state.Snapshot.RootTask.TaskAddress + "/account";
-        SetCurrentTask(state, address, "正在确定运行账户。");
+        SetCurrentTask(state, address, I18nService.Instance.Translate("正在确定运行账户。"));
         // 1. 读取最新的实例当前账户；读不出时同样不能确定运行账户
         PuloniaGenshinAccountProfile? current;
         try { current = await _accounts.GetCurrentAccountAsync(instanceKey, ct).ConfigureAwait(false); }
@@ -173,7 +174,7 @@ public sealed partial class PuloniaTaskService
             var original = (await _accounts.LoadAccountsAsync(ct).ConfigureAwait(false)).Accounts
                 .FirstOrDefault(account => account.Id == originalAccountId)?.Name ?? originalAccountId;
             throw new PuloniaRunAccountException(
-                $"原运行的运行账户是“{original}”，本实例当前账户是“{current.Name}”。续跑沿用原运行账户，请先把本实例当前账户改为“{original}”后再续跑。");
+                string.Format(I18nService.Instance.Translate("原运行的运行账户是“{0}”，本实例当前账户是“{1}”。续跑沿用原运行账户，请先把本实例当前账户改为“{2}”后再续跑。"), original, current.Name, original));
         }
 
         lock (_runsGate)
@@ -192,7 +193,7 @@ public sealed partial class PuloniaTaskService
         // 4. UID 比对：账户有 UID 时只读地读取一次（不按键，最多约 3 秒）；读不到时记为未比对
         if (current.Uid is { } expected)
         {
-            SetCurrentTask(state, address, "正在比对游戏中的 UID。");
+            SetCurrentTask(state, address, I18nService.Instance.Translate("正在比对游戏中的 UID。"));
             if (await _localNodes.TryReadUidAsync(ct).ConfigureAwait(false) is { } observed)
             {
                 var matched = observed == expected;
@@ -205,7 +206,7 @@ public sealed partial class PuloniaTaskService
                 // 本实例的通知、标题栏徽标提示色与一键修改由界面订阅账户服务的比对结果完成。
                 if (!matched)
                     _logger.LogWarning("{Warning}", $"本实例当前账户是“{current.Name}”（UID 尾号 {UidTail(expected)}），"
-                        + $"游戏中读到尾号 {UidTail(observed)}。本次仍按“{current.Name}”记录进度。");
+                        + string.Format(I18nService.Instance.Translate("游戏中读到尾号 {0}。本次仍按“{1}”记录进度。"), UidTail(observed), current.Name));
             }
         }
         // 5. 比对结果（含未比对）报告给账户服务，只在内存中
@@ -263,10 +264,10 @@ public sealed partial class PuloniaTaskService
         }
         if (occupancy is null)
         {
-            var who = occupant is null ? "另一个实例" : PuloniaAccountService.DescribeOccupant(occupant);
+            var who = occupant is null ? I18nService.Instance.Translate("另一个实例") : PuloniaAccountService.DescribeOccupant(occupant);
             throw new PuloniaRunAccountException(specified
-                ? $"账户“{account.Name}”正在{who}运行，本次未切换。同一账户不能同时在两个实例运行。"
-                : $"账户“{account.Name}”正在{who}运行。多个实例同时运行时，请为每个实例设置不同的当前账户。");
+                ? string.Format(I18nService.Instance.Translate("账户“{0}”正在{1}运行，本次未切换。同一账户不能同时在两个实例运行。"), account.Name, who)
+                : string.Format(I18nService.Instance.Translate("账户“{0}”正在{1}运行。多个实例同时运行时，请为每个实例设置不同的当前账户。"), account.Name, who));
         }
         state.AccountOccupancy = occupancy;
     }
@@ -295,6 +296,6 @@ public sealed partial class PuloniaTaskService
     /// <param name="instanceKeys">会被挤下线的实例。</param>
     /// <param name="account">目标账户。</param>
     private static string DescribeDisplacement(IReadOnlyList<string> instanceKeys, PuloniaGenshinAccountProfile account)
-        => $"{string.Join("、", instanceKeys.Select(PuloniaInstanceKey.Describe))}的当前账户是“{account.Name}”且正在线，"
-           + $"切换到“{account.Name}”会把它挤下线，本次未切换。可以在本实例界面手动运行并确认，或先修改那个实例的当前账户。";
+        => string.Format(I18nService.Instance.Translate("{0}的当前账户是“{1}”且正在线，"), string.Join("、", instanceKeys.Select(PuloniaInstanceKey.Describe)), account.Name)
+           + string.Format(I18nService.Instance.Translate("切换到“{0}”会把它挤下线，本次未切换。可以在本实例界面手动运行并确认，或先修改那个实例的当前账户。"), account.Name);
 }

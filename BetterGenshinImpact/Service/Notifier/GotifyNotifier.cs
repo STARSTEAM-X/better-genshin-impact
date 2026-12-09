@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using BetterGenshinImpact.Service.Notification.Model;
 using BetterGenshinImpact.Service.Notifier.Exception;
 using BetterGenshinImpact.Service.Notifier.Interface;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.Notifier;
 
@@ -43,7 +44,7 @@ public sealed class GotifyNotifier : INotifier
             var endpoint = $"{_url}/message";
             var body = new
             {
-                title = "BetterGI·更好的原神",
+                title = I18nService.Instance.Translate("BetterGI·更好的原神"),
                 message = GenerateMessage(content),
                 priority = Math.Max(0, _priority)
             };
@@ -74,12 +75,12 @@ public sealed class GotifyNotifier : INotifier
     private static string GenerateMessage(BaseNotificationData data)
     {
         var message = new StringBuilder();
-        message.AppendLine($"时间: {data.Timestamp:yyyy-MM-dd HH:mm:ss}");
+        message.AppendLine(string.Format(I18nService.Instance.Translate("时间: {0:yyyy-MM-dd HH:mm:ss}"), data.Timestamp));
 
         if (!string.IsNullOrWhiteSpace(data.Message))
         {
             message.AppendLine();
-            message.AppendLine($"消息: {data.Message}");
+            message.AppendLine(string.Format(I18nService.Instance.Translate("消息: {0}"), data.Message));
         }
 
         return message.ToString();

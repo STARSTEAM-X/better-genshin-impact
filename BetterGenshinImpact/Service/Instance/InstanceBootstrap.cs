@@ -10,6 +10,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using BetterGenshinImpact.Helpers;
 using BetterGenshinImpact.Service.Instance.MessageHandlers;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.Instance;
 
@@ -175,7 +176,7 @@ public sealed class InstanceBootstrap : IDisposable
         if (!acquired)
         {
             mutex.Dispose();
-            ShowStartupMessage($"网页版实例「{name}」已在运行。", System.Windows.Forms.MessageBoxIcon.Information);
+            ShowStartupMessage(string.Format(I18nService.Instance.Translate("网页版实例「{0}」已在运行。"), name), System.Windows.Forms.MessageBoxIcon.Information);
             Environment.Exit(0);
             throw new InvalidOperationException($"网页版实例「{name}」已在运行。");
         }
@@ -192,7 +193,7 @@ public sealed class InstanceBootstrap : IDisposable
         }
         catch (Exception exception)
         {
-            Trace.TraceError("显示启动提示失败：{0}，原提示：{1}", exception.Message, message);
+            Trace.TraceError(I18nService.Instance.Translate("显示启动提示失败：{0}，原提示：{1}"), exception.Message, message);
         }
     }
 
@@ -297,7 +298,7 @@ public sealed class InstanceBootstrap : IDisposable
                     {
                         client.Dispose();
                         throw new InvalidOperationException(
-                            response.ErrorMessage ?? response.ErrorCode ?? "根实例拒绝连接。");
+                            response.ErrorMessage ?? response.ErrorCode ?? I18nService.Instance.Translate("根实例拒绝连接。"));
                     }
 
                     var openResponse =

@@ -16,8 +16,8 @@ public static class HotKeyTypeEnumExtension
     {
         return type switch
         {
-            HotKeyTypeEnum.GlobalRegister => "全局热键",
-            HotKeyTypeEnum.KeyboardMonitor => "键鼠监听",
+            HotKeyTypeEnum.GlobalRegister => I18nService.Instance.Translate("全局热键"),
+            HotKeyTypeEnum.KeyboardMonitor => I18nService.Instance.Translate("键鼠监听"),
             _ => throw new ArgumentOutOfRangeException(nameof(type), type, null),
         };
     }

@@ -7,6 +7,7 @@ using BetterGenshinImpact.ViewModel.SoloTaskSettings;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Newtonsoft.Json.Linq;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Windows.Pulonia;
 
@@ -60,7 +61,7 @@ public partial class PuloniaTaskNodeSettingsDialogViewModel : ObservableObject
     private string _statusMessage = string.Empty;
 
     /// <summary>弹窗标题。</summary>
-    public string WindowTitle => $"编辑任务：{Node.Name}";
+    public string WindowTitle => string.Format(I18nService.Instance.Translate("编辑任务：{0}"), Node.Name);
 
     /// <summary>是否展示任务设置区。</summary>
     public bool HasSettings => Settings is not null;
@@ -121,7 +122,7 @@ public partial class PuloniaTaskNodeSettingsDialogViewModel : ObservableObject
         var name = Name.Trim();
         if (string.IsNullOrWhiteSpace(name))
         {
-            StatusMessage = "任务名称不能为空。";
+            StatusMessage = I18nService.Instance.Translate("任务名称不能为空。");
             return;
         }
         try

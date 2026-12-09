@@ -2,6 +2,7 @@ using BetterGenshinImpact.Helpers.Ui;
 using System;
 using System.Windows;
 using System.Windows.Controls;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.View.Windows;
 
@@ -18,7 +19,7 @@ public class PromptDialogConfig
     /// <summary>
     /// 左下角按钮的文本
     /// </summary>
-    public string LeftButtonText { get; set; } = "左下角按钮";
+    public string LeftButtonText { get; set; } = I18nService.Instance.Translate("左下角按钮");
 
     /// <summary>
     /// 左下角按钮的点击事件

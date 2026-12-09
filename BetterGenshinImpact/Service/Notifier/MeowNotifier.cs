@@ -6,6 +6,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using BetterGenshinImpact.Service.Notification.Model;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.Notifier;
 
@@ -70,7 +71,7 @@ public class MeowNotifier : INotifier
     {
         var body = new
         {
-            title = $"BetterGI·更好的原神",
+            title = I18nService.Instance.Translate("BetterGI·更好的原神"),
             msg = GenerateMessage(notificationData),
         };
 
@@ -81,12 +82,12 @@ public class MeowNotifier : INotifier
     private static string GenerateMessage(BaseNotificationData data)
     {
         var sb = new StringBuilder();
-        sb.AppendLine($"时间: {data.Timestamp:yyyy-MM-dd HH:mm:ss}");
+        sb.AppendLine(string.Format(I18nService.Instance.Translate("时间: {0:yyyy-MM-dd HH:mm:ss}"), data.Timestamp));
 
         if (!string.IsNullOrEmpty(data.Message))
         {
             sb.AppendLine();
-            sb.AppendLine($"事件消息: {data.Message}");
+            sb.AppendLine(string.Format(I18nService.Instance.Translate("事件消息: {0}"), data.Message));
         }
 
         return sb.ToString();

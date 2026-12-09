@@ -6,6 +6,7 @@ using BetterGenshinImpact.Core.Plugins.Store;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using static BetterGenshinImpact.ViewModel.Pages.Plugins.PluginText;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.Pages.Plugins;
 
@@ -100,7 +101,7 @@ public sealed partial class PluginStoreSourcesViewModel : ObservableObject, IDis
         }
         catch (OperationCanceledException)
         {
-            ErrorText = T("连接超时，请检查地址和网络。");
+            ErrorText = T(I18nService.Instance.Translate("连接超时，请检查地址和网络。"));
         }
         finally
         {
@@ -166,7 +167,7 @@ public sealed record PluginStoreSourceRow(PluginStoreSource Source, bool IsCurre
     /// <summary>
     /// 类别文字：内置或自定义。
     /// </summary>
-    public string KindText => Source.IsBuiltin ? T("内置") : T("自定义");
+    public string KindText => Source.IsBuiltin ? T(I18nService.Instance.Translate("内置")) : T("自定义");
 
     /// <summary>
     /// 是否可以删除：只有自定义源可以。

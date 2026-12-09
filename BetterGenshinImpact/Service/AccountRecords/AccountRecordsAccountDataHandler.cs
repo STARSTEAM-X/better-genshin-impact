@@ -1,6 +1,7 @@
 using System.Threading;
 using System.Threading.Tasks;
 using BetterGenshinImpact.Pulonia.Services;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.AccountRecords;
 
@@ -21,7 +22,7 @@ public sealed class AccountRecordsAccountDataHandler : IPuloniaAccountDataHandle
     public AccountRecordsAccountDataHandler(InventoryStore store) => _store = store;
 
     /// <inheritdoc />
-    public string DataName => "狛荷屋记录";
+    public string DataName => I18nService.Instance.Translate("狛荷屋记录");
 
     /// <inheritdoc />
     /// <remarks>
@@ -33,15 +34,15 @@ public sealed class AccountRecordsAccountDataHandler : IPuloniaAccountDataHandle
         ct.ThrowIfCancellationRequested();
         // 1. 新 UID 已有狛荷屋记录：改名会与它冲突
         if (newUid is not null && await _store.HasUidDataAsync(newUid))
-            return $"UID {newUid} 已有狛荷屋记录，不能改为这个 UID。";
+            return string.Format(I18nService.Instance.Translate("UID {0} 已有狛荷屋记录，不能改为这个 UID。"), newUid);
         // 2. 旧 UID 没有数据时，修改不影响狛荷屋
         if (!await _store.HasUidDataAsync(oldUid))
             return null;
         if (newUid is null)
-            return "该账户有狛荷屋记录，不能清空 UID，可以改为其他 UID。";
+            return I18nService.Instance.Translate("该账户有狛荷屋记录，不能清空 UID，可以改为其他 UID。");
         // 3. 新 UID 不能用作狛荷屋的数据目录（首位为 0），记录无法随之改名
         if (!InventoryStore.IsValidUid(newUid))
-            return $"UID {newUid} 首位为 0，狛荷屋不支持这个 UID，该账户的狛荷屋记录无法随之改名。";
+            return string.Format(I18nService.Instance.Translate("UID {0} 首位为 0，狛荷屋不支持这个 UID，该账户的狛荷屋记录无法随之改名。"), newUid);
         // 4. 任务运行期间不能人工修改狛荷屋数据
         return AccountRecordsInteractionGate.Instance.IsLocked ? AccountRecordsInteractionGate.LockedMessage : null;
     }

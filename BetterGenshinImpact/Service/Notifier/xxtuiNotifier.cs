@@ -5,6 +5,7 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using BetterGenshinImpact.Service.Notification.Model;
 using BetterGenshinImpact.Service.Notifier.Interface;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.Notifier;
 
@@ -96,7 +97,7 @@ public class XxtuiNotifier : INotifier
     /// <summary>
     ///     通知名称
     /// </summary>
-    public string Name => "信息推送";
+    public string Name => I18nService.Instance.Translate("信息推送");
 
     /// <summary>
     ///     发送通知
@@ -141,12 +142,12 @@ public class XxtuiNotifier : INotifier
 
             // 记录结果（可选）
             var responseContent = await response.Content.ReadAsStringAsync();
-            Console.WriteLine("Xxtui推送结果: " + responseContent);
+            Console.WriteLine(I18nService.Instance.Translate("Xxtui推送结果:") + " " + responseContent);
         }
         catch (System.Exception ex)
         {
             // 记录错误
-            Console.WriteLine("通过Xxtui发送通知失败: " + ex.Message);
+            Console.WriteLine(I18nService.Instance.Translate("通过Xxtui发送通知失败:") + " " + ex.Message);
         }
     }
 }

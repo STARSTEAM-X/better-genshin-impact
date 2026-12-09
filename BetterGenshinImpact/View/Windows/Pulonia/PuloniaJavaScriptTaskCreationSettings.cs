@@ -6,6 +6,7 @@ using BetterGenshinImpact.Pulonia.Models;
 using BetterGenshinImpact.Pulonia.Services;
 using BetterGenshinImpact.ViewModel.Windows.Pulonia;
 using Newtonsoft.Json.Linq;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.View.Windows.Pulonia;
 
@@ -62,9 +63,9 @@ public static class PuloniaJavaScriptTaskCreationSettings
 
             // 2. 设置页打不开：没有基础表单时由用户决定是否添加，否则改用基础表单
             if (items.Count == 0)
-                return ThemedMessageBox.Warning($"无法打开脚本设置页面：{reason}\n仍然添加任务吗？", DialogTitle,
+                return ThemedMessageBox.Warning(string.Format(I18nService.Instance.Translate("无法打开脚本设置页面：{0}\n仍然添加任务吗？"), reason), DialogTitle,
                     MessageBoxButton.YesNo) == MessageBoxResult.Yes;
-            ThemedMessageBox.Warning($"无法打开脚本设置页面：{reason}\n将改用基础设置表单。", DialogTitle);
+            ThemedMessageBox.Warning(string.Format(I18nService.Instance.Translate("无法打开脚本设置页面：{0}\n将改用基础设置表单。"), reason), DialogTitle);
         }
         else if (basicFormEdited || items.Count == 0)
         {

@@ -27,14 +27,14 @@ public partial class OneDragonFlowPage
         
         _checkBoxMappings = new Dictionary<CheckBox, string>
         {
-            { ClothCheckBox, "布匹" },
-            { MomentResinCheckBox, "须臾树脂" },
-            { SereniteapotExpBookCheckBox, "大英雄的经验" },
-            { SereniteapotExpBookSmallCheckBox, "流浪者的经验" },
-            { MagicmineralprecisionCheckBox, "精锻用魔矿" },
-            { MOlaCheckBox, "摩拉" },
-            { ExpBottleBigCheckBox, "祝圣精华" },
-            { ExpBottleSmallCheckBox, "祝圣油膏" }
+            { ClothCheckBox, I18nService.Instance.Translate("布匹") },
+            { MomentResinCheckBox, I18nService.Instance.Translate("须臾树脂") },
+            { SereniteapotExpBookCheckBox, I18nService.Instance.Translate("大英雄的经验") },
+            { SereniteapotExpBookSmallCheckBox, I18nService.Instance.Translate("流浪者的经验") },
+            { MagicmineralprecisionCheckBox, I18nService.Instance.Translate("精锻用魔矿") },
+            { MOlaCheckBox, I18nService.Instance.Translate("摩拉") },
+            { ExpBottleBigCheckBox, I18nService.Instance.Translate("祝圣精华") },
+            { ExpBottleSmallCheckBox, I18nService.Instance.Translate("祝圣油膏") }
         };
         
         // 监听ViewModel的属性变化
@@ -94,7 +94,7 @@ public partial class OneDragonFlowPage
         }
         catch (Exception ex)
         {
-            Toast.Error($"添加任务组时出错: {ex.Message}");
+            Toast.Error(string.Format(I18nService.Instance.Translate("添加任务组时出错: {0}"), ex.Message));
         }
     }
     
@@ -201,7 +201,7 @@ public partial class OneDragonFlowPage
         {
             if (!ViewModel.SelectedConfig.SecretTreasureObjects.Any())
             {
-                ViewModel.SelectedConfig.SecretTreasureObjects.Add("每天重复"); 
+                ViewModel.SelectedConfig.SecretTreasureObjects.Add(I18nService.Instance.Translate("每天重复")); 
             }
           
             SereniteaPotComboBox.SelectedItem = ViewModel.SelectedConfig.SecretTreasureObjects[0];

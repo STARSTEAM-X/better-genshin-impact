@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using Wpf.Ui.Controls;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel;
 
@@ -88,9 +89,9 @@ public sealed partial class ConnectedInstanceItem : ObservableObject
         {
             var lines = new List<string> { DisplayName };
             if (AccountName is { } account)
-                lines.Add("当前账户：" + account);
+                lines.Add(I18nService.Instance.Translate("当前账户：") + account);
             if (RunningPlanName is { } plan)
-                lines.Add("正在运行：" + plan);
+                lines.Add(I18nService.Instance.Translate("正在运行：") + plan);
             lines.Add(_baseToolTip);
             return string.Join("\n", lines);
         }
@@ -103,7 +104,7 @@ public sealed partial class ConnectedInstanceItem : ObservableObject
     public bool IsRunning => RunningPlanName is not null;
 
     /// <summary>右键菜单中修改当前账户的子菜单标题。</summary>
-    public string AccountMenuHeader => "当前账户：" + AccountName;
+    public string AccountMenuHeader => I18nService.Instance.Translate("当前账户：") + AccountName;
 
     /// <summary>“+N”列表中显示的文字：实例名，有账户部分时加“ — 账户名”，正在运行计划时加“ · 运行中：计划名”。</summary>
     public string MenuText
@@ -111,7 +112,7 @@ public sealed partial class ConnectedInstanceItem : ObservableObject
         get
         {
             var text = AccountName is { } account ? $"{DisplayName} — {account}" : DisplayName;
-            return RunningPlanName is { } plan ? $"{text} · 运行中：{plan}" : text;
+            return RunningPlanName is { } plan ? string.Format(I18nService.Instance.Translate("{0} · 运行中：{1}"), text, plan) : text;
         }
     }
 
@@ -177,7 +178,7 @@ public sealed partial class ConnectedInstanceItem : ObservableObject
     {
         return endpoint.InstanceType switch
         {
-            BetterGiInstanceType.ChildSession => $"桌面分身（Session {endpoint.WindowsSessionId}）",
+            BetterGiInstanceType.ChildSession => string.Format(I18nService.Instance.Translate("桌面分身（Session {0}）"), endpoint.WindowsSessionId),
             BetterGiInstanceType.WebView when !string.IsNullOrWhiteSpace(endpoint.InstanceName) =>
                 $"云原神 · {endpoint.InstanceName}",
             BetterGiInstanceType.WebView => $"云原神（进程 {endpoint.ProcessId}）",

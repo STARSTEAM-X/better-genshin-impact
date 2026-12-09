@@ -9,6 +9,7 @@ using BetterGenshinImpact.ViewModel.Pages.Pulonia;
 using BetterGenshinImpact.ViewModel.Pages.View;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Newtonsoft.Json.Linq;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.ViewModel.SoloTaskSettings;
 
@@ -164,7 +165,7 @@ public partial class AutoDomainSettingsViewModel : SoloTaskSettingsViewModel
     public AutoDomainSettingsViewModel(JObject original, IResinSettingsDialogs? dialogs = null) : base(original)
     {
         _originalResin = ResinUsageViewModelSupport.Read(Original["resin_usage"], AutoDomainTask.ResinCapability);
-        Resin = new("自动秘境", AutoDomainTask.ResinCapability, _originalResin, dialogs);
+        Resin = new(I18nService.Instance.Translate("自动秘境"), AutoDomainTask.ResinCapability, _originalResin, dialogs);
         TrackEdits([Resin]);
         _originalPartyName = ReadString(Original, "party_name");
         _originalDomainName = ReadString(Original, "domain_name");

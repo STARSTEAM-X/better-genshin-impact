@@ -145,7 +145,7 @@
 
                     <ui:TextBox x:Name="SearchTextBox"
                                 Margin="0,0,0,6"
-                                AutomationProperties.Name="搜索选项"
+                                AutomationProperties.Name="{i18n:T 搜索选项}"
                                 PlaceholderText="{Binding SearchPlaceholderText, ElementName=Root}"
                                 TextChanged="SearchTextBox_TextChanged"
                                 PreviewKeyDown="SearchTextBox_PreviewKeyDown" />

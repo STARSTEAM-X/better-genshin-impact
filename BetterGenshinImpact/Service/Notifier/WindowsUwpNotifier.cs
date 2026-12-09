@@ -5,13 +5,14 @@ using BetterGenshinImpact.Service.Notification.Model;
 using BetterGenshinImpact.Service.Notifier.Interface;
 using Microsoft.Toolkit.Uwp.Notifications;
 using SixLabors.ImageSharp;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.Notifier;
 
 /// <param name="tempFileService">通知配图写入临时文件，随进程退出删除</param>
 public class WindowsUwpNotifier(ITempFileService tempFileService) : INotifier
 {
-    public string Name => "Windows通知";
+    public string Name => I18nService.Instance.Translate("Windows通知");
 
     public Task SendAsync(BaseNotificationData data)
     {

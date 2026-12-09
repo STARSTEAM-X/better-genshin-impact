@@ -20,6 +20,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json.Linq;
+using BetterGenshinImpact.Service.I18n;
 
 namespace BetterGenshinImpact.Service.Instance;
 
@@ -117,7 +118,7 @@ public sealed class InstanceService : IHostedService, IAsyncDisposable, IPulonia
         {
             // 子实例可能随后仍接受了运行，它的状态上报会让主实例重新得知
             throw new InvalidOperationException(
-                $"子实例在 {PuloniaSubmitTimeout.TotalSeconds:0} 秒内没有响应；如果它随后开始运行，状态会在这里显示。", exception);
+                string.Format(I18nService.Instance.Translate("子实例在 {0:0} 秒内没有响应；如果它随后开始运行，状态会在这里显示。"), PuloniaSubmitTimeout.TotalSeconds), exception);
         }
         return response.Data?.ToObject<PuloniaRunSubmitResponse>(InstanceIpcProtocol.Serializer)
                ?? throw new InvalidDataException("子实例返回的下发结果为空。");
@@ -470,7 +471,7 @@ public sealed class InstanceService : IHostedService, IAsyncDisposable, IPulonia
         {
             var firstServer = _bootstrap.TakeFirstServer()
                               ?? throw new InvalidOperationException(
-                                  "根实例未取得首个命名管道服务端。");
+                                  I18nService.Instance.Translate("根实例未取得首个命名管道服务端。"));
             _acceptLoopTask = AcceptLoopAsync(
                 firstServer,
                 _lifetimeCancellationTokenSource.Token);
@@ -849,7 +850,7 @@ public sealed class InstanceService : IHostedService, IAsyncDisposable, IPulonia
                 if (openResponse.AssignedType != Context.InstanceType)
                 {
                     throw new InvalidOperationException(
-                        $"根实例分配了不匹配的客户端类型：{openResponse.AssignedType}。");
+                        string.Format(I18nService.Instance.Translate("根实例分配了不匹配的客户端类型：{0}。"), openResponse.AssignedType));
                 }
 
                 Context.SetRootSessionId(openResponse.RootSessionId);
@@ -1212,7 +1213,7 @@ public sealed class InstanceService : IHostedService, IAsyncDisposable, IPulonia
         }
 
         throw new InvalidOperationException(
-            response.ErrorMessage ?? response.ErrorCode ?? "实例 IPC 请求失败。");
+            response.ErrorMessage ?? response.ErrorCode ?? I18nService.Instance.Translate("实例 IPC 请求失败。"));
     }
 
     private static async Task AwaitBackgroundTaskAsync(Task? task)

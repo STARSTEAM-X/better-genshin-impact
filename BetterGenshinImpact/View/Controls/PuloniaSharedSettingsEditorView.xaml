@@ -228,7 +228,7 @@
                           IsEnabled="{Binding IsEditable, Mode=OneWay}"
                           ItemsSource="{Binding ProfileOptions, Mode=OneWay}"
                           SelectedItem="{Binding SelectedProfileOption, Mode=TwoWay}"
-                          ToolTip="方案中的设置先于本节点自己的修改生效，可在多个计划中复用" />
+                          ToolTip="{i18n:T 方案中的设置先于本节点自己的修改生效，可在多个计划中复用}" />
                 <StackPanel Grid.Column="2" Margin="8,0,0,0" Orientation="Horizontal">
                     <ui:Button Margin="0,0,6,0"
                                Command="{Binding EditProfileCommand, Mode=OneWay}"
@@ -254,7 +254,7 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <ui:TextBox Icon="{ui:SymbolIcon Search24}"
-                            PlaceholderText="搜索设置，例如“万叶”“赶路”"
+                            PlaceholderText="{i18n:T 搜索设置，例如“万叶”“赶路”}"
                             Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                 <CheckBox Grid.Column="1"
                           Margin="12,0,0,0"
